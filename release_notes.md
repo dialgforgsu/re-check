@@ -5,9 +5,24 @@
 ---PRODUCT---
 # Flyway Desktop
 <!-- source: https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html -->
-<!-- fetched: 2026-11-24 | latest: 9.11.7 (24 November 2026) -->
+<!-- fetched: 2026-11-30 | latest: 9.12.0 (30 November 2026) -->
 
 #
+## 9.12.0 — 30 November 2026
+
+### Improvements
+- SQL Server connections can now use ‘Azure Active Directory Default’ authentication, which signs in with your existing Azure sign-in, such as from az login or a managed identity, without a tenant ID or client ID
+- Community edition now has a ‘Give feedback’ link next to the Preview label in the header, which opens the feedback survey even when the navigation drawer is hidden
+
+### New Features
+- Fabric SQL Database support is now available in public preview
+
+### Bug Fixes
+- Fixed an issue where signing out and back in from the Licensing dialog left the project unresponsive
+- Fixed an issue where an unexpected error was shown when Flyway Desktop couldn’t save user settings
+- Fixed an issue where switching back to a project after viewing a file diff in its version control sidebar showed an error page
+- Fixed an issue where returning to a script after previewing a suggested fix in its code review sidebar showed an error page
+
 ## 9.11.7 — 24 November 2026
 
 ### Improvements
