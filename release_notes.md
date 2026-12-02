@@ -7,6 +7,7 @@
 <!-- source: https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html -->
 <!-- fetched: 2026-12-02 | latest: 9.12.1 (02 December 2026) -->
 
+#
 ## 9.12.1 — 02 December 2026
 
 ### Improvements
@@ -335,7 +336,7 @@
 ## 9.5.3 — 27 May 2026
 
 ### New Features
-- Add preview Oracle option to add existence checks to scripts - currently supports creates and drops for functions, indexes, jobs, materialized views, materialized view logs, packages, procedures, queues, queue tables, schedules, sequences, synonyms, tables, table columns, triggers, types, and views.
+- Add preview Oracle option to add existence checks to scripts - currently supports index creation statements
 - Added an option to copy the sign-in link to the clipboard, for users where the browser cannot automatically be opened
 
 ## 9.5.2 — 26 May 2026
@@ -412,11 +413,8 @@
 
 ### New Features
 - Added new Oracle option ‘IncludePermissionsUserCheck’ to script a condition around GRANTs and REVOKEs to ensure that these statements are skipped if the grantee/revokee is the user running the deployment script.
-- Added the ability to use advanced capabilities when connecting to SQL Server using Kerberos authentication
-- Fixed an issue where repeatable scripts would add erroneous blank options to dropdowns in the Automated Deployment page
-
-### Improvements
 - Projects created with a previous version of Flyway that contain deprecated configuration fields can now be automatically upgraded when opened
+- Fixed an issue where repeatable scripts would add erroneous blank options to dropdowns in the Automated Deployment page
 
 ### Bug Fixes
 - Fixed issue in the sample project where erroneous UI would block access to the generate migrations tab
@@ -504,7 +502,7 @@
 ---PRODUCT---
 # Flyway CLI
 <!-- source: https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html -->
-<!-- fetched: 2026-12-02 | latest: 13.13.0 (19 November 2026) -->
+<!-- fetched: 2026-11-19 | latest: 13.13.0 (19 November 2026) -->
 
 ## 13.13.0 — 19 November 2026
 
@@ -577,6 +575,12 @@
 - info now honors baselineOnMigrate, so migrations at or below baselineVersion show as Below Baseline or Ignored, instead of Pending
 - The docker provisioner now builds SQL Server and PostgreSQL environments in a dedicated flyway database and Oracle environments in a dedicated FLYWAY schema, instead of master, postgres and SYSTEM
 - Issue 4286 PostgreSQL session role changes made in an afterConnect callback (e.g. SET ROLE) now persist into migrations, matching the behaviour of initSql
+- Upgraded RgCompare to 1.68.1.6299
+
+## 13.10.2 — 15 October 2026
+
+### Improvements
+- Upgraded RgCompare to 1.67.0.6161
 
 ## 13.10.1 — 15 October 2026
 
@@ -601,6 +605,7 @@
 - Plugin parameters such as undoSqlMigrationPrefix and check.buildEnvironment can now be set per environment under environments.name.flyway namespace in TOML
 - checkDriftOnMigrate is deprecated and now logs a warning when used
 - flywayServicePublish.publishReport is deprecated and now logs a warning when used
+- Upgraded RgCompare to 1.66.4.5964
 
 ### New Features
 - New lakebase property resolver lets Flyway connect to Databricks Lakebase using an interactive Databricks sign-in, with no stored credentials
@@ -617,11 +622,15 @@
 - init no longer writes the root redgateCompare.filterFile setting for SQL Server and Oracle projects
 - Flyway no longer reports that changes were successfully rolled back when an exception occurred during rollback
 - Oracle parser no longer fails when END CASE, END LOOP, or END IF is split across two lines
+- Upgraded RgCompare to 1.66.2.5916
 
 ## 13.8.1 — 29 September 2026
 
 ### Bug Fixes
 - Fixed an issue where Cassandra database operations could hang when using Native Connectors mode
+
+### Improvements
+- Upgraded RgCompare to 1.66.2.5896
 
 ## 13.8.0 — 24 September 2026
 
@@ -635,6 +644,7 @@
 - Flyway now sets the pgjdbc assumeMinServerVersion property to 9.1 on PostgreSQL connections
 - testConnection.environmentName names the environment supplied on standard input, so provisioners act on the environment being tested rather than standing up a second one, and progress and error messages name it rather than default
 - connections to PostgreSQL and CockroachDB now report application_name as "Flyway by Redgate" rather than the pgjdbc default
+- Upgraded RgCompare to 1.66.1.5811
 
 ### Bug Fixes
 - the docker provisioner built container connection URLs against localhost, which could resolve to an address the container was not published on, so clients failed to connect to a container Flyway had reported as ready
@@ -651,6 +661,7 @@
 - dry runs no longer publish migrate events to Flyway Service as deployments
 - generated migration filename timestamps are now in UTC rather than the local system timezone
 - bump couchbase client to 3.12.3 and databricks-jdbc to 3.4.2
+- Upgraded RgCompare to 1.63.0.5650
 
 ### Bug Fixes
 - Issue 4282 Fix older versions of the Snowflake driver using a legacy driver class being unable to connect to Flyway
@@ -674,6 +685,7 @@
 - the docker provisioner showed the raw Docker CLI error instead of a clear message when the Docker daemon was not running
 - Docker images now run on JRE 25 (previously JRE 21)
 - Update upgrade org.eclipse.jetty:jetty-server to 12.1.12
+- Upgraded RgCompare to 1.62.10.5605
 
 ### Bug Fixes
 - Fixed DB2 migrations failing with SQLCODE=-428 when a schema check introduced in a previous release broke the requirement that some statements (e.g. TRUNCATE) be first in a unit of work
@@ -689,6 +701,7 @@
 - Upgraded com.fasterxml.jackson.core:jackson-core from 2.22.1 to 2.22.2
 - Upgraded com.fasterxml.jackson.core:jackson-databind from 2.22.1 to 2.22.2
 - Upgraded org.mariadb.jdbc:mariadb-java-client from 2.7.13 to 2.7.14
+- Upgraded RgCompare to 1.62.7.5532
 
 ### New Features
 - JSON support is no longer bundled with flyway-core and is now provided through the new flyway-core-utilities module
@@ -699,6 +712,7 @@
 - The Flyway command line and Docker images now automatically use the proxy configured in your operating system. Set the FLYWAY_USE_SYSTEM_PROXIES environment variable to false to disable this.
 - removed the unused g++ compiler toolchain from the Redgate Azure Docker images
 - the docker provisioner rejected a sourceEnvironment that declared provisioner = "none", reporting it as already provisioned
+- Upgraded RgCompare to 1.62.7.5446
 
 ### New Features
 - Issue 4269 Snowflake parser supports AGENT IF EXISTS clause
@@ -714,6 +728,7 @@
 
 ### Improvements
 - ConfigurationExtension.copy() no longer requires jackson-databind on the classpath; if it's absent, copy() falls back to a shallow copy
+- Upgraded RgCompare to 1.62.6.5172
 
 ## 13.2.0 — 6 August 2026
 
@@ -725,6 +740,7 @@
 - Configuration details defined against a specific environment, such as a custom schema history table or default schema, were lost when Flyway switched to that environment
 - The Docker provisioner could not connect to Oracle 23 and later containers, failing with ORA-12514, because it requested the wrong pluggable database service
 - Upgraded adoptium/temurin25-binaries from 25.0.3+9 to 25.0.4+7
+- Upgraded RgCompare to 1.62.5.5071
 
 ### New Features
 - CockroachDB is now provided as a standalone database module. API users targeting CockroachDB should include the new CockroachDB module instead of relying on the PostgreSQL module
@@ -735,7 +751,7 @@
 ### Security Fixes
 - Updated Oracle SQLcl in the Flyway Docker oracle image to 26.2.0.181.2110, resolving CVE-2026-68494 in jackson-core
 
-## 13.1.0 — 23 July 2026
+## 13.1.0 — 30 July 2026
 
 ### Improvements
 - deploy command result now includes execution time in milliseconds
@@ -744,6 +760,7 @@
 - Databricks migrations could fail at the unlock step with a Delta ConcurrentAppendException; the lock keepalive no longer races the unlock
 - Issue 4240 Log execution of Java callbacks, matching SQL/script callback logging
 - Upgraded jansi to use org.jline.jansi package
+- Upgraded RgCompare to 1.62.4.4998
 
 ### New Features
 - Databricks Lakebase is now recognised as a supported PostgreSQL-derivative database type in public preview
@@ -2692,7 +2709,7 @@
 ---PRODUCT---
 # Redgate Monitor 14
 <!-- source: https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html -->
-<!-- fetched: 2026-12-02 | latest: 14.42.0 (November 25, 2026) -->
+<!-- fetched: 2026-11-26 | latest: 14.42.0 (November 25, 2026) -->
 ## 14.42.0 — November 25, 2026
 
 ### Security Fixes
@@ -2724,6 +2741,7 @@
 
 ### Breaking Changes
 - Enterprise edition - Breaking change - The REST API v2 now uses one metric id for each of these database metrics on all SQL Server instances and Azure SQL Database: the virtual log file count, Database.File.VirtualLogFile.Count, and the transactions and log flush metrics, Database.Performance.TransactionsPerSecond, Database.Performance.ActiveTransactions, Database.Performance.LogBytesFlushedPerSecond, Database.Performance.LogFlushesPerSecond and Database.Performance.LogFlushWaitsPerSecond. The ids of these metrics that start with SqlInstance.Database. no longer exist.
+- Enterprise edition - Breaking change - The REST API v2 now uses one metric id, Database.File.VirtualLogFile.Count, for the virtual log file count of all SQL Server instances and Azure SQL Database. The id SqlInstance.Database.File.VirtualLogFile.Count no longer exists.
 
 ## 14.41.0 — November 19, 2026
 
@@ -2743,7 +2761,6 @@
 - Enterprise edition - Fixed an issue where the /api/v2/alerts/data REST API endpoint returned alerts from every server on a Base Monitor with a PostgreSQL repository, when none of the requested entityIds was a monitored server.
 - Fixed an issue where REST API v2 metrics/data merged the replicas of an availability group into one series, and did not show the availability group and replica of availability group databases.
 - Fixed an issue where REST API v2 metrics/data and top queries endpoints returned error 500 for a startTime or endTime near the minimum or maximum date. They now return error 416.
-- Fixed an issue where the Current Activity tab would fail to load, and users were unable to browse from the Current Activity tab to other tabs in the server overview page.
 
 ### New Features
 - Redgate Monitor now rejects an unknown role when you create an access token or add or edit a user through the API. Previously, an unknown role gave the Read Only User role.
@@ -2838,7 +2855,7 @@
 ## 14.37.1 — October 23, 2026
 
 ### Improvements
-- Our Docker images now include the eMudhra CA update. For details, see our statement on the eMudhra CA compromise.
+- Bumped .NET SDK version from 10.0.401 to 10.0.402.
 
 ## 14.37.0 — October 21, 2026
 
@@ -2871,20 +2888,6 @@
 
 ## 14.36.0 — October 14, 2026
 
-### Bug Fixes
-- Fixed an issue where a user and an API token with the same name could receive each other's access for up to 5 seconds.
-- Fixed an issue where old alert numbers stayed on the Server overview page's activity graph after each refresh, away from their alert markers.
-- Fixed an issue where opening an alert detail page could show as "No alert found" if its monitored entity had not reported recent data.
-- Fixed an issue where Analysis tiles didn't respect the report level entity override.
-- Fixed an issue where the View alerts button on the Availability group and Cluster overview pages showed no alerts if the alert inbox was last set to a specific date range.
-- Fixed an issue where deleting an annotation on a TimescaleDB data repository deleted every annotation for that instance, instead of only the selected one.
-- Fixed an issue where the View actual plan button was replaced by a Learn how to enable actual plans link for queries on Azure SQL Database and Azure SQL Managed Instance, even though these always return actual plans without any opt-in setting.
-- Fixed an issue where changing one notification setting on an alert, using the API or PowerShell, could also turn on ServiceNow notifications for that alert.
-- Fixed an issue where a custom metric could get more than one alert. This stopped the Custom metrics page from loading and caused repeated errors in the Base Monitor log.
-- Fixed an issue where the Top waits tile on the Reports page could fail to load on a TimescaleDB data repository.
-- Fixed an issue where a locked Oracle monitoring account showed as an internal Redgate Monitor error.
-- Fixed an issue where Oracle wait class sampling wrote redo on the monitored database on every sample.
-
 ### Improvements
 - Redgate Monitor MCP server: Connect an AI assistant such as Claude Code or GitHub Copilot in VS Code to your self-hosted Redgate Monitor. It can then answer your questions using read-only tools that pull data straight from Monitor. See https://www.red-gate.com/monitor14/mcp-server for details.
 - Baselines are now shown on report analysis tiles.
@@ -2895,6 +2898,20 @@
 
 ### New Features
 - The Server Overview activity graph has a new Annotations and Alerts filter to show or hide alert and annotation markers.
+
+### Bug Fixes
+- Fixed an issue where old alert numbers stayed on the Server overview page's activity graph after each refresh, away from their alert markers.
+- Fixed an issue where opening an alert detail page could show as "No alert found" if its monitored entity had not reported recent data.
+- Fixed an issue where Analysis tiles didn't respect the report level entity override.
+- Fixed an issue where the View alerts button on the Availability group and Cluster overview pages showed no alerts if the alert inbox was last set to a specific date range.
+- Fixed an issue where deleting an annotation on a TimescaleDB data repository deleted every annotation for that instance, instead of only the selected one.
+- Fixed an issue where a user and an API token with the same name could receive each other's access for up to 5 seconds.
+- Fixed an issue where the View actual plan button was replaced by a Learn how to enable actual plans link for queries on Azure SQL Database and Azure SQL Managed Instance, even though these always return actual plans without any opt-in setting.
+- Fixed an issue where changing one notification setting on an alert, using the API or PowerShell, could also turn on ServiceNow notifications for that alert.
+- Fixed an issue where a custom metric could get more than one alert. This stopped the Custom metrics page from loading and caused repeated errors in the Base Monitor log.
+- Fixed an issue where the Top waits tile on the Reports page could fail to load on a TimescaleDB data repository.
+- Fixed an issue where a locked Oracle monitoring account showed as an internal Redgate Monitor error.
+- Fixed an issue where Oracle wait class sampling wrote redo on the monitored database on every sample.
 
 ## 14.35.0 — October 7, 2026
 
@@ -3031,9 +3048,9 @@
 ### Improvements
 - Redgate Assistant (preview) is available now on Server overview pages for SQL Server on Windows.
 - Azure Flex hosts can now authenticate using a user-assigned managed identity, registered as a shared credential on the Configuration > Cloud Services page.
-- Enterprise edition - A preview of version 2 of the REST API is now available, with endpoints to list monitored servers and query their metric data.
 - MCP tools now respond to a malformed CIR parameter with an actionable error message instead of a generic unexpected-error message.
 - The Virtual machines estate page now shows P50, P95 and P99 percentiles for machine metrics (CPU, memory, disk IOPS and network throughput) over the selected period. Usage figures, both for the machine and for each of its disks, now show the median (P50) rather than the average.
+- Enterprise edition: A preview of version 2 of the REST API is now available, with endpoints to list monitored servers and query their metric data.
 - The code property of 401/403 responses in the REST API has been removed because it duplicated the http status code.
 
 ### New Features
@@ -3054,7 +3071,7 @@
 
 ### Improvements
 - The improved Reports experience is now the default experience, featuring enhanced tiles and a modern interface. Scheduled PDFs still use the classic experience, but can be opted-in via Report Settings. Users can still switch back to the classic experience if needed.
-- Enterprise edition - The CIS for SQL Server 2022 templates have been updated from v1.2.1 to v1.3.0.
+- Enterprise edition: The CIS for SQL Server 2022 templates have been updated from v1.2.1 to v1.3.0.
 - Read-only MongoDB replica set secondaries can now be monitored.
 - Cleared alerts are now automatically uncleared if their severity subsequently increases.
 - Modernize Alert Settings table to improve multi-select experience.
@@ -3065,11 +3082,11 @@
 - Error responses in the REST API now consistently show property names in camel case.
 
 ### New Features
-- Enterprise edition - New alert type for repeated login failures. This alert is raised when there are a number of SQL Server login failures in a specified window of time. Requires the SQL Server audit log to be enabled on the database.
+- New alert type for repeated login failures. This alert is raised when there are a number of SQL Server login failures in a specified window of time. Requires the SQL Server audit log to be enabled on the database.
 - New alert type for table bloat on PostgreSQL. This alert is raised when the percentage of dead tuples on a PostgreSQL table exceeds a set threshold.
 - Added a Configuration tab to the PostgreSQL server overview page, showing the instance's current configuration parameters and recommendations for important settings.
 - The SQL Server configuration estate page is now Server configuration, with a new PostgreSQL tab listing your monitored PostgreSQL servers with the number of critical settings and warnings in each server's configuration, based on recommended values.
-- Enterprise edition - New Security user role that allows read-only access to Security pages without full admin access.
+- Enterprise edition: New Security user role that allows read-only access to Security pages without full admin access.
 - The new Cluster and Availability Group Overview pages are the new default experience.
 - New MCP tools to retrieve top blocking processes for SQL Server instances, and to drill into an individual blocked children processes.
 - Added the TopProcedures-SampleWindowHours key-value pair which configures how far back in time Redgate Monitor will look when sampling Top Procedures data. Increasing this will increase the load on all sampled servers, as more executions will be used when calculating the top stored procedures. The default is 25 hours, the maximum is 169 hours.
@@ -3106,7 +3123,7 @@
 ## 14.28.0 — August 5, 2026
 
 ### Improvements
-- Redgate Monitor can now run in a Docker container. Refer to the installation documentation to get started using the Base Service and Website images hosted on Docker Hub.
+- Redgate Monitor can now run in a Docker container.
 - Redgate Assistant (RGA) (preview) is now available. See https://www.red-gate.com/monitor14/redgate-assistant for details.
 - MCP server (preview) is now available. See https://www.red-gate.com/monitor14/mcp-server for details.
 - Enterprise edition - Sensitive webhook notification headers are now masked in the Sensitive action log.
@@ -7277,7 +7294,7 @@ arch 2025
 ---PRODUCT---
 # SQL Clone 5
 <!-- source: https://documentation.red-gate.com/clone/release-notes-and-other-versions/sql-clone-5-release-notes -->
-<!-- fetched: 2026-12-02 | latest: 5.6.29 (August 19, 2026) -->
+<!-- fetched: 2026-08-19 | latest: 5.6.29 (August 19, 2026) -->
 
 ## 5.6.29 — August 19, 2026
 
