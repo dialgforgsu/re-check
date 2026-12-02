@@ -13,6 +13,7 @@ export const PRODUCTS_DEF = [
   { id:'flyway-desktop', name:'Flyway Desktop',   urls:['https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html'] },
   { id:'flyway-cli',     name:'Flyway CLI',        urls:['https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html'] },
   { id:'monitor',        name:'Redgate Monitor',   urls:['https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html'] },
+  { id:'flyway-insights', name:'Flyway Insights', urls:['https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights'] },
   { id:'clone',          name:'SQL Clone',         urls:['https://documentation.red-gate.com/clone/release-notes-and-other-versions/sql-clone-5-release-notes'] },
   { id:'sqlprompt',      name:'SQL Prompt',        urls:['https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes'] },
   { id:'sqlcmp',         name:'SQL Compare',       urls:['https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes'] },
@@ -108,7 +109,27 @@ function classifyChange(t) {
   return 'improvement';
 }
 
+
+// Flyway Insights release notes are headed by date ("## December 1, 2026"), not version number.
+// Rewrite each date heading to a calendar version ("## 2026.12.01 — 1 December 2026") so the
+// normal version/date logic applies. A second heading for an already-seen date is dropped so
+// its bullets merge into that day's release.
+function dateHeadingsToVersions(text) {
+  const M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const seen = new Set();
+  return text.split('\n').map(l => {
+    const m = l.trim().match(/^#{1,3}\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s*(\d{4})$/i);
+    if (!m) return l;
+    const mn = M.findIndex(x => x.toLowerCase() === m[1].toLowerCase()) + 1;
+    const ver = `${m[3]}.${String(mn).padStart(2,'0')}.${m[2].padStart(2,'0')}`;
+    if (seen.has(ver)) return '';
+    seen.add(ver);
+    return `## ${ver} — ${parseInt(m[2],10)} ${M[mn-1]} ${m[3]}`;
+  }).join('\n');
+}
+
 export function parseReleaseNotes(text, productId, sourceUrl) {
+  if (productId === 'flyway-insights') text = dateHeadingsToVersions(text);
   const lines = text.split('\n'), result = [], seen = new Set();
   let cur = null, curSec = '';
   for (let i = 0; i < lines.length; i++) {

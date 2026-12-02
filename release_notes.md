@@ -5,9 +5,261 @@
 ---PRODUCT---
 # Flyway Desktop
 <!-- source: https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html -->
-<!-- fetched: 2026-07-21 | latest: 9.6.2 (21 July 2026) -->
+<!-- fetched: 2026-12-02 | latest: 9.12.1 (02 December 2026) -->
 
-#
+## 9.12.1 — 02 December 2026
+
+### Improvements
+- SQL Server authentication options now use Microsoft’s current name, Microsoft Entra ID, instead of Azure Active Directory
+
+## 9.12.0 — 30 November 2026
+
+### Improvements
+- SQL Server connections can now use ‘Azure Active Directory Default’ authentication, which signs in with your existing Azure sign-in, such as from az login or a managed identity, without a tenant ID or client ID
+- Community edition now has a ‘Give feedback’ link next to the Preview label in the header, which opens the feedback survey even when the navigation drawer is hidden
+
+### New Features
+- Fabric SQL Database support is now available in public preview
+
+### Bug Fixes
+- Fixed an issue where signing out and back in from the Licensing dialog left the project unresponsive
+- Fixed an issue where an unexpected error was shown when Flyway Desktop couldn’t save user settings
+- Fixed an issue where switching back to a project after viewing a file diff in its version control sidebar showed an error page
+- Fixed an issue where returning to a script after previewing a suggested fix in its code review sidebar showed an error page
+
+## 9.11.7 — 24 November 2026
+
+### Improvements
+- The diagrams on the ‘Choose deployment method’ screen now use real text, so screen readers can read them and they scale with text size
+- The development environment’s schemas are now saved to flyway.toml as schemaModelSchemas, so the Flyway CLI compares the schema model correctly against a target database when the schemas do not match
+- Table column headers stay whole when the window is narrow or zoomed in, and a cut-short table cell shows its full text when it has keyboard focus
+- Bash and PowerShell scripts from Automated deployment now stop at the first Flyway command that fails. Before, a failed drift check or code review did not stop the deployment
+- Bash and PowerShell scripts from Automated deployment now deploy to the environments in a step in parallel, as the step describes, instead of one after another
+
+## 9.11.6 — 12 November 2026
+
+### Improvements
+- On macOS, when ‘Test connection’ fails with ‘No route to host’, Flyway Desktop now suggests checking its Local Network permission in System Settings
+
+## 9.11.5 — 10 November 2026
+
+### Improvements
+- ‘Update successful’ on the update development page is now a toast; a verified baseline script, a clean drift check and resolved drift before a deployment now show as success cards; and the shadow database summary after a comparison is now an informational banner
+- The Docker provisioner is no longer labelled as being in preview
+
+### Bug Fixes
+- Fixed an issue where the State and Undoable cells in the migrations table on the ‘Migration scripts’ and ‘Deploy’ pages were not vertically aligned with the rest of the row
+
+## 9.11.4 — 09 November 2026
+
+### Improvements
+- Automated deployment no longer needs a Git repository, so you can generate GitHub Actions workflows, Bash scripts and PowerShell scripts for any project
+- When you create a branch, spaces in the name now become dashes as you type or paste
+
+## 9.11.3 — 05 November 2026
+
+### Bug Fixes
+- Fixed an issue where selecting all differences in a large comparison froze the UI
+
+## 9.11.1 — 03 November 2026
+
+### New Features
+- Leading and trailing whitespace are now trimmed from the project name when creating a new project or filling out missing project details
+
+## 9.11.0 — 29 October 2026
+
+### Improvements
+- The manual deployment page can now check the target database for drift, and checks for it before deploying. Drifted objects can be reviewed, then incorporated into the project, filtered out, reverted or ignored
+- On macOS, the Local Network permission prompt now explains that Flyway Desktop uses it to connect to databases and source control servers on your local network
+
+## 9.10.10 — 26 October 2026
+
+### New Features
+- Snowflake advanced capabilities support is now generally available
+- Databricks advanced capabilities support is now generally available
+- Fixed the command preview on the Migration scripts page being cut off when many parameters are added
+
+### Improvements
+- The sample project tour now includes the Automated Deployment page
+
+## 9.10.8 — 20 October 2026
+
+### Improvements
+- Schema model history (preview) shows recent commits across the whole schema model, and can be filtered down to individual objects
+- The Snowflake connection dialog now has dedicated fields for the server hostname, warehouse, database, role and authentication
+- Development and target connections now ask for ‘Ok to erase and rebuild’ when using a provisioner that erases the database (Backup, Snapshot or Create Database)
+
+## 9.10.7 — 14 October 2026
+
+### Improvements
+- Object level history is now out of preview and in general availability
+
+## 9.10.6 — 14 October 2026
+
+### Improvements
+- Databricks Lakebase connections can now sign in to Databricks interactively through the browser
+
+### New Features
+- Databricks Lakehouse connections can now sign in interactively through the browser. Choose ‘OAuth Interactive Sign-In’ from the new Authentication dropdown in the connection dialog
+
+## 9.10.5 — 12 October 2026
+
+### Improvements
+- Surrounding double quotes are now removed from JDBC URLs pasted into connection dialogs, such as those copied from the Snowflake website
+- Script and file names are easier to read across the various preview panels, now that the heading above them takes up less space
+- Copying the Flyway command on the migrations page now confirms with a ‘Copied’ tooltip
+- Display progress logs when a Flyway command completes on the Migrations page
+
+## 9.10.4 — 06 October 2026
+
+### Improvements
+- The schema model page now shows a blue badge on objects and object groups with uncommitted changes
+
+### New Features
+- Add preview Oracle option to preserve the case of schema names in deployment scripts
+
+## 9.10.3 — 01 October 2026
+
+### Improvements
+- The object level history heading now shows the current branch, schema and object type alongside the object name
+- Log files older than a month are now deleted when Flyway Desktop starts, rather than being kept indefinitely. Choose a different period, or keep them all, under Settings > Log retention
+- Refreshing a comparison no longer breaks viewing changes, generating migrations or saving to the schema model with ‘being used by another process’ errors
+- Reopening Flyway Desktop now restores the project you were last working in, rather than the oldest open one
+
+## 9.10.2 — 29 September 2026
+
+### Improvements
+- It is now possible to configure publishing to Flyway Insights from project settings
+- AI-generated migration descriptions are now shorter, at most 50 characters, so migration file names no longer risk Windows ‘path too long’ errors
+- Display the currently executing Flyway command when a command is in progress on the Migrations page
+- Creating the sample project now recreates all of its databases, so running through it again no longer fails when deploying to the Test or Prod environments
+
+### New Features
+- A search bar has been added to the code review settings page, allowing you to find the policies you’re interested in more easily
+
+### Bug Fixes
+- Object level history now shows commit authors by name, with their email address on hover
+
+## 9.10.1 — 24 September 2026
+
+### New Features
+- Added diff settings button to object level history
+
+## 9.10.0 — 22 September 2026
+
+### Improvements
+- Object level history diff header now shows the short hash of the selected commit, which can be manually copied
+- Deploying now saves a snapshot by default, so drift analysis and rollbacks are available without turning the option on first
+- The Object level history drawer now opens for an object whose file was first committed as a copy of another file, and shows only that object’s history
+
+### New Features
+- Added an in-app warning that Oracle 11g support will be removed in a future major release
+
+## 9.9.1 — 17 September 2026
+
+### Improvements
+- Object level history can explain what a commit did to the selected object with Redgate AI, via an ‘Explain this change’ button in the Changes panel
+- Generate scripts now always opens the undo scripts prompt, instead of the click occasionally doing nothing and the prompt appearing later
+- Git failures now explain that Git is either not installed or not on the PATH, rather than reporting ‘spawn git ENOENT’
+- Docker provisioner problems, such as Docker not running, now report what went wrong instead of a failure to parse the response from the Flyway CLI
+- Working through the object, change and dependency lists no longer drops you on the unhandled error page with ‘Minified React error #185’
+- Testing a connection that provisions with Docker now uses that environment’s own container, so a passing test reflects the environment the rest of the app uses and no second container is left running
+
+## 9.9.0 — 15 September 2026
+
+### New Features
+- Snowflake advanced capabilities support is now available in public preview
+- The Deploy tab now reloads its migrations after you add, generate or run migrations elsewhere in the project
+
+### Improvements
+- The progress bar shown while baselining no longer jumps back to the start between the check, the comparison and the script generation
+
+## 9.8.4 — 14 September 2026
+
+### New Features
+- Added support for Snowflake Postgres as a distinct database type
+
+### Improvements
+- The Databricks connection dialog now has dedicated fields for the server hostname, port, HTTP path and catalog
+- Custom JVM options set in the JAVA_ARGS environment variable are now passed through to the Flyway engine
+- The apply warning on the Update development page is now more concise, with the full explanation available on demand
+
+## 9.8.3 — 09 September 2026
+
+### Improvements
+- Object level history is now enabled by default as a preview feature on Enterprise edition, and can be turned off from the Preview features dialog
+
+### New Features
+- Added alert to schema model page for when there are upstream changes in version control, now checked for automatically in the background on window focus
+
+### Bug Fixes
+- Fixed the schema model save summary showing the wrong count of dependencies pulled in automatically
+- Fixed issue where tooltips would not always show for files in the VCS drawer
+
+## 9.8.2 — 08 September 2026
+
+### Improvements
+- Connection details are no longer saved for an environment provisioned with Docker, where the provisioner supplies them from the container it starts
+- The Migration scripts page now shows a connection error instead of a misleading ‘no migrations found’ message when migrations fail to load
+- Signing in while an update is downloading no longer resets the update banner, which offered the update again and could start a second download of it
+- The Docker provisioner is no longer offered for database types it cannot provision; it is now only listed for SQL Server, Oracle, PostgreSQL and MySQL projects
+- The Deploy screen no longer shows a duplicate search box when deploying schema model changes; searching is done from the toolbar above the changes list
+
+## 9.8.1 — 03 September 2026
+
+### Improvements
+- Comparison filters can now be configured for Databricks Lakebase projects, using the same filter editor as PostgreSQL
+- The Docker provisioner is no longer offered for database types it cannot provision; it is now only listed for SQL Server, Oracle, PostgreSQL and MySQL projects
+
+### New Features
+- Added current position to the schema model & version control drawer diff viewer’s previous/next buttons (e.g.‘2 of 5’)
+
+## 9.8.0 — 27 August 2026
+
+### Improvements
+- The Save button on the schema model page is no longer disabled when no changes have been detected
+- Deploying migrations to a non-empty target database that has never been baselined now offers to baseline it and continue, instead of failing with an error
+- The pending migrations warning on the Generate migrations page is now more concise, with the full explanation available on demand
+- The manage target/build databases dialog now lists your databases immediately, instead of briefly opening empty and resizing once their connection details had been read
+- Guided setup is offered whenever the schema model is empty, even once a development database has been linked
+- The shadow database setup for pending migrations has moved from the warning banner’s cog icon to a configure link within the warning details
+- Deleting the schema model no longer leaves the schema model page with no way to save it again
+
+## 9.7.2 — 21 August 2026
+
+### Improvements
+- After a manual deployment, the review drawer now stays open and shows a dedicated summary of what was deployed, replacing the less prominent success banner
+
+## 9.7.1 — 19 August 2026
+
+### Improvements
+- The Create empty, Docker, Snapshot and Backup provisioners now have a link to their documentation in the connection dialog and in the shadow/environment configuration
+- Setting up a shadow database with the Docker provisioner no longer returns you to the ‘Select migration reference point’ screen instead of continuing
+
+## 9.7.0 — 11 August 2026
+
+### Improvements
+- Code review policies can now be configured directly in Flyway Desktop, using the ‘Code Review Policies’ tab on the project settings screen
+
+## 9.6.5 — 05 August 2026
+
+### New Features
+- New Automated deployment page is now available in public preview, it can be turned off via the Preview features menu
+
+### Improvements
+- The project settings dialog now asks for confirmation before closing if you have unsaved changes
+- The Backup and Create empty provisioners are no longer labelled as being in preview
+
+## 9.6.4 — 29 July 2026
+
+### Improvements
+- Notifications now stack up, and dismiss themselves after 20 seconds with a bar showing the time remaining. Errors still stay until you dismiss them
+
+## 9.6.3 — 28 July 2026
+
+### New Features
+- Added support for Databricks Lakebase as a distinct database type; the existing Databricks database type has been renamed to Databricks Lakehouse (Unity Catalog)
+
 ## 9.6.2 — 21 July 2026
 
 ### New Features
@@ -83,7 +335,7 @@
 ## 9.5.3 — 27 May 2026
 
 ### New Features
-- Add preview Oracle option to add existence checks to scripts - currently supports index creation statements
+- Add preview Oracle option to add existence checks to scripts - currently supports creates and drops for functions, indexes, jobs, materialized views, materialized view logs, packages, procedures, queues, queue tables, schedules, sequences, synonyms, tables, table columns, triggers, types, and views.
 - Added an option to copy the sign-in link to the clipboard, for users where the browser cannot automatically be opened
 
 ## 9.5.2 — 26 May 2026
@@ -160,8 +412,11 @@
 
 ### New Features
 - Added new Oracle option ‘IncludePermissionsUserCheck’ to script a condition around GRANTs and REVOKEs to ensure that these statements are skipped if the grantee/revokee is the user running the deployment script.
-- Projects created with a previous version of Flyway that contain deprecated configuration fields can now be automatically upgraded when opened
+- Added the ability to use advanced capabilities when connecting to SQL Server using Kerberos authentication
 - Fixed an issue where repeatable scripts would add erroneous blank options to dropdowns in the Automated Deployment page
+
+### Improvements
+- Projects created with a previous version of Flyway that contain deprecated configuration fields can now be automatically upgraded when opened
 
 ### Bug Fixes
 - Fixed issue in the sample project where erroneous UI would block access to the generate migrations tab
@@ -249,7 +504,256 @@
 ---PRODUCT---
 # Flyway CLI
 <!-- source: https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html -->
-<!-- fetched: 2026-07-20 | latest: 13.0.0 (20 July 2026) -->
+<!-- fetched: 2026-12-02 | latest: 13.13.0 (19 November 2026) -->
+
+## 13.13.0 — 19 November 2026
+
+### Improvements
+- The REDGATE_LICENSING_PERMIT environment variable is deprecated. Use offlinePermit parameter (or FLYWAY_OFFLINE_PERMIT) instead
+- the flyway launcher script in the CLI archives is now executable by all users (0755), not just its owner
+- API users without the flyway-proprietary module now get a clear error when using dryRunOutput or errorOverrides, instead of a real migration or ignored overrides
+- Patch java4shell vulnerability by setting -XX:-UseBASE64Intrinsics
+- Issue 4303 Upgrade Snowflake-jdbc to 4.4.1
+
+### Bug Fixes
+- Fixed a bug where a very long configuration value made Flyway's debug configuration table extremely wide. Values longer than 150 characters are now cut short and marked with ...
+
+### New Features
+- Issue 4305 Fixed the Flyway Gradle plugin requiring JVM 25. The plugin now runs on Java 17 and later again, matching Flyway's supported Java versions
+
+## 13.12.2 — 12 November 2026
+
+### New Features
+- Flyway now supports the offlinePermit parameter for supplying an offline license permit directly, as an alternative to offlinePermitPath
+- Issue 4300 Fixed Maven builds failing with 401 Unauthorized from the flyway-community-db-support GitHub Packages repository. flyway-parent no longer declares it
+
+### Improvements
+- When Flyway is licensed through online authentication or a personal access token, the "Licensed via" message now shows when the license was last checked, including the time zone, for example "Licensed via: Online Authentication (last checked 2026-10-09 08:14 BST)". This makes it clear that a recently renewed license may take up to 24 hours to appear.
+- Connection failures with no route to the database host now report the NO_ROUTE_TO_HOST sub error code in JSON output instead of CONNECTION_FAILURE
+- The docker provisioner is no longer in preview
+- The Flyway MCP server now starts without a license. load_project, reload_project, review_code and test_migrate work without one; the other tools still need Flyway Enterprise and return a licensing error explaining how to upgrade.
+- Migrate and deploy results are now published to Flyway Insights when using native connectors
+- Some published Redgate Flyway Maven artifacts could not be resolved because they referenced POMs that were never published; they now resolve correctly
+
+### Bug Fixes
+- Issue 4297 Fixed a NullPointerException that made Gradle plugin tasks fail with Native Connectors databases
+
+## 13.12.1 — 5 November 2026
+
+### Improvements
+- The Flyway Maven and Gradle plugins can now load TOML configuration files via configFiles parameter
+- Publishing migrate results no longer fails for databases without a catalog, such as SQLite
+
+### Bug Fixes
+- The migrate HTML report now shows the correct database version after a failed migration when versions such as 1.9 and 1.10 are involved
+
+## 13.12.0 — 30 October 2026
+
+### Improvements
+- The check report now warns when objects that have drifted will also be changed by the deployment
+- Issue 4272 With the H2 2.5.252 driver, LENGTH() on binary values returns the number of bytes rather than the number of decoded characters
+- Databricks browser sign-in no longer fails when DATABRICKS_CLIENT_SECRET, ARM_CLIENT_SECRET or a named profile's client secret is set
+- Flyway can handle more than 1000 migrations from an S3 bucket
+- SQL Server drift incorporate migrations now include object existence checks, so they can be run against databases that already contain the drifted objects
+- Issue 4280 jackson-annotations is now an optional dependency of flyway-core
+- Issue 4272 Upgraded com.h2database:h2 from 2.3.232 to 2.5.252
+- Upgraded RgCompare to 1.73.0.6434
+
+### Bug Fixes
+- Update msal4j to 1.23.1 to address vulnerabilities in transitive dependencies json-smart and asm
+
+## 13.11.1 — 21 October 2026
+
+### Improvements
+- Distrusted CA certificates are now blocked in the Java trust store of the bundled JREs and Docker images
+
+## 13.11.0 — 21 October 2026
+
+### Improvements
+- Code review profiles can now exclude individual regex rules by rule code
+- Code Review reports now show the line that has a violation
+- Command-line errors now suggest running with -X for debug output
+- Docker images now upgrade ca-certificates at build time
+- info now honors baselineOnMigrate, so migrations at or below baselineVersion show as Below Baseline or Ignored, instead of Pending
+- The docker provisioner now builds SQL Server and PostgreSQL environments in a dedicated flyway database and Oracle environments in a dedicated FLYWAY schema, instead of master, postgres and SYSTEM
+- Issue 4286 PostgreSQL session role changes made in an afterConnect callback (e.g. SET ROLE) now persist into migrations, matching the behaviour of initSql
+
+## 13.10.1 — 15 October 2026
+
+### Improvements
+- Flyway now prints the name of the environment it's working on
+- Issue 3604 Flyway identifies itself to Snowflake as Redgate_Flyway unless the application parameter is set
+- warn when environment names differ only by case
+- Issue 3604 Redshift and Databricks connections no longer modify the jdbcProperties passed to Flyway, or fail when they are immutable
+- Issue 4287 running flyway init in OSS Edition now reports that Redgate Edition is required instead of "Invalid flag: init"
+
+### New Features
+- New databricks property resolver to generate a token cache passphrase to support interactive sign-in
+- Issue 3604 Snowflake connections made from a JDBC URL no longer fail on Java 16 and later unless JDBC_QUERY_RESULT_FORMAT=JSON is added to the URL
+
+### Bug Fixes
+- Issue 4292 Fix an issue in Native Connectors mode where a baseline script was reported as Pending instead of Ignored for databases with already-applied migrations
+
+## 13.10.0 — 8 October 2026
+
+### Improvements
+- generate_migrations MCP tool accepts an optional generateUndoScripts parameter to override the project's undo-script generation setting for a single call
+- Plugin parameters such as undoSqlMigrationPrefix and check.buildEnvironment can now be set per environment under environments.name.flyway namespace in TOML
+- checkDriftOnMigrate is deprecated and now logs a warning when used
+- flywayServicePublish.publishReport is deprecated and now logs a warning when used
+
+### New Features
+- New lakebase property resolver lets Flyway connect to Databricks Lakebase using an interactive Databricks sign-in, with no stored credentials
+- Fixed an issue where SQL Server clean mode configuration could cause operations on databases that do not support clean mode to fail
+
+## 13.9.0 — 1 October 2026
+
+### New Features
+- Oracle comparisons support a new preserveIdentifierCase option, which keeps schema names in deployment scripts in the capitalization Oracle stores them in (Preview).
+- Flyway Report has been updated to a new implementation and is now enabled by default. If you need to use the legacy implementation, set the FLYWAY_NEW_REPORTS environment variable to false
+
+### Improvements
+- Flyway now defaults FLYWAY_USE_SYSTEM_PROXIES to false, making inheritance of the operating system proxy configuration opt-in
+- init no longer writes the root redgateCompare.filterFile setting for SQL Server and Oracle projects
+- Flyway no longer reports that changes were successfully rolled back when an exception occurred during rollback
+- Oracle parser no longer fails when END CASE, END LOOP, or END IF is split across two lines
+
+## 13.8.1 — 29 September 2026
+
+### Bug Fixes
+- Fixed an issue where Cassandra database operations could hang when using Native Connectors mode
+
+## 13.8.0 — 24 September 2026
+
+### New Features
+- connections now report their application name as "Redgate_Flyway" rather than "Flyway by Redgate" on every database that supports it
+- added Snowflake support for the snapshot history feature
+
+### Improvements
+- Databricks connections now identify Flyway to Databricks as "Redgate_Flyway" via the UserAgentEntry connection property
+- drift results are published to Flyway Pipelines for any drift check when publishResult is enabled, not only for checks against a Flyway Pipelines snapshot
+- Flyway now sets the pgjdbc assumeMinServerVersion property to 9.1 on PostgreSQL connections
+- testConnection.environmentName names the environment supplied on standard input, so provisioners act on the environment being tested rather than standing up a second one, and progress and error messages name it rather than default
+- connections to PostgreSQL and CockroachDB now report application_name as "Flyway by Redgate" rather than the pgjdbc default
+
+### Bug Fixes
+- the docker provisioner built container connection URLs against localhost, which could resolve to an address the container was not published on, so clients failed to connect to a container Flyway had reported as ready
+
+## 13.7.0 — 15 September 2026
+
+### New Features
+- Flyway MCP adds a new Test Migrate tool that runs pending migration scripts against your configured shadow database.
+- Flyway MCP now also supports 3-sided diff by creating a checkpoint of the schema model before updating, so it can be compared against the development database.
+
+### Improvements
+- remove unnecessary executable files from JRE package
+- drift results were published to Flyway Pipelines even when publishResult was false
+- dry runs no longer publish migrate events to Flyway Service as deployments
+- generated migration filename timestamps are now in UTC rather than the local system timezone
+- bump couchbase client to 3.12.3 and databricks-jdbc to 3.4.2
+
+### Bug Fixes
+- Issue 4282 Fix older versions of the Snowflake driver using a legacy driver class being unable to connect to Flyway
+- Fixed an issue where an unusually long configuration value could cause Flyway's debug configuration table to render incorrectly
+
+## 13.6.0 — 10 September 2026
+
+### New Features
+- Added a deployment overview table to the dry run report
+- Added a comment to check dryrun reports when they are truncated
+- Snowflake Postgres is now recognised as a supported PostgreSQL-derivative database type
+
+### Improvements
+- check.code.profile and check.code.profiles let a code analysis run exclude a named set of rules and rule groups, so analysing a schema model no longer reports violations from rules that cannot apply to it. A built-in schemaModel profile is included.
+- flyway deploy now publishes the deployment to Flyway Pipelines when publishResult is enabled
+- skip restoring sql server database name and 'ansi_nulls' if they're unchanged
+- The JSON report file now carries a top-level schemaVersion field identifying the version of the report format.
+- setting url, user or password on an environment using the docker provisioner is now rejected. The provisioner supplies these from the container it starts, and a configured value was silently used by operations that ran without provisioning.
+- the cached credentials from flyway auth are no longer invalidated when Flyway is upgraded. Note that upgrading to this version requires running flyway auth once more.
+- the docker provisioner's container connection details were discarded when the build environment was resolved without provisioning, so Flyway could migrate and compare against a url left in configuration instead of the container it started.
+- the docker provisioner showed the raw Docker CLI error instead of a clear message when the Docker daemon was not running
+- Docker images now run on JRE 25 (previously JRE 21)
+- Update upgrade org.eclipse.jetty:jetty-server to 12.1.12
+
+### Bug Fixes
+- Fixed DB2 migrations failing with SQLCODE=-428 when a schema check introduced in a previous release broke the requirement that some statements (e.g. TRUNCATE) be first in a unit of work
+
+## 13.5.0 — 3 September 2026
+
+### Improvements
+- Flyway debug logs now show the final configuration parameters along with where each value originated
+- Improve dry run script's reviewability by removing unnecessary statements
+- the Flyway MCP Server tool "create_before_pull_snapshot" has been renamed to "create_schema_model_checkpoint"
+- jackson-databind is now an optional dependency of flyway-core. If your application or integration relies jackson-databind, you should explicitly declare it as a dependency in your project rather than relying on flyway-core to provide it transitively
+- Upgraded com.fasterxml.jackson.core:jackson-annotations from 2.21 to 2.22
+- Upgraded com.fasterxml.jackson.core:jackson-core from 2.22.1 to 2.22.2
+- Upgraded com.fasterxml.jackson.core:jackson-databind from 2.22.1 to 2.22.2
+- Upgraded org.mariadb.jdbc:mariadb-java-client from 2.7.13 to 2.7.14
+
+### New Features
+- JSON support is no longer bundled with flyway-core and is now provided through the new flyway-core-utilities module
+
+## 13.4.0 — 26 August 2026
+
+### Improvements
+- The Flyway command line and Docker images now automatically use the proxy configured in your operating system. Set the FLYWAY_USE_SYSTEM_PROXIES environment variable to false to disable this.
+- removed the unused g++ compiler toolchain from the Redgate Azure Docker images
+- the docker provisioner rejected a sourceEnvironment that declared provisioner = "none", reporting it as already provisioned
+
+### New Features
+- Issue 4269 Snowflake parser supports AGENT IF EXISTS clause
+- TOML support is no longer bundled with flyway-core and is now provided through the new flyway-core-utilities module
+
+### Bug Fixes
+- fixed Oracle parser failing with "Incomplete statement" when a PL/SQL package body referenced a table or column literally named CASE after INSERT INTO, UPDATE, JOIN, CREATE TABLE, or AS
+
+## 13.3.0 — 13 August 2026
+
+### Breaking Changes
+- Fixed a bug where Redshift CREATE, ALTER and DROP IDENTITY PROVIDER statements were run inside a migration transaction, which Redshift does not support
+
+### Improvements
+- ConfigurationExtension.copy() no longer requires jackson-databind on the classpath; if it's absent, copy() falls back to a shallow copy
+
+## 13.2.0 — 6 August 2026
+
+### Improvements
+- JSON results with timestamps now include a UTC offset. Reports generated will not be compatible with previous versions of Flyway. API users relying on getTimestamp or setTimestamp will need to use OffsetDateTime instead
+- Flyway now warns when validate resolves no migrations from the configured locations but the schema history contains applied migrations
+- mcp server project load will no longer raise an error if a .conf project was detected in a default location outside of the project root
+- OSS no longer recognises the 'publishResult' or 'checkDriftOnMigrate' parameters which had no effect
+- Configuration details defined against a specific environment, such as a custom schema history table or default schema, were lost when Flyway switched to that environment
+- The Docker provisioner could not connect to Oracle 23 and later containers, failing with ORA-12514, because it requested the wrong pluggable database service
+- Upgraded adoptium/temurin25-binaries from 25.0.3+9 to 25.0.4+7
+
+### New Features
+- CockroachDB is now provided as a standalone database module. API users targeting CockroachDB should include the new CockroachDB module instead of relying on the PostgreSQL module
+
+### Bug Fixes
+- Updated BouncyCastle to 1.85 to address a High severity Uncontrolled Recursion advisory
+
+### Security Fixes
+- Updated Oracle SQLcl in the Flyway Docker oracle image to 26.2.0.181.2110, resolving CVE-2026-68494 in jackson-core
+
+## 13.1.0 — 23 July 2026
+
+### Improvements
+- deploy command result now includes execution time in milliseconds
+- environments_<name>_<setting> and flyway_<setting> environment variables can now use any letter casing in their prefix, e.g. ENVIRONMENTS_PRODUCTION_PASSWORD
+- Databricks identifiers containing a backtick produced invalid SQL
+- Databricks migrations could fail at the unlock step with a Delta ConcurrentAppendException; the lock keepalive no longer races the unlock
+- Issue 4240 Log execution of Java callbacks, matching SQL/script callback logging
+- Upgraded jansi to use org.jline.jansi package
+
+### New Features
+- Databricks Lakebase is now recognised as a supported PostgreSQL-derivative database type in public preview
+- snapshot history is now supported on Databricks
+
+### Bug Fixes
+- Issue 4259 Fixed afterConnect callback not being fired on the migration connection
+- Fixed an issue that prevented several after*OperationFinish SQL callback scripts (clean, validate, undo, repair, baseline) from ever running
+- Fixed an issue where the Docker provisioner for Oracle would immediately exit
+- Fixed dry run failing on Databricks with "Unable to switch connection to read-only" error
 
 ## 13.0.0 — 20 July 2026
 
@@ -2188,7 +2692,461 @@
 ---PRODUCT---
 # Redgate Monitor 14
 <!-- source: https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html -->
-<!-- fetched: 2026-07-22 | latest: 14.26.0 (July 22, 2026) -->
+<!-- fetched: 2026-12-02 | latest: 14.42.0 (November 25, 2026) -->
+## 14.42.0 — November 25, 2026
+
+### Security Fixes
+- CVE-2026-118747 Updated the System.Formats.Cbor package to 10.0.15 to address a reported vulnerability. The vulnerability has a CVSS base score of 7.5 (High), but Redgate Monitor's use of this library has an environmental score of 6.5 (Medium). See https://github.com/advisories/GHSA-vmv3-wvjp-wqpj for more details.
+
+### New Features
+- The History tab of a PostgreSQL instance has a new Blocking processes (preview) section. It shows each blocking chain in the selected time range, with its total blocking time. Select a process to see its full blocking chain, and which sessions each process waits for or is queued behind. See Blocking processes.
+- Extended get_metrics MCP tool to add instance metrics for PostgreSQL, MySQL, Oracle and MongoDB.
+- Clicking the "custom message parameters" chips in the notification settings page will now add their contents to your custom message.
+
+### Improvements
+- Enterprise edition - REST API v2 is now out of preview.
+- Enterprise edition - The Permissions page now includes Azure SQL Database servers, databases and users.
+- On the Analysis page, you can now hide a metric from the graph and show it again, without removing it from the list. Select the eye icon on the metric.
+- The help text for SQL Server Logical reads and Physical reads now explains how the two relate.
+- Collecting Aurora PostgreSQL error logs and query plans now uses less memory and CPU.
+- The chips (also known as labels, tags, or pills) in Monitor have been visually revamped to match Redgate's design system.
+- With more than one Base Monitor, pages such as the Alert inbox now load faster. The website connects to all Base Monitors at the same time, and reuses idle connections between requests.
+- Alert counts on the "All server" node of the tree in the Alert Inbox now correctly sums up values across Base Monitors.
+
+### Bug Fixes
+- Fixed an issue where PowerShell cmdlets such as Get-RedgateMonitorMonitoredObjectStatus did not say which monitored object was not found, when they were called with -ErrorAction Stop.
+- Fixed an issue where the Include copy-only backups toggle on the Backups page worked the opposite way to its label, and the Databases with no backups filter did not use it.
+- Fixed an issue where the Excel export on the Backups page ignored the tag filter and the Include copy-only backups toggle.
+- Fixed an issue where if SQL Audit failed to read due to a timeout, it wouldn't attempt again for 24 hours.
+- Fixed an issue where some Aurora PostgreSQL error log entries and query plans were missing.
+- Fixed an issue where the Global Dashboard did not show why collection was paused for a suspended PostgreSQL, Oracle, MySQL, MongoDB or Amazon RDS instance, or a suspended Azure SQL server or database.
+- Fixed Postgres top queries tracking
+
+### Breaking Changes
+- Enterprise edition - Breaking change - The REST API v2 now uses one metric id for each of these database metrics on all SQL Server instances and Azure SQL Database: the virtual log file count, Database.File.VirtualLogFile.Count, and the transactions and log flush metrics, Database.Performance.TransactionsPerSecond, Database.Performance.ActiveTransactions, Database.Performance.LogBytesFlushedPerSecond, Database.Performance.LogFlushesPerSecond and Database.Performance.LogFlushWaitsPerSecond. The ids of these metrics that start with SqlInstance.Database. no longer exist.
+
+## 14.41.0 — November 19, 2026
+
+### Bug Fixes
+- Fixed an issue where users and access tokens with restricted access got alerts for every server on a Base Monitor with a PostgreSQL repository from the REST API alerts endpoints.
+- Fixed an issue where machine metrics for servers monitored over WinRM had gaps that lasted from minutes to hours. A WinRM request that does not finish now fails after 5 minutes, and Redgate Monitor no longer reconnects to a server when only a query failed.
+- Fixed an issue where the Physical memory alert details showed a later time than when memory went above the threshold.
+- Fixed an issue where a Windows machine could stop showing CPU data after it was unavailable, until the Base Monitor service restarted.
+- Fixed an issue where opening an alert or the Alerts page showed "Internal Server Error" on large estates with a SQL Server repository, because the alert query timed out.
+- Fixed an issue where overview pages with many databases, disks or SQL processes took several seconds to show the CPU, memory and other graphs at the top of the page.
+- Fixed an issue where a legacy report graph failed to load when one of its metrics no longer existed.
+- Fixed an issue where a Windows machine monitored over WinRM showed Internal Redgate Monitor error when it could not read volume labels. It now shows Monitoring with limited sampling.
+- Fixed an issue where the Instance unreachable alert stayed raised after the instance came back but rejected the monitoring login.
+- Enterprise edition - Fixed an issue where REST API v2 endpoints returned a 500 error when a list parameter, such as metricIds or entityIds, had an empty value. They now return a 422 error.
+- Enterprise edition - Fixed an issue where REST API v2 filters with comma-separated values, such as status=Monitoring,Suspended, returned the wrong results. Comma-separated and numeric values now return a 422 error. Repeat the parameter for each value instead.
+- Enterprise edition - Fixed an issue where the /api/v2/alerts/data REST API endpoint returned another Base Monitor's custom alerts when alertIds named a custom alert.
+- Enterprise edition - Fixed an issue where the /api/v2/alerts/data REST API endpoint returned alerts from every server on a Base Monitor with a PostgreSQL repository, when none of the requested entityIds was a monitored server.
+- Fixed an issue where REST API v2 metrics/data merged the replicas of an availability group into one series, and did not show the availability group and replica of availability group databases.
+- Fixed an issue where REST API v2 metrics/data and top queries endpoints returned error 500 for a startTime or endTime near the minimum or maximum date. They now return error 416.
+- Fixed an issue where the Current Activity tab would fail to load, and users were unable to browse from the Current Activity tab to other tabs in the server overview page.
+
+### New Features
+- Redgate Monitor now rejects an unknown role when you create an access token or add or edit a user through the API. Previously, an unknown role gave the Read Only User role.
+- The get_top_waits MCP tool now supports PostgreSQL instances and Aurora clusters. It returns the wait event types and wait events that the PostgreSQL Waits page shows, for all databases on the instance.
+- Fixed an issue where the website could not connect to the base monitor after a new install until the services were restarted.
+- Fixed an issue where the For box on the new reports page did not list the nodes of a cluster.
+- Fixed an issue where the Server uptime table tile on the new reports page showed only about 10 instances. It now shows every instance, as the classic report does.
+- Fixed an issue where the installer added Windows Firewall rules when it checked whether a port was available.
+
+### Improvements
+- get_monitored_servers now returns entity information for Azure SQL Databases and Azure SQL Elastic Pools.
+- A webhook request now times out after 30 seconds. A webhook that times out is retried once after 10 minutes.
+- REST API v2 responses now have an X-Unavailable-Base-Monitors header when a Base Monitor is unavailable. The header lists the unavailable Base Monitors, so a client can tell that the response leaves out their data.
+
+## 14.40.0 — November 12, 2026
+
+### New Features
+- Redgate Monitor has changed the way it handles SSH verification of a host when using SSH to connect. All connections made to a given SSH endpoint are pinned to that endpoint’s public key. If a new key is provided to Monitor (including via an alternative key on the same trusted endpoint), Monitor will stop monitoring with the status "SSH host key not trusted". From PowerShell, use Set-RedgateMonitorSshHostKey or the -SshHostKey parameter of New-RedgateMonitorLinuxHost to set the trusted key. Use Clear-RedgateMonitorSshHostKey to clear it.
+- Fixed an issue where a standalone SQL Server could not be added when the Failover Clustering feature was installed on the machine but the machine was not part of a cluster.
+- Fixed an issue where, with a group selected in the Alert inbox, adding a comment to all alerts added no comments on a Base Monitor with a PostgreSQL repository.
+
+### Improvements
+- Redgate Assistant is now generally available. See Redgate Assistant for more information.
+- Dates and times are now shown more consistently. More places follow your 12-hour or 24-hour clock setting, for example the low memory alert details and emails, deadlock process details, and the Last updated at time on cluster and availability group overviews.
+
+### Bug Fixes
+- Fixed an issue where an error from a proxy or load balancer between the browser and the Redgate Monitor website showed as a JSON parse error.
+- Fixed an issue where the Alert settings page showed "Failed to load alert settings" for a group or server on a PostgreSQL repository, when a custom metric alert did not apply to that group or server.
+- Fixed an issue where some servers and databases were filtered incorrectly on alerts pages.
+- Fixed an issue where custom PostgreSQL repository connection string settings, such as Maximum Pool Size, were lost on upgrade.
+- Fixed an issue where scheduled report emails did not include the report PDF when the report name contained special characters such as &, #, + or %.
+- Fixed an issue where alert counts on overview pages and in summary reports included alerts from servers with similar names.
+- Fixed an issue where calculating machine CPU, memory and disk percentiles could raise Monitoring error (host machine data collection) alerts and leave the percentiles out of date.
+- Fixed an issue where, with a group selected, the Global dashboard showed no alerts from a Base Monitor with a PostgreSQL repository, and the alert details page could not move to the next or previous alert.
+- Fixed an issue where an Amazon RDS or Aurora host with an incorrect database identifier showed no error and collected no host metrics.
+- Fixed an issue where the sensitive action log sometimes did not record an action.
+
+## 14.39.0 — November 4, 2026
+
+### New Features
+- Monitoring of PostgreSQL instances running on Google Cloud AlloyDB for PostgreSQL is now supported.
+- PowerShell alert settings cmdlets have a new optional -DatabaseEngine parameter. Without it, settings from Get or New keep their database engine, and other settings use SQL Server, so existing scripts are unaffected.
+- Monitoring of backups for self-managed PostgreSQL instances that use pgBackRest is now supported. See Monitoring PostgreSQL backups.
+- The Backup overdue and Differential backup overdue alerts now also support self-managed PostgreSQL instances that use pgBackRest. See List of alerts.
+- Added a warning banner about Query analysis and Alert analysis being deprecated and replaced by Redgate Assistant on settings page.
+
+### Improvements
+- Alerts pages load considerably faster on large estates. Filtering alerts by server no longer slows down as the number of monitored servers grows.
+- You can now export Top Queries data to Excel for all monitored server types: SQL Server, PostgreSQL, Oracle, MySQL and MongoDB.
+- The SQL Server replication page now scrolls only the table, not the whole page. The table has no pages, so you can scroll through every job.
+- The get_alerts, get_top_queries, get_top_waits and get_queries_per_wait MCP tools now take an optional maxResults parameter that sets how many results they return. The defaults do not change: 175 for get_alerts and 10 for the other tools.
+- With the RemoveUndetectedSqlServers feature flag on, Base Monitor now removes an undetected SQL Server instance only after it has stayed undetected for at least 10 minutes, not on the first missed detection run.
+- The MCP tools get_queries_per_wait, get_blocking_processes and analyse_query_history now identify a query only by its queryCir, as returned by get_top_queries. They no longer accept queryId. These tools and find_query_regressions return a statement's QueryCir instead of its QueryId.
+
+### Bug Fixes
+- Fixed an issue where the alert details page did not show the System processes tab for alerts on Windows machines that host PostgreSQL instances.
+- Fixed an issue where Oracle error log collection used a large share of the monitored server's CPU when the alert log was large.
+- Fixed an issue where the Base Monitor's memory use kept growing when the Log entry alert was enabled and a monitored SQL Server wrote multi-line entries to its error log.
+- Fixed an issue where the Top Queries table for an Amazon Aurora PostgreSQL cluster did not show some queries with a high execution count and a low duration, although they were in the Excel export.
+- Fixed an issue where Cluster failover alerts for Aurora PostgreSQL clusters showed that the alert data was purged.
+- Fixed an issue where the Top waits table on the Oracle overview showed a wait rate under the heading Avg wait time (ms). The column is now Wait time (ms/sec). The DB CPU row now shows n/a for Total waits and can no longer be expanded, because CPU time is not a wait event.
+- Fixed an issue where the API returned 404 for names that contain a forward slash, for example SQL Server Agent jobs and databases.
+- Fixed an issue where the date range on the Indexes tab started later than the selected Usage period, although index data existed for the whole period. The index usage values were correct for the whole period.
+
+## 14.38.0 — October 28, 2026
+
+### Improvements
+- Alert settings can now be copied across monitored servers from the Configuration > Alert settings page. See the documentation for more information.
+- Enterprise edition - Login failed events displayed in the SQL Audit tab of the Permissions page.
+
+### New Features
+- Enterprise edition - Monitoring of Microsoft Entra ID is now supported. See the documentation for more information.
+- MCP clients that call the get_sql_server_* tools by name stop working as the SQL Server-specific tools are no longer available. Please use the new set of database-agnostic tools.
+
+### Bug Fixes
+- Fixed an issue where the alert suppression window dialog crashed when you changed a window created with PowerShell to repeat monthly. PowerShell now saves a default schedule position for one-off and weekly windows.
+- Fixed an issue where, when the Alert inbox showed only unread alerts, Newer and Older on the alert details page also went to alerts that were already read when the inbox loaded. Also, when you select all alerts across all pages in the inbox, Clear, Read and the More actions no longer change alerts that were raised or updated after the inbox loaded.
+- Fixed an issue where the Month time range on the Reports page showed only the part of the month up to the end date. It now shows the month before the end date.
+- Fixed an issue where the SQL Server backup history query used more resources than before 14.28 on servers with a large msdb backup history.
+- Fixed an issue where Disk space alerts that were short or recently raised showed no database files for the disk. The alert details page now shows the database files on the disk and the disk space used by each SQL Server instance. The alert email now shows the disk space used by each SQL Server instance. This applies to Windows and Linux machines, Amazon RDS for SQL Server and Azure SQL Managed Instance.
+- Fixed an issue where SQL Audit could miss an event that happened within a few milliseconds after the last event collected in the previous sample.
+- Fixed an issue where users who logged in with OpenID Connect could not see servers on additional Base Monitors for up to 5 minutes after they logged in.
+- Fixed an issue where Enterprise features did not work with Enterprise trial licenses.
+- Fixed an issue where the alert counts on the cluster overview included alerts from suspended SQL Server instances while using a PostgreSQL with TimescaleDB repository. Also, a suspended SQL Server instance with an underscore in its name no longer hides the alerts of other instances with similar names.
+- Fixed an issue where the Server configuration change log showed changes to database encryption keys when no values had changed while using a TimescaleDB repository.
+- Fixed an issue where the Servers tab of the Permissions page showed no servers when monitored Active Directory groups shared a nested group.
+- Fixed an issue where Oracle top queries sampling wrote redo on the monitored database on every sample.
+- Fixed an issue where the SQL Server connection properties dialog did not show the default execution time-out of 300 seconds.
+- Fixed an issue where sampling of a Windows server failed with a dmtfDate error when WMI returned a date as a numeric string.
+- Fixed an issue where Monitor collected no CPU data for a Windows machine when the processor performance counters in WMI had no total instance.
+
+## 14.37.1 — October 23, 2026
+
+### Improvements
+- Our Docker images now include the eMudhra CA update. For details, see our statement on the eMudhra CA compromise.
+
+## 14.37.0 — October 21, 2026
+
+### Improvements
+- Query analysis and Alert analysis are now powered by Redgate Assistant. See https://www.red-gate.com/monitor14/redgate-assistant for details.
+- The Cloud migration (preview) tab now recommends SQL Server on Amazon EC2 as well as Amazon RDS. Redgate Monitor collects EC2 instance prices from AWS to find the most suitable EC2 instance for the workload.
+- The Estate > Disks page now shows disks for all monitored Linux machines, not only machines running SQL Server.
+- The Auto detect cluster name option in the Windows Connection Properties dialog now has a help icon that explains what the option does.
+- SQL Server top queries data can now be exported to Excel. See 'Export' button in the Top queries section of the Server overview.
+- Typing an invalid date on the server overview no longer causes the page to crash.
+- The REST API and the PowerShell module now return HTTP 503 (Service Unavailable) instead of 500 or 401 when the base monitor is unavailable or is starting up. You can retry requests that only read data. Before you retry a request that changes data, check whether the change was made, because the connection can fail after the base monitor makes the change. When the base monitor version does not match the website version, they return HTTP 502 (Bad Gateway). Other server errors still return 500.
+
+### New Features
+- You can now add, edit, and delete annotations on the Server Overview activity graph. Select Annotations mode on the graph, then add a note to a point in time, such as a deployment or a configuration change.
+
+### Bug Fixes
+- Fixed an issue where Top queries for a PostgreSQL server could leave out queries that became busy recently.
+- Fixed an issue where the Log flushes column and graph on the Availability Group overview page showed no data for availability groups that are not on a cluster.
+- Fixed an issue where the export from the SQL Server licensing page showed a core license requirement for Developer, Express, and Evaluation editions. These editions do not need a license.
+- Fixed an issue where the upgrading database page wasn't shown when installing Monitor on a fresh database.
+- Fixed an issue where the Base Monitor could crash when an SSH connection to a Linux machine was slow.
+- Fixed an issue where some Linux machines stopped reporting processor data after several weeks of uptime.
+- Fixed an issue where the Analysis graph went blank and failed to render when two series had the same metric name on the same server.
+- Fixed an issue where servers in an alert suppression window appeared under the Suspended status filter on the Monitored servers page. These servers now have their own Alert suppression window filter option.
+- Fixed an issue where the Analysis tile on the Reports page wouldn't load for standalone Windows machine.
+- Fixed an issue where system databases that SQL Server itself hides, such as mssqlsystemresource and the platform-specific model_* databases on SQL Server 2022 and later, Azure SQL Database and Azure Managed Instance, were listed on the server overview's Databases tab.
+
+### Breaking Changes
+- Breaking change - The REST API V2 now returns entity type as an array of strings instead of a single string. This also includes refinements to the entity types to allow easier understanding of the monitored entities.
+
+## 14.36.0 — October 14, 2026
+
+### Bug Fixes
+- Fixed an issue where a user and an API token with the same name could receive each other's access for up to 5 seconds.
+- Fixed an issue where old alert numbers stayed on the Server overview page's activity graph after each refresh, away from their alert markers.
+- Fixed an issue where opening an alert detail page could show as "No alert found" if its monitored entity had not reported recent data.
+- Fixed an issue where Analysis tiles didn't respect the report level entity override.
+- Fixed an issue where the View alerts button on the Availability group and Cluster overview pages showed no alerts if the alert inbox was last set to a specific date range.
+- Fixed an issue where deleting an annotation on a TimescaleDB data repository deleted every annotation for that instance, instead of only the selected one.
+- Fixed an issue where the View actual plan button was replaced by a Learn how to enable actual plans link for queries on Azure SQL Database and Azure SQL Managed Instance, even though these always return actual plans without any opt-in setting.
+- Fixed an issue where changing one notification setting on an alert, using the API or PowerShell, could also turn on ServiceNow notifications for that alert.
+- Fixed an issue where a custom metric could get more than one alert. This stopped the Custom metrics page from loading and caused repeated errors in the Base Monitor log.
+- Fixed an issue where the Top waits tile on the Reports page could fail to load on a TimescaleDB data repository.
+- Fixed an issue where a locked Oracle monitoring account showed as an internal Redgate Monitor error.
+- Fixed an issue where Oracle wait class sampling wrote redo on the monitored database on every sample.
+
+### Improvements
+- Redgate Monitor MCP server: Connect an AI assistant such as Claude Code or GitHub Copilot in VS Code to your self-hosted Redgate Monitor. It can then answer your questions using read-only tools that pull data straight from Monitor. See https://www.red-gate.com/monitor14/mcp-server for details.
+- Baselines are now shown on report analysis tiles.
+- Blocking process grids on the Server overview page and in the blocking-tree table view can now be exported to CSV.
+- Configuration > Monitored servers page now reports a 'limited sampling' warning when SQL Server services are present on a monitored server, but are not visible to the account being used for monitoring.
+- The Availability Group and Cluster overview pages now show a "Last updated at" label next to the auto-refresh control.
+- Making changes to tiles of a report no longer fail if the report's schedule is in an invalid state.
+
+### New Features
+- The Server Overview activity graph has a new Annotations and Alerts filter to show or hide alert and annotation markers.
+
+## 14.35.0 — October 7, 2026
+
+### Improvements
+- Enterprise edition - Configuration compliance templates can now be limited to checking only certain SQL Server versions and platforms.
+- Enterprise edition - Center for Internet Security (CIS) SQL Server 2022 configuration compliance template now targets only SQL Server 2022 servers. (This is configurable if you want the old behavior back.)
+- Enterprise edition - CIS Configuration compliance templates for SQL Server 2025, 2022, and 2019 are certified by CIS.
+- On the Configure Alerts page, the Security alerts category is now visible but locked for customers without an Enterprise license.
+- The baseline, time, and refresh controls on the Server Overview activity graph can now be collapsed.
+- Updated notes in the custom metrics help that the read-only guidance is not enforced.
+- Enterprise edition: The help for the CIS Microsoft SQL Server 2019, 2022, and 2025 Benchmark templates on the Configuration compliance page now shows the "CIS Benchmarks Certified" logo.
+- On the Security -> Permissions pages, grid column order, width, sort order, filters, and page size now persist across a page refresh. Each grid has a Restore default view button. Filters and page size saved before this release reset once.
+- Cluster shared volume (CSV) mount points are now correctly displayed on the cluster overview page
+- PostgreSQL instances hosted in Google Cloud will now appear via the Get-RedgateMonitorMonitoredObject PowerShell cmdlet.
+- Redgate Monitor no longer includes the original Cluster and Availability Group overview pages.
+- Standard users can now create, edit, and delete annotations through the PowerShell module. Previously this required Administrator access.
+
+### New Features
+- Enterprise edition - Database-level configuration compliance template added for SQL Server 2022 based on CIS benchmark.
+- Enterprise edition - Server- and database-level templates added for SQL Server 2025, 2019, 2017, and 2016 using automated checks from the CIS benchmarks.
+- Monitoring of PostgreSQL instances running on Windows is now supported. See the documentation for more information.
+- Added help text about security best practices when configuring credentials to monitor SQL Server, PostgreSQL, and Oracle servers.
+- Fixed an issue where the sensitive action log did not record some actions, such as adding or testing an Oracle instance and adding a SQL Server.
+- Fixed an issue where the Server downtime tile on the Reports page did not list recent downtime events when many alerts had been raised in the chosen time period. This affected both the new and the classic Reports experience.
+
+### Bug Fixes
+- Fixed an issue where the Configuration tab for a PostgreSQL server showed no settings on a TimescaleDB data repository.
+- Fixed an issue where alert numbers on the Server overview page's activity graph could appear over the graph lines instead of below them.
+- Fixed an issue where a Backup overdue, Log backup overdue, or Differential backup overdue alert could raise a false alert on an Availability Group when one replica was briefly slow to report its backup status.
+- Fixed an issue where Top queries sampling failed for a MySQL server with the sql_require_primary_key setting enabled.
+- Fixed an issue where the backup overdue alert's details showed the backup time and replica name from the wrong availability group, on a cluster that hosted multiple availability groups with a database of the same name.
+- Fixed an issue where a percentage-based alert with multiple thresholds, such as Processor (CPU) utilization, could raise and label an alert at a disabled severity level.
+- Fixed an issue where saving a custom metric could fail and leave its schedule unregistered, if another metric on the same target used the same collection schedule.
+
+## 14.34.0 — September 30, 2026
+
+### Improvements
+- Custom metrics are now disabled by default on installations that have no custom metrics for security reasons. Installations that already have custom metrics are not affected. See the documentation for more information.
+- The Save credentials option on the repository connection page of the Base Monitor installer now works for SQL Server authentication.
+- Native High Availability is now available for Base Monitors backed with TimescaleDB data repositories.
+- The get_sql_server_blocking_processes MCP tool now also returns the full blocking chains a single statement took part in when given a statementId.
+
+### New Features
+- Added the ability to choose which account runs the Base Monitor Windows service - a specific Windows user, a group Managed Service Account (gMSA), or Local System - independently of the repository connection. Previously, using SQL Server authentication or a PostgreSQL repository forced the service to run as Local System.
+- Enterprise edition - Added disk-usage endpoint to V2 of the REST API. Allows fetching of current disk usage data across the estate.
+- Connection properties, such as encryption and trust server certificate, can now be edited when adding a SQL Server hosted on Google Cloud, in line with the other SQL Server types.
+- Enterprise edition - Added dropdown options for product version, edition and collation in Configuration compliance.
+- Added a warning when adding a server without testing the connection first. You can turn this off in the display settings.
+- Linux-based Base Monitor now supports authenticating to Azure SQL Server and Azure SQL Managed Instance using Microsoft Entra Managed Identity.
+
+### Bug Fixes
+- Fixed an issue where monitored machines without a public IP address were not matched to their Azure or AWS virtual machine on the Estate -> Cloud costs page.
+- Fixed an issue where PostgreSQL database performance data stopped being collected when a server reported a negative rollback count.
+- Fixed an issue where Aurora PostgreSQL instances were missing from the Overview page if their cluster did not automatically monitor cluster instances.
+- Fixed an issue where top waits and top queries tabs on alert details page were showing no data available.
+- Fixed an issue where the PowerShell module's annotation cmdlets failed for a monitored SQL Server instance identified by its machine name, such as a local default instance.
+- Fixed an issue where collecting a large Aurora PostgreSQL log file could exhaust memory and stop monitoring.
+- Fixed an issue where PostgreSQL replication monitoring failed for a replica connection with no client address.
+- Fixed an issue where the Estimates and actuals drift metric on the Top queries page reported row drift for queries that SQL Server estimated correctly. Drift is now measured across all threads of a parallel plan, and it accounts for operators that run more than once, including on the inner side of a parallel join. Drift recorded before this release is not corrected.
+- Fixed an issue where an invalid regex in a Long running query alert's filters stopped the alert from raising, with no error shown when saved.
+- Fixed an issue that caused ServiceNow notifications to fail with an error when rate-limited
+
+### Breaking Changes
+- Fixed an issue where a cloud service credential could be deleted while still in use by a monitored server or a Microsoft Entra ID connection, breaking that entity's monitoring. Deleting an in-use credential is now blocked, including through the PowerShell module's deprecated Service Principal Credential cmdlets.
+- Fixed an issue where the MCP endpoint (/mcp) returned 404 Not Found for unsupported HTTP methods instead of 405 Method Not Allowed, which could cause some MCP clients to drop the connection unexpectedly.
+
+## 14.33.0 — September 23, 2026
+
+### Bug Fixes
+- Updated Moment.js to 2.31.0 to address a directory traversal vulnerability in the dependency (SNYK-JS-MOMENT-19821607). Monitor is not affected by this vulnerability because it uses Moment.js in the browser, whereas exploitation requires server-side Node.js execution with untrusted, non-string input passed to moment.locale().
+- Fixed an issue where reordering the columns on the Current activity page was lost on refresh.
+- Fixed an issue where logging out of Redgate Monitor would not log the user out of Redgate Assistant.
+- Fixed an issue preventing the temp I/O graph from rendering correctly on Oracle server overview pages.
+- Fixed an incorrectly labelled column on the Oracle top waits table ('Total wait time (ms)' corrected to 'Total waits').
+- Fixed an issue where the Configuration > Groups page couldn't move multiple selected items by dragging and dropping
+- Fixed an issue where logging out of Redgate Monitor with OpenID Connect authentication showed a "page cannot be found" error after the identity provider redirected back to Monitor.
+- Fixed an issue where a security read-only user saw no data on the Security pages.
+- Fixed an issue where removing an Oracle Data Guard configuration from Monitor stopped the retention job from running.
+- Fixed an issue causing no alerts to show on the Alert Summary tile in the Reports page when a large number of alerts were raised within the chosen time period.
+- Fixed an issue where the blocking processes grid on the Server overview page showed an error if the same blocked session appeared under more than one head blocker.
+- Fixed an issue where an analysis graph tile on the Reports page drew a straight line across a period with no data. The tile now breaks the line, as the Analysis page does.
+- Fixed an issue where Amazon RDS SQL Server instances showed an internal error if SQL Server Audit was configured to publish to CloudWatch only, without an S3 target.
+- Fixed an issue where machine percentiles were recalculated after every Base Monitor restart.
+
+### New Features
+- The Estate -> Cloud costs page has a new Cloud migration (preview) tab. Use it to plan a move of SQL Server instances on virtual machines to the cloud. AWS RDS is the only target for now.
+- Added a Multi subnet failover option to the repository connection properties in the Redgate Monitor Windows installers, for repositories hosted in a multi-subnet Availability Group.
+- Enterprise edition - Added SQL Audit support for Google Cloud Platform SQL Server.
+- Enterprise edition - Added alerts and alerts/data endpoints to V2 of the REST API. Allows fetching alert types and alert data across the estate.
+- The Configuration page section previously named PowerShell API is now named API, with a new icon, reflecting that it covers both the PowerShell API and the REST API.
+- Consolidated the SQL Server entity types into a single SQL Server option in the Add server dialog, in line with other entity types.
+- It is now possible to test Azure Managed Instance connection before adding it as a Monitored Server.
+- Fixed an issue where emails were not sent if SMTP authentication had been configured in Monitor but the SMTP server did not support authentication.
+
+### Improvements
+- Blocking processes on the Server overview page can now be viewed as a grid, in addition to the existing graphical view, with a toggle to switch between the two in the blocking process details dialog.
+- Query waits trend (preview) tab is now available on the server overview page for SQL Servers.
+- Redgate Assistant (RGA) (preview) is now available on Monitor SaaS.
+- The server overview page for Aurora clusters now shows CPU and Memory snapshot metrics for each instance instead of for the cluster as a whole.
+- The PostgreSQL Top queries table now shows the database user that ran each query.
+- Top queries search results are no longer limited to 1000.
+- MCP tools now respond to a malformed CIR parameter with an actionable error message instead of a generic unexpected-error message.
+- The Virtual machines estate page now shows P50, P95 and P99 percentiles for machine metrics (CPU, memory, disk IOPS and network throughput) over the selected period. Usage figures, both for the machine and for each of its disks, now show the median (P50) rather than the average.
+- The PostgreSQL configuration table on the Server overview page now has optional Requires reboot and Restart pending columns, available from the columns menu, and can now show 10, 25, 50 or 100 settings per page.
+- The get_sql_server_queries_per_wait MCP tool now also returns the wait types recorded for a single statement when given a statementId.
+- The get_sql_server_actual_query_plan and get_sql_server_estimated_query_plan MCP tools now return query plans in a compact RPN text notation instead of XML.
+- AI Query Analysis and AI Alert Analysis will now explicitly state that they cannot be used when offline licensing is in use.
+- The Cloud provider column in the Estate -> Cloud costs page has been renamed to Platform, and indicates machines considered on-premises as well.
+- The Estate -> Virtual machines page has been renamed to Estate -> Cloud costs to better reflect the content and value of the page.
+
+## 14.32.3 — September 22, 2026
+
+### Bug Fixes
+- Fixed an issue where the Server overview page was slow to load and put a high load on the repository for servers with a long history of blocking processes.
+
+## 14.32.2 — September 16, 2026
+
+### New Features
+- Fixed an issue where checking for new SQL Server Agent job history put a high load on the repository.
+
+## 14.32.1 — September 11, 2026
+
+### Bug Fixes
+- Cards on global dashboard now show the correct metric values
+
+## 14.32.0 — September 10, 2026
+
+### Improvements
+- The additional alert text query on a custom metric can now return more than one value. A query returning several columns or rows is collected as a table and shown as one on the Alert details page and in alert emails. A query returning a single string value behaves exactly as before.
+- Disk usage now shows for Azure Managed Instances in their server overview pages.
+
+## 14.31.0 — September 3, 2026
+
+### Improvements
+- Redgate Assistant (preview) is available now on Server overview pages for SQL Server on Windows.
+- Azure Flex hosts can now authenticate using a user-assigned managed identity, registered as a shared credential on the Configuration > Cloud Services page.
+- Enterprise edition - A preview of version 2 of the REST API is now available, with endpoints to list monitored servers and query their metric data.
+- MCP tools now respond to a malformed CIR parameter with an actionable error message instead of a generic unexpected-error message.
+- The Virtual machines estate page now shows P50, P95 and P99 percentiles for machine metrics (CPU, memory, disk IOPS and network throughput) over the selected period. Usage figures, both for the machine and for each of its disks, now show the median (P50) rather than the average.
+- The code property of 401/403 responses in the REST API has been removed because it duplicated the http status code.
+
+### New Features
+- Added a new PostgreSQL Aurora DB instance view to graph CloudWatch metrics across all instances within your cluster.
+- MongoDB instances can now be configured to connect over TLS, with options to trust self-signed certificates and customize connection and server-selection timeouts, via a new connection properties dialog on the Add server and Edit credentials pages.
+- Consolidated the SQL Server entity types into a single SQL Server option in the Add server dialog, in line with other entity types.
+- It is now possible to test Azure Managed Instance connection before adding it as a Monitored Server.
+
+### Bug Fixes
+- Fixed an issue where the PostgreSQL configuration table on the Server overview page failed to load.
+- Fixed an issue where the "Instances ordered by lowest uptime" report tiles listed the instances with the _highest_ uptime, omitting the instances that had actually been unreachable.
+- Fixed an issue where installing a custom metric from sqlmonitormetrics.red-gate.com pre-filled the alert to be raised when the metric falls _below_ the thresholds, even when the metric was designed to alert when the value rises above them.
+- Fixed an issue where cumulative metrics, such as Top queries execution count and wait time, could display incorrect values when the time period under inspection straddled the Base Monitor's data retention boundary.
+- Fixed an issue where very occasionally, sampled data was not inserted into the TimescaleDB data repository when the number of parameters exceeded the 65,535 limit.
+- Fixed an issue where index usage was not being reported accurately when using a TimescaleDB repository.
+
+## 14.30.0 — August 26, 2026
+
+### Improvements
+- The improved Reports experience is now the default experience, featuring enhanced tiles and a modern interface. Scheduled PDFs still use the classic experience, but can be opted-in via Report Settings. Users can still switch back to the classic experience if needed.
+- Enterprise edition - The CIS for SQL Server 2022 templates have been updated from v1.2.1 to v1.3.0.
+- Read-only MongoDB replica set secondaries can now be monitored.
+- Cleared alerts are now automatically uncleared if their severity subsequently increases.
+- Modernize Alert Settings table to improve multi-select experience.
+- The get_metrics tool (available to Redgate Assistant and third-party MCP clients) can now retrieve additional metrics - lock wait time, CPU/disk queue length, disk transfers/sec, and memory paging rate.
+- Show base monitor name in Alert Settings' "Inherited from" column when multiple base monitors exist and inheriting from the base monitor's settings.
+- Redgate Assistant (preview) - When the user's login has expired (for example after an upgrade), the assistant now explains that the page needs refreshing instead of failing with a 401 error.
+- Viewing the "current activity" tab on a server overview no longer prevents navigation away from that tab.
+- Error responses in the REST API now consistently show property names in camel case.
+
+### New Features
+- Enterprise edition - New alert type for repeated login failures. This alert is raised when there are a number of SQL Server login failures in a specified window of time. Requires the SQL Server audit log to be enabled on the database.
+- New alert type for table bloat on PostgreSQL. This alert is raised when the percentage of dead tuples on a PostgreSQL table exceeds a set threshold.
+- Added a Configuration tab to the PostgreSQL server overview page, showing the instance's current configuration parameters and recommendations for important settings.
+- The SQL Server configuration estate page is now Server configuration, with a new PostgreSQL tab listing your monitored PostgreSQL servers with the number of critical settings and warnings in each server's configuration, based on recommended values.
+- Enterprise edition - New Security user role that allows read-only access to Security pages without full admin access.
+- The new Cluster and Availability Group Overview pages are the new default experience.
+- New MCP tools to retrieve top blocking processes for SQL Server instances, and to drill into an individual blocked children processes.
+- Added the TopProcedures-SampleWindowHours key-value pair which configures how far back in time Redgate Monitor will look when sampling Top Procedures data. Increasing this will increase the load on all sampled servers, as more executions will be used when calculating the top stored procedures. The default is 25 hours, the maximum is 169 hours.
+
+### Bug Fixes
+- Fixed an issue where the "Instances ordered by lowest uptime" report tiles listed the instances with the _highest_ uptime, omitting the instances that had actually been unreachable.
+- Fixed an issue where backup overdue alerts would not raise if two clusters monitored by the same Base Monitor had Availability Groups with the same name.
+- Fixed an issue where databases and Availability Group replicas would show separately if their casing differed from the primary.
+- Fixed an issue where query executions would not be collected for SQL Server 2017 14.0.1000.169.
+- Fixed an issue where a read-only Azure SQL Database, such as a failover group secondary, would incorrectly show as being in an error state because the deadlock Extended Events session cannot be created on it.
+- Fixed an issue where an item could be missing its color in the legend of a chart when its name contained certain characters
+- Fixed an issue where the y-axis of a stacked graph could be scaled too low when one of its series had only recently started sampling
+- Fixed an issue where error log data for PostgreSQL on Google Cloud SQL was missing the database, user, or host if log_line_prefix didn't include all three.
+- Fixed an issue where the Base Monitor service could become unresponsive and require a manual restart after monitoring a large number of unreachable Windows-based SQL Server hosts for an extended period.
+- Fixed an issue where editing credentials for multiple SQL Server instances at once could unintentionally reset their Port and Trust Server Certificate settings.
+- Fixed an issue where an Amazon Aurora PostgreSQL cluster could show as healthy on the Global Dashboard while an instance in that cluster had an active alert. The cluster's row now shows the most severe alert raised on any of its instances or their hosts.
+
+## 14.29.0 — August 11, 2026
+
+### New Features
+- The -EncryptConnection parameter on the PowerShell cmdlets New-RedgateMonitorSqlServer, New-RedgateMonitorAzureSqlManagedInstance and New-RedgateMonitorGoogleCloudSqlServer now accepts Optional, Mandatory and Strict. $false and $true are still accepted, and mean Optional and Mandatory.
+- Fixed an issue introduced in 14.14 where adding a SQL Server instance through the PowerShell API used Strict connection encryption when none was specified, rather than Optional.
+- Added a DiskUsageDetailsWeeklyGranularity feature flag to reduce the Disk Usage Details history graph to weekly, rather than daily, granularity.
+
+### Improvements
+- All base monitors are now shown at once in the tree in the Alert Settings page, rather than using a Base Monitors dropdown in the corner.
+- Update-RedgateMonitorMonitoredObjectCredential PowerShell cmdlet now accepts -WmiConnectionMethod and -EncodePortInServicePrincipalNameForWinRM to switch a Windows Cluster or Standalone Machine between DCOM and WinRM.
+
+### Bug Fixes
+- Fixed an issue where error log alert settings for PostgreSQL instances would incorrectly return SQL Server settings with the PowerShell API.
+- Fixed an issue where the uptime figures on the Reports page, and in the emailed and printed PDF versions of a report, were wrong for any instance that had been unreachable.
+- Fix a issue introduced in 14.28.0 where, when editing an alert in alerts settings, the server tree would not render certain selected elements, such as disks and machines.
+
+## 14.28.0 — August 5, 2026
+
+### Improvements
+- Redgate Monitor can now run in a Docker container. Refer to the installation documentation to get started using the Base Service and Website images hosted on Docker Hub.
+- Redgate Assistant (RGA) (preview) is now available. See https://www.red-gate.com/monitor14/redgate-assistant for details.
+- MCP server (preview) is now available. See https://www.red-gate.com/monitor14/mcp-server for details.
+- Enterprise edition - Sensitive webhook notification headers are now masked in the Sensitive action log.
+- Improved SASL authentication handling when configuring an SMTP server for email notifications.
+- Alert notifications now include the value that triggered the alert and the threshold it crossed. For example, an email, Slack message or webhook for a Server waits alert now reads "Server waits reached 1.25 s/s (High threshold: 1 s/s)". For custom webhook templates, this text is available in the alertDetailText field.
+- Sorting the Alert Suppression Windows page by the Duration column now orders windows by their actual duration rather than alphabetically.
+- SaaS only - Sorting the Agents overview by the Last activity column now orders agents chronologically rather than alphabetically.
+
+### New Features
+- Enterprise edition - The SQL Server logon failure alert is now supported for Amazon RDS SQL Server instances.
+- Added an Instance Properties section to the Aurora PostgreSQL instance overview, showing key configuration details such as parameter group, size, and role.
+- Fixed an issue where refreshing the Analysis page after selecting one or more metrics could silently add an extra, unselected metric to the graph.
+
+### Bug Fixes
+- Fixed an issue where clicking an alert marker on the graph at the top of the Server overview page did not open the alert sidebar. The sidebar now opens showing the alert's details, or the list of alerts for a grouped marker.
+- Fixed an issue where a Logon failures report tile could crash the Base Monitor when targeting an entity that could not be resolved.
+- Fixed an issue where backup details supplied by Redgate SQL Backup, such as compression and encryption status, could be missing from the Backups page, most commonly for SQL Servers not running in UTC.
+- Fixed an issue introduced in 14.19 where Monitor ran more queries than necessary when collecting database size and space used from SQL Server instances. Offline databases on Amazon RDS and Azure Managed Instance are no longer sampled for size and space used, so they no longer log a collection error every minute.
+- Fixed an issue where SQL Server backups were not shown on the Estate > Backups page, and backup overdue alerts were raised incorrectly, when the database name recorded in the backup history differed in case from the actual database name.
+- Fixed an issue where server waits data was not collected from SQL Server instances whose database compatibility level was below 100.
+- Fixed an issue where some monitoring queries ran at the default deadlock priority rather than the lowest.
+- Fixed an issue where the blocking processes list on the Server overview omitted sessions depending on the selected time range.
+
+## 14.27.0 — July 29, 2026
+
+### Improvements
+- Sensitive webhook notification headers, such as an Authorization header, are now masked in the notification settings UI and API instead of being shown in plaintext.
+
+### New Features
+- Added a new "Power BI Report Server status" alert, so Power BI Report Server (the successor to SQL Server Reporting Services from SQL Server 2025) can be alerted on independently from SQL Server Reporting Service.
+- A new Reports experience is now available, providing a more modern interface and improved layout. Click on the Try it out link on the Reports tab.
+- New alert type for IO stalls is now available for SQL Server and MySQL. This alert is raised when the average time an IO operation spends stalled waiting on storage exceeds a threshold for a sustained duration.
+- Read-only databases can now be included on the Estate > Backups page by enabling the new IncludeReadOnlyDatabasesInBackups setting in the repository database. They remain excluded by default.
+
+### Bug Fixes
+- Fixed an issue where testing an Oracle custom metric failed if the query took longer than 15 seconds, even though scheduled collection allows up to 300 seconds.
+- Fixed an issue where custom metric test collection stopped if the browser tab was in the background while the test ran, showing an error instead of the results on returning to the tab.
+- Fixed an issue where the Alert Summary report tile could intermittently fail to load data on estates with a large number of active monitored servers.
+- Fixed an issue where SQL Server configuration compliance data was collected for customers without an Enterprise license.
+
 ## 14.26.0 — July 22, 2026
 
 ### New Features
@@ -6319,7 +7277,15 @@ arch 2025
 ---PRODUCT---
 # SQL Clone 5
 <!-- source: https://documentation.red-gate.com/clone/release-notes-and-other-versions/sql-clone-5-release-notes -->
-<!-- fetched: 2026-05-15 | latest: 5.6.28 (May 15, 2026) -->
+<!-- fetched: 2026-12-02 | latest: 5.6.29 (August 19, 2026) -->
+
+## 5.6.29 — August 19, 2026
+
+### New Features
+- Added -BlockSize parameter to New-SqlCloneImage PowerShell cmdlet for specifying block size when creating images from backups. This can improve restore performance when SQL Server reports Event 3285 filemark alignment warnings.
+
+### Improvements
+- Retain comments in the stored proc definition template
 
 ## 5.6.28 — May 15, 2026
 
@@ -9146,3 +10112,71 @@ arch 2025
 
 ### Breaking Changes
 - Remove support for storing passwords in the project file; passwords are now stored in the Windows Credential Manager
+
+---PRODUCT---
+# Flyway Insights
+<!-- source: https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights -->
+<!-- fetched: 2026-12-02 | latest: 2026.12.01 (1 December 2026) -->
+
+## 2026.12.01 — 1 December 2026
+
+### Improvements
+- The Deployments list no longer shows each project’s id and uses a rocket icon instead of a folder
+
+## 2026.11.30 — 30 November 2026
+
+### Improvements
+- Drift alerts are now ordered and timed by when the drift check ran. Previously, they were ordered by when Flyway Insights received the check, so a check that arrived late showed as the newest alert
+
+## 2026.11.17 — 17 November 2026
+
+### Improvements
+- Long versions no longer overlap the duration in an environment’s deployment history
+
+## 2026.11.13 — 13 November 2026
+
+### Improvements
+- Business value (ROI) now talks about your organization rather than your team
+
+## 2026.11.12 — 12 November 2026
+
+### New Features
+- Replaced Add Pipeline Wizard with an instructions drawer on how to configure a Flyway project to appear in Flyway Insights
+
+### Improvements
+- ROI defaults are now described as example figures, with DORA linked where it backs them
+
+## 2026.09.28 — 28 September 2026
+
+### Improvements
+- You can now share your deployments with your organization, and see its data in Metrics and ROI
+
+## 2026.09.25 — 25 September 2026
+
+### Improvements
+- You can now see your measured ROI once you have a full quarter of deployments
+
+## 2026.09.22 — 22 September 2026
+
+### New Features
+- Added an ROI page. You can now predict the return on investment of Flyway, and export it as a PDF
+
+## 2026.09.01 — 1 September 2026
+
+### Improvements
+- Flyway Pipelines is now Flyway Insights, with “Deployments” and “Metrics” pages
+
+## 2026.08.27 — 27 August 2026
+
+### New Features
+- Added DORA metrics. You can now filter them by environment and export them as a PDF
+
+## 2024.11.01 — 1 November 2024
+
+### Improvements
+- You can now see drift reports and get drift alerts for your pipelines
+
+## 2024.06.05 — 5 June 2024
+
+### New Features
+- Added Flyway Pipelines in preview. You can now see your pipelines, their environments and their deployment history in one place
