@@ -14,11 +14,25 @@
     <description><![CDATA[<b>Improvements</b><ul><li>SQL Server authentication options now use Microsoft’s current name, Microsoft Entra ID, instead of Azure Active Directory</li></ul>]]></description>
   </item>
   <item>
+    <title>Redgate Monitor 14.43.0 — December 2, 2026</title>
+    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
+    <guid isPermaLink="false">monitor:14.43.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
+    <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>Support for PostgreSQL 19 is now available.</li><li>The get_top_waits MCP tool now supports Oracle instances and containers. It returns the wait classes and wait events that the Oracle wait classes table shows.</li><li>The get_queries_per_wait MCP tool now supports PostgreSQL 14 and later. Given a wait event type and a wait event, it returns the queries seen waiting on that event. Given a query, it returns the wait events that the query was seen waiting on. Both use the same samples as the PostgreSQL Waits page.</li><li>An Azure SQL database that you add to a suspended server is now also suspended.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where the database view of the PostgreSQL Waits page showed the waits of every database on the instance, not only the selected database.</li><li>Fixed an issue where the Global Dashboard did not show the host type, such as Linux or Windows, for a suspended instance or for an instance whose host had no data.</li><li>Fixed an issue where PostgreSQL query plans and their recommendations did not load when auto_explain.log_analyze was off.</li><li>Fixed an issue where the For longer than duration box was missing from the alert settings page for alert types without dynamic thresholds, such as Availability group - replication falling behind and custom metrics.</li><li>Enterprise edition - Fixed an issue where the SQL Audit tab of the Permissions page, and the Repeated login failures alert, included failed logins with no login name, such as from a port scan, a load balancer health check or an SSPI handshake failure.</li><li>Fixed an issue in SaaS where Redgate Monitor did not know which SQL Servers were replicas of an Availability Group. Features that use this, such as Backup overdue alerts that take backups on other replicas into account, now work.</li><li>Fixed an issue where custom metric collection error alerts stay active after their custom metric is deleted.</li></ul><b>Improvements</b><ul><li>The Permission changes tab now shows one day at a time, and the SQL Audit tab now opens on the last 24 hours. This stops the Base Monitor running out of memory on large estates. To see changes from another day, pick that day in the date picker.</li><li>The SQL Audit Excel export now includes at most the newest 100,000 events in the selected range. When the range has more events, the first row of the export says so.</li><li>When you remove the last monitored instance on a host machine, Redgate Monitor now removes the host machine too. This applies in the Monitored servers page, the REST API and PowerShell. The Remove servers dialog lists the host before you confirm. The host's data stays in the Data Repository unless you select Delete all existing data.</li><li>OpenID Connect users must now sign in again after the Website restarts. If your identity provider session is still active, you are usually signed in again automatically.</li><li>The REST API validation messages for invalid query parameters (HTTP 422) now use the standard ASP.NET wording, for example &quot;The MetricTypeId field is required.&quot; The response format and field names are unchanged.</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway Insights 2026.12.01 — 1 December 2026</title>
     <link>https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights</link>
     <guid isPermaLink="false">flyway-insights:2026.12.01:https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights</guid>
     <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Improvements</b><ul><li>The Deployments list no longer shows each project’s id and uses a rocket icon instead of a folder</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Compare 16.1.18.29891 — 01 December 2026</title>
+    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqlcmp:16.1.18.29891:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</guid>
+    <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>ZD-367911: Fixed an issue with CDC functions with custom capture instance name incorrectly not being ignored during database registration</li></ul><b>New Features</b><ul><li>Fixed an issue where the new parser left views and inline table-valued functions whose query starts with WITH XMLNAMESPACES out of scripts folders, so the objects and their dependencies were missing from comparisons and deployments.</li></ul>]]></description>
   </item>
   <item>
     <title>Flyway Desktop 9.12.0 — 30 November 2026</title>
@@ -35,6 +49,20 @@
     <description><![CDATA[<b>Improvements</b><ul><li>Drift alerts are now ordered and timed by when the drift check ran. Previously, they were ordered by when Flyway Insights received the check, so a check that arrived late showed as the newest alert</li></ul>]]></description>
   </item>
   <item>
+    <title>SQL Compare 16.1.17.29858 — 26 November 2026</title>
+    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqlcmp:16.1.17.29858:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</guid>
+    <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed an issue where deploying from a snapshot, or from a comparison saved to disk such as Flyway updating a schema model, gave CONNECT to users that lacked it, and scripted a redundant GRANT CONNECT for users that had it</li><li>Fixed an issue where deployments failed when dropping a user together with a certificate that user owns.</li><li>ZD-365800: Fixed an issue where a snapshot taken from a scripts folder that was missing certain CREATE SCHEMA statements would fail to map objects correctly at comparison time for objects under those schemas.</li><li>ZD-365671: Fixed an issue where the scroll bars in SQL script views, such as the deployment script on the review page, could be too thin to see or use on Windows 11, and didn’t follow Windows’ scaling and scroll bar size.</li></ul><b>New Features</b><ul><li>ZD-367034: Fixed an issue where the new parser left inline table-valued functions written as RETURN ( WITH … ) out of scripts folders, so the functions and their dependencies were missing from comparisons and deployments.</li><li>Fixed an issue where the new parser would fail to parse SQL in scripts folders that used an IN subquery whose first term was bracketed, such as IN ((SELECT …) UNION SELECT …).</li><li>ZD-367287: Fixed an issue where the new parser mishandled subqueries with an extra pair of parentheses, such as EXISTS((SELECT …)).</li><li>ZD-366617: Fixed an issue where the new parser would fail to parse SQL in scripts folders that used a table hint without WITH before the table alias.</li><li>ZD-366325: Fixed an issue where registering a scripts folder with the new parser failed with “Script folder contains circular object references” when a view selected * from an object with the same name in another database.</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Data Compare 16.1.17.29858 — 26 November 2026</title>
+    <link>https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqldcmp:16.1.17.29858:https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</guid>
+    <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>ZD-365086: INSERT statements with more than one row in the VALUES clause in scripts folder data files are now read in full. Previously only the first row was read and the rest were ignored.</li></ul><b>Bug Fixes</b><ul><li>ZD-366675: Fixed crash when comparing data of a table when indexes are ignored</li><li>ZD-365671: Fixed an issue where the scroll bars in SQL script views, such as the deployment script on the review page, could be too thin to see or use on Windows 11, and didn’t follow Windows’ scaling and scroll bar size.</li></ul>]]></description>
+  </item>
+  <item>
     <title>Redgate Monitor 14.42.0 — November 25, 2026</title>
     <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
     <guid isPermaLink="false">monitor:14.42.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
@@ -47,6 +75,13 @@
     <guid isPermaLink="false">flyway-desktop:9.11.7:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
     <pubDate>Tue, 24 Nov 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Improvements</b><ul><li>The diagrams on the ‘Choose deployment method’ screen now use real text, so screen readers can read them and they scale with text size</li><li>The development environment’s schemas are now saved to flyway.toml as schemaModelSchemas, so the Flyway CLI compares the schema model correctly against a target database when the schemas do not match</li><li>Table column headers stay whole when the window is narrow or zoomed in, and a cut-short table cell shows its full text when it has keyboard focus</li><li>Bash and PowerShell scripts from Automated deployment now stop at the first Flyway command that fails. Before, a failed drift check or code review did not stop the deployment</li><li>Bash and PowerShell scripts from Automated deployment now deploy to the environments in a step in parallel, as the step describes, instead of one after another</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Prompt 11.5.9.28464 — 20 November 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.5.9.28464:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</guid>
+    <pubDate>Fri, 20 Nov 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed an issue where the Tab Color submenu text was difficult to read in dark themes in Registered Servers.</li><li>Fixed an issue where the tab color did not match the status bar text color in dark mode.</li><li>Fixed an issue where inconsistent spacing was applied when formatting IIF expressions with the IS operator.</li><li>Fixed an issue on the Manage License page where users were unable to refresh the license.</li></ul>]]></description>
   </item>
   <item>
     <title>Flyway CLI 13.13.0 — 19 November 2026</title>
@@ -112,11 +147,32 @@
     <description><![CDATA[<b>Improvements</b><ul><li>‘Update successful’ on the update development page is now a toast; a verified baseline script, a clean drift check and resolved drift before a deployment now show as success cards; and the shadow database summary after a comparison is now an informational banner</li><li>The Docker provisioner is no longer labelled as being in preview</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where the State and Undoable cells in the migrations table on the ‘Migration scripts’ and ‘Deploy’ pages were not vertically aligned with the rest of the row</li></ul>]]></description>
   </item>
   <item>
+    <title>SQL Compare 16.1.16.29775 — 10 November 2026</title>
+    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqlcmp:16.1.16.29775:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</guid>
+    <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>Support for JSON indexes introduced in SQL Server 2025, from live databases, scripts folders and snapshots.</li><li>ZD-364421, ZD-365495, ZD-366617: Fixed a variety of issues where the new parser would fail to parse or incorrectly parse SQL in scripts folders.</li></ul><b>Bug Fixes</b><ul><li>Fixed issues where the progress shown while registering and comparing databases could jump back to 0%, reach 100% too early, or update an excessive number of times.</li><li>Fixed an issue where registering a database failed with “Unrecognised securable class code” when it had permissions on a full text stoplist, database scoped credential or external language. Permissions on these securables aren’t compared or deployed.</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Data Compare 16.1.16.29775 — 10 November 2026</title>
+    <link>https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqldcmp:16.1.16.29775:https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</guid>
+    <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>ZD-364421, ZD-365495, ZD-366617: Fixed a variety of issues where the new parser would fail to parse or incorrectly parse SQL in scripts folders.</li></ul><b>Bug Fixes</b><ul><li>Fixed issues where the progress shown while registering and comparing databases could jump back to 0%, reach 100% too early, or update an excessive number of times.</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway Desktop 9.11.4 — 09 November 2026</title>
     <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
     <guid isPermaLink="false">flyway-desktop:9.11.4:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
     <pubDate>Mon, 09 Nov 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Improvements</b><ul><li>Automated deployment no longer needs a Git repository, so you can generate GitHub Actions workflows, Bash scripts and PowerShell scripts for any project</li><li>When you create a branch, spaces in the name now become dashes as you type or paste</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Prompt 11.5.8.28226 — 09 November 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.5.8.28226:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</guid>
+    <pubDate>Mon, 09 Nov 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>Redgate Assistant is now generally available and no longer in preview.</li></ul>]]></description>
   </item>
   <item>
     <title>Flyway Desktop 9.11.3 — 05 November 2026</title>
@@ -168,6 +224,13 @@
     <description><![CDATA[<b>Improvements</b><ul><li>Alert settings can now be copied across monitored servers from the Configuration &gt; Alert settings page. See the documentation for more information.</li><li>Enterprise edition - Login failed events displayed in the SQL Audit tab of the Permissions page.</li></ul><b>New Features</b><ul><li>Enterprise edition - Monitoring of Microsoft Entra ID is now supported. See the documentation for more information.</li><li>MCP clients that call the get_sql_server_* tools by name stop working as the SQL Server-specific tools are no longer available. Please use the new set of database-agnostic tools.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where the alert suppression window dialog crashed when you changed a window created with PowerShell to repeat monthly. PowerShell now saves a default schedule position for one-off and weekly windows.</li><li>Fixed an issue where, when the Alert inbox showed only unread alerts, Newer and Older on the alert details page also went to alerts that were already read when the inbox loaded. Also, when you select all alerts across all pages in the inbox, Clear, Read and the More actions no longer change alerts that were raised or updated after the inbox loaded.</li><li>Fixed an issue where the Month time range on the Reports page showed only the part of the month up to the end date. It now shows the month before the end date.</li><li>Fixed an issue where the SQL Server backup history query used more resources than before 14.28 on servers with a large msdb backup history.</li><li>Fixed an issue where Disk space alerts that were short or recently raised showed no database files for the disk. The alert details page now shows the database files on the disk and the disk space used by each SQL Server instance. The alert email now shows the disk space used by each SQL Server instance. This applies to Windows and Linux machines, Amazon RDS for SQL Server and Azure SQL Managed Instance.</li><li>Fixed an issue where SQL Audit could miss an event that happened within a few milliseconds after the last event collected in the previous sample.</li><li>Fixed an issue where users who logged in with OpenID Connect could not see servers on additional Base Monitors for up to 5 minutes after they logged in.</li><li>Fixed an issue where Enterprise features did not work with Enterprise trial licenses.</li><li>Fixed an issue where the alert counts on the cluster overview included alerts from suspended SQL Server instances while using a PostgreSQL with TimescaleDB repository. Also, a suspended SQL Server instance with an underscore in its name no longer hides the alerts of other instances with similar names.</li><li>Fixed an issue where the Server configuration change log showed changes to database encryption keys when no values had changed while using a TimescaleDB repository.</li><li>Fixed an issue where the Servers tab of the Permissions page showed no servers when monitored Active Directory groups shared a nested group.</li><li>Fixed an issue where Oracle top queries sampling wrote redo on the monitored database on every sample.</li><li>Fixed an issue where the SQL Server connection properties dialog did not show the default execution time-out of 300 seconds.</li><li>Fixed an issue where sampling of a Windows server failed with a dmtfDate error when WMI returned a date as a numeric string.</li><li>Fixed an issue where Monitor collected no CPU data for a Windows machine when the processor performance counters in WMI had no total instance.</li></ul>]]></description>
   </item>
   <item>
+    <title>SQL Prompt 11.5.7.28121 — 27 October 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.5.7.28121:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</guid>
+    <pubDate>Tue, 27 Oct 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed an issue where SQL History advanced search fields for server and database contained outdated entries.</li><li>Fixed an issue where some aliases were not resolved when using the WINDOW clause.</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway Desktop 9.10.10 — 26 October 2026</title>
     <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
     <guid isPermaLink="false">flyway-desktop:9.10.10:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
@@ -180,6 +243,20 @@
     <guid isPermaLink="false">monitor:14.37.1:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
     <pubDate>Fri, 23 Oct 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Improvements</b><ul><li>Bumped .NET SDK version from 10.0.401 to 10.0.402.</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Compare 16.1.14.29695 — 22 October 2026</title>
+    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqlcmp:16.1.14.29695:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</guid>
+    <pubDate>Thu, 22 Oct 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>Fixed a crash where the new parser ran out of stack on a script containing a very long chain of UNION/EXCEPT/INTERSECT, AND/OR or other binary operators. Deeply nested SQL (parenthesised query expressions, subqueries, derived tables, BEGIN/END blocks) now reports the statement as one the parser could not model instead of terminating the process.</li><li>The new parser now supports more SELECT and DML syntax, including nested joins, CTEs before MERGE, xml methods as table sources, FOR XML/FOR JSON on nested set operations, GROUP BY extensions (ROLLUP, CUBE, GROUPING SETS) and additional built-in functions</li></ul><b>Improvements</b><ul><li>Reading indexes from databases with heavily partitioned indexes (especially clustered columnstore indexes) is now much faster, as the index query no longer returns a row for every combination of index column and partition</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Data Compare 16.1.14.29695 — 22 October 2026</title>
+    <link>https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqldcmp:16.1.14.29695:https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</guid>
+    <pubDate>Thu, 22 Oct 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>Reading indexes from databases with heavily partitioned indexes (especially clustered columnstore indexes) is now much faster, as the index query no longer returns a row for every combination of index column and partition</li></ul>]]></description>
   </item>
   <item>
     <title>Flyway CLI 13.11.1 — 21 October 2026</title>
@@ -224,6 +301,13 @@
     <description><![CDATA[<b>Improvements</b><ul><li>Flyway now prints the name of the environment it's working on</li><li>Issue 3604 Flyway identifies itself to Snowflake as Redgate_Flyway unless the application parameter is set</li><li>warn when environment names differ only by case</li><li>Issue 3604 Redshift and Databricks connections no longer modify the jdbcProperties passed to Flyway, or fail when they are immutable</li><li>Issue 4287 running flyway init in OSS Edition now reports that Redgate Edition is required instead of &quot;Invalid flag: init&quot;</li></ul><b>New Features</b><ul><li>New databricks property resolver to generate a token cache passphrase to support interactive sign-in</li><li>Issue 3604 Snowflake connections made from a JDBC URL no longer fail on Java 16 and later unless JDBC_QUERY_RESULT_FORMAT=JSON is added to the URL</li></ul><b>Bug Fixes</b><ul><li>Issue 4292 Fix an issue in Native Connectors mode where a baseline script was reported as Pending instead of Ignored for databases with already-applied migrations</li></ul>]]></description>
   </item>
   <item>
+    <title>SQL Compare 16.1.13.29655 — 15 October 2026</title>
+    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqlcmp:16.1.13.29655:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</guid>
+    <pubDate>Thu, 15 Oct 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>Fixed an issue where adding a temporal period column without its matching period column generated an unrunnable script containing a bare HIDDEN clause</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway Desktop 9.10.7 — 14 October 2026</title>
     <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
     <guid isPermaLink="false">flyway-desktop:9.10.7:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
@@ -243,6 +327,13 @@
     <guid isPermaLink="false">monitor:14.36.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
     <pubDate>Wed, 14 Oct 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Improvements</b><ul><li>Redgate Monitor MCP server: Connect an AI assistant such as Claude Code or GitHub Copilot in VS Code to your self-hosted Redgate Monitor. It can then answer your questions using read-only tools that pull data straight from Monitor. See https://www.red-gate.com/monitor14/mcp-server for details.</li><li>Baselines are now shown on report analysis tiles.</li><li>Blocking process grids on the Server overview page and in the blocking-tree table view can now be exported to CSV.</li><li>Configuration &gt; Monitored servers page now reports a 'limited sampling' warning when SQL Server services are present on a monitored server, but are not visible to the account being used for monitoring.</li><li>The Availability Group and Cluster overview pages now show a &quot;Last updated at&quot; label next to the auto-refresh control.</li><li>Making changes to tiles of a report no longer fail if the report's schedule is in an invalid state.</li></ul><b>New Features</b><ul><li>The Server Overview activity graph has a new Annotations and Alerts filter to show or hide alert and annotation markers.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where old alert numbers stayed on the Server overview page's activity graph after each refresh, away from their alert markers.</li><li>Fixed an issue where opening an alert detail page could show as &quot;No alert found&quot; if its monitored entity had not reported recent data.</li><li>Fixed an issue where Analysis tiles didn't respect the report level entity override.</li><li>Fixed an issue where the View alerts button on the Availability group and Cluster overview pages showed no alerts if the alert inbox was last set to a specific date range.</li><li>Fixed an issue where deleting an annotation on a TimescaleDB data repository deleted every annotation for that instance, instead of only the selected one.</li><li>Fixed an issue where a user and an API token with the same name could receive each other's access for up to 5 seconds.</li><li>Fixed an issue where the View actual plan button was replaced by a Learn how to enable actual plans link for queries on Azure SQL Database and Azure SQL Managed Instance, even though these always return actual plans without any opt-in setting.</li><li>Fixed an issue where changing one notification setting on an alert, using the API or PowerShell, could also turn on ServiceNow notifications for that alert.</li><li>Fixed an issue where a custom metric could get more than one alert. This stopped the Custom metrics page from loading and caused repeated errors in the Base Monitor log.</li><li>Fixed an issue where the Top waits tile on the Reports page could fail to load on a TimescaleDB data repository.</li><li>Fixed an issue where a locked Oracle monitoring account showed as an internal Redgate Monitor error.</li><li>Fixed an issue where Oracle wait class sampling wrote redo on the monitored database on every sample.</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Prompt 11.5.6.27904 — 13 October 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.5.6.27904:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</guid>
+    <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed NullReferenceException that could be triggered when trying to get a query execution plan when optimizing a T-SQL script with syntax errors in Redgate Assistant.</li><li>Fixed an issue where MAX_FILES attribute caused formatter to error in CREATE SERVER AUDIT statement.</li><li>Fixed an issue where SQL Prompt caused SSMS to become temporarily unresponsive during startup.</li></ul>]]></description>
   </item>
   <item>
     <title>Flyway Desktop 9.10.5 — 12 October 2026</title>
@@ -271,6 +362,20 @@
     <guid isPermaLink="false">flyway-desktop:9.10.4:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
     <pubDate>Tue, 06 Oct 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Improvements</b><ul><li>The schema model page now shows a blue badge on objects and object groups with uncommitted changes</li></ul><b>New Features</b><ul><li>Add preview Oracle option to preserve the case of schema names in deployment scripts</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Compare 16.1.12.29622 — 06 October 2026</title>
+    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqlcmp:16.1.12.29622:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</guid>
+    <pubDate>Tue, 06 Oct 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>ZD-360661: Track unsaved project changes and prompt to save before closing when needed.</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Data Compare 16.1.12.29622 — 06 October 2026</title>
+    <link>https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqldcmp:16.1.12.29622:https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</guid>
+    <pubDate>Tue, 06 Oct 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>ZD-360661: Track unsaved project changes and prompt to save before closing when needed.</li></ul>]]></description>
   </item>
   <item>
     <title>Flyway Desktop 9.10.3 — 01 October 2026</title>
@@ -306,6 +411,27 @@
     <guid isPermaLink="false">flyway-cli:13.8.1:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
     <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed an issue where Cassandra database operations could hang when using Native Connectors mode</li></ul><b>Improvements</b><ul><li>Upgraded RgCompare to 1.66.2.5896</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Prompt 11.5.5.27669 — 29 September 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.5.5.27669:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</guid>
+    <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed an issue where object definition grips could fail to appear when working with database objects.</li><li>Fixed inconsistent behavior when modifying certain SQL Prompt options (e.g. enablement of code suggestions, code analysis or SQL History) when triggered from different locations (e.g. main menu, SQL Prompt options, command palette, shortcuts, etc.).</li><li>Related with the above, fixed issue where licensing or code suggestion enablement changes could have been partially missed if the focus was not on a query editor window.</li><li>Fixed Linked Server suggestions when using the MSOLEDBSQL19 provider.</li><li>Fixed an issue where the Redgate Assistant shows a blank window instead of an error message if WebView2 is not installed.</li><li>Fixed an issue where MI003 – Unqualified column name was incorrectly flagged for UNPIVOT clause.</li><li>Fixed an issue where renaming an alias in MERGE statement failed to update all of its references.</li><li>Fixed issue that was causing SQL Prompt UI options to needlessly be written to disk without any changes when interacting with code suggestion UI elements (e.g. click on a suggestion item).</li></ul><b>New Features</b><ul><li>Fixed error pop-up Exception has been thrown by the target of an invocation that could happen when opening a new query editor window if you had server or database filters specified in SQL Prompt options.</li></ul><b>Improvements</b><ul><li>This could lead to stale or invalid cached state that would require re-opening the query editor window, changing the database connection or even restarting the IDE.</li><li>Redgate Assistant will no longer wrongly instruct you to restart SSMS after signing in as it will auto-recover on its own.</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Compare 16.1.11.29603 — 29 September 2026</title>
+    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqlcmp:16.1.11.29603:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</guid>
+    <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>ZD-362777: Fixed an issue where the project file would fail to load when schema names contained certain extended characters</li></ul><b>New Features</b><ul><li>Temporarily disabled new parser gradual rollout in the docker images due to nondeterminism issues</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Data Compare 16.1.11.29603 — 29 September 2026</title>
+    <link>https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqldcmp:16.1.11.29603:https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</guid>
+    <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>ZD-362777: Fixed an issue where the project file would fail to load when schema names contained certain extended characters</li></ul><b>New Features</b><ul><li>Temporarily disabled new parser gradual rollout in the docker images due to nondeterminism issues</li></ul>]]></description>
   </item>
   <item>
     <title>Flyway Insights 2026.09.28 — 28 September 2026</title>
@@ -420,6 +546,27 @@
     <description><![CDATA[<b>Improvements</b><ul><li>The additional alert text query on a custom metric can now return more than one value. A query returning several columns or rows is collected as a table and shown as one on the Alert details page and in alert emails. A query returning a single string value behaves exactly as before.</li><li>Disk usage now shows for Azure Managed Instances in their server overview pages.</li></ul>]]></description>
   </item>
   <item>
+    <title>SQL Prompt 11.5.4.27450 — 10 September 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.5.4.27450:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</guid>
+    <pubDate>Thu, 10 Sep 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>Changed the Get Query Execution Plan MCP tool in Redgate Assistant to allow it to accept T-SQL snippets (including query editor window selections), rather than limiting it to the entire T-SQL in the open editor window.</li><li>The default delay before AI code completion requests a suggestion after you stop typing is now 2 seconds (previously 500 milliseconds). This applies to new installations; existing users keep their current delay and can adjust it as they prefer from 500 milliseconds upwards in SQL Prompt &gt; Options &gt; Prompt AI.</li><li>Added a Fix Code Analysis Issues MCP tool to Redgate Assistant, which runs your code analysis rules over the T-SQL in the open editor window and returns an auto-fixed version.</li></ul><b>Bug Fixes</b><ul><li>Expanded SQL Prompt options locking fix from previous release to cover all disk I/O options operations and not only save.</li><li>Fixed enablement and disablement of code suggestions in main menu (SQL Prompt &gt; Enable suggestions) and SQL Prompt options (SQL Prompt &gt; Options... &gt; Suggestions &gt; Behavior &gt; Show code suggestions) to prevent stale data that could cause faulty behavior in schema-dependent features (e.g. database refactorings, code analysis, Prompt AI, Redgate Assistant, etc.) until the next IDE restart.</li><li>Fixed an issue where SSMS process lingered after application shutdown.</li><li>Fixed race condition that could cause a An attempt was made to transition a task to a final state when it had already completed when loading the schema for a newly connected database.</li><li>Fixed bug that could cause timeouts and empty results for non-empty databases when calling schema dependent tools in Redgate Assistant and Prompt AI.</li><li>Fixed bug that caused all DB object names to be returned instead of only those of the type being searched for when querying Redgate Assistant MCP tools without a specific search term (e.g. list all tables or list all views).</li><li>Fixed an issue where List Code Analysis Issues menu option displayed an empty window in Visual Studio 2026.</li><li>Fixed an issue where SQL Prompt repeatedly displayed the Azure authentication dialog and consent screen after the user cancelled authentication.</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Compare 16.1.8.29511 — 10 September 2026</title>
+    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqlcmp:16.1.8.29511:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</guid>
+    <pubDate>Thu, 10 Sep 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>ZD-362227: A snapshot of the target is no longer written after a deployment unless you asked for one on the “Back up target before deployment” step.</li></ul><b>Bug Fixes</b><ul><li>ZD-362227: Fixed the deployment wizard defaulting target snapshots to Schema Compare for Oracle’s .onp file extension instead of .snp.</li><li>Fixed “Failed to acquire access token for ActiveDirectoryInteractive: Unable to load DLL ‘msalruntime’” error when connecting using multi-factor authentication</li></ul><b>New Features</b><ul><li>The new parser will now attempt to recover to the next statement inside of module (view, function, etc) bodies.</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Data Compare 16.1.8.29511 — 10 September 2026</title>
+    <link>https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqldcmp:16.1.8.29511:https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</guid>
+    <pubDate>Thu, 10 Sep 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed “Failed to acquire access token for ActiveDirectoryInteractive: Unable to load DLL ‘msalruntime’” error when connecting using multi-factor authentication</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway Desktop 9.8.3 — 09 September 2026</title>
     <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
     <guid isPermaLink="false">flyway-desktop:9.8.3:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
@@ -462,6 +609,13 @@
     <description><![CDATA[<b>Improvements</b><ul><li>Flyway Pipelines is now Flyway Insights, with “Deployments” and “Metrics” pages</li></ul>]]></description>
   </item>
   <item>
+    <title>SQL Prompt 11.5.3.27255 — 01 September 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.5.3.27255:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</guid>
+    <pubDate>Tue, 01 Sep 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>Added Support for Select in Object Explorer feature for Tables, Stored Procedures, Functions and Views in Microsoft Fabric databases.</li><li>The Check AI Availability button is now available at all times (previously required an open query editor window). An associated popup, where you can launch Prompt AI and Redgate Assistant, is added to improve usability.</li><li>Fixed an issue where SQL Prompt did not add square brackets to identifiers in the WINDOW clause.</li><li>Fixed an issue where open new query in SSMS 20 would prompt for repeated authentication when connected to Azure database using MFA.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where SQL Prompt options could fail to save if the options file was temporarily locked.</li><li>Fixed an issue where aggregate functions like Max and Min showed the return type as Numeric instead of generic.</li><li>Fixed an issue where the SQL Prompt was crashing when using Table Design in SSMS.</li><li>Fixed an issue where SQL query tab retained its text color after being disconnected from the server.</li><li>Fixed an issue in SQL Prompt bulk actions where the text color was not applied correctly in dark mode.</li></ul><b>Improvements</b><ul><li>All Redgate Assistant tools now provide richer detail if something goes wrong -- similarly to what was done for the query execution plan in version 11.5.2.27061 -- which can save time and lead to better diagnosis.</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway Desktop 9.8.0 — 27 August 2026</title>
     <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
     <guid isPermaLink="false">flyway-desktop:9.8.0:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
@@ -490,11 +644,32 @@
     <description><![CDATA[<b>Improvements</b><ul><li>The improved Reports experience is now the default experience, featuring enhanced tiles and a modern interface. Scheduled PDFs still use the classic experience, but can be opted-in via Report Settings. Users can still switch back to the classic experience if needed.</li><li>Enterprise edition: The CIS for SQL Server 2022 templates have been updated from v1.2.1 to v1.3.0.</li><li>Read-only MongoDB replica set secondaries can now be monitored.</li><li>Cleared alerts are now automatically uncleared if their severity subsequently increases.</li><li>Modernize Alert Settings table to improve multi-select experience.</li><li>The get_metrics tool (available to Redgate Assistant and third-party MCP clients) can now retrieve additional metrics - lock wait time, CPU/disk queue length, disk transfers/sec, and memory paging rate.</li><li>Show base monitor name in Alert Settings' &quot;Inherited from&quot; column when multiple base monitors exist and inheriting from the base monitor's settings.</li><li>Redgate Assistant (preview) - When the user's login has expired (for example after an upgrade), the assistant now explains that the page needs refreshing instead of failing with a 401 error.</li><li>Viewing the &quot;current activity&quot; tab on a server overview no longer prevents navigation away from that tab.</li><li>Error responses in the REST API now consistently show property names in camel case.</li></ul><b>New Features</b><ul><li>New alert type for repeated login failures. This alert is raised when there are a number of SQL Server login failures in a specified window of time. Requires the SQL Server audit log to be enabled on the database.</li><li>New alert type for table bloat on PostgreSQL. This alert is raised when the percentage of dead tuples on a PostgreSQL table exceeds a set threshold.</li><li>Added a Configuration tab to the PostgreSQL server overview page, showing the instance's current configuration parameters and recommendations for important settings.</li><li>The SQL Server configuration estate page is now Server configuration, with a new PostgreSQL tab listing your monitored PostgreSQL servers with the number of critical settings and warnings in each server's configuration, based on recommended values.</li><li>Enterprise edition: New Security user role that allows read-only access to Security pages without full admin access.</li><li>The new Cluster and Availability Group Overview pages are the new default experience.</li><li>New MCP tools to retrieve top blocking processes for SQL Server instances, and to drill into an individual blocked children processes.</li><li>Added the TopProcedures-SampleWindowHours key-value pair which configures how far back in time Redgate Monitor will look when sampling Top Procedures data. Increasing this will increase the load on all sampled servers, as more executions will be used when calculating the top stored procedures. The default is 25 hours, the maximum is 169 hours.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where the &quot;Instances ordered by lowest uptime&quot; report tiles listed the instances with the _highest_ uptime, omitting the instances that had actually been unreachable.</li><li>Fixed an issue where backup overdue alerts would not raise if two clusters monitored by the same Base Monitor had Availability Groups with the same name.</li><li>Fixed an issue where databases and Availability Group replicas would show separately if their casing differed from the primary.</li><li>Fixed an issue where query executions would not be collected for SQL Server 2017 14.0.1000.169.</li><li>Fixed an issue where a read-only Azure SQL Database, such as a failover group secondary, would incorrectly show as being in an error state because the deadlock Extended Events session cannot be created on it.</li><li>Fixed an issue where an item could be missing its color in the legend of a chart when its name contained certain characters</li><li>Fixed an issue where the y-axis of a stacked graph could be scaled too low when one of its series had only recently started sampling</li><li>Fixed an issue where error log data for PostgreSQL on Google Cloud SQL was missing the database, user, or host if log_line_prefix didn't include all three.</li><li>Fixed an issue where the Base Monitor service could become unresponsive and require a manual restart after monitoring a large number of unreachable Windows-based SQL Server hosts for an extended period.</li><li>Fixed an issue where editing credentials for multiple SQL Server instances at once could unintentionally reset their Port and Trust Server Certificate settings.</li><li>Fixed an issue where an Amazon Aurora PostgreSQL cluster could show as healthy on the Global Dashboard while an instance in that cluster had an active alert. The cluster's row now shows the most severe alert raised on any of its instances or their hosts.</li></ul>]]></description>
   </item>
   <item>
+    <title>SQL Compare 16.1.7.29428 — 25 August 2026</title>
+    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqlcmp:16.1.7.29428:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</guid>
+    <pubDate>Tue, 25 Aug 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>ZD-361665: Fixed an issue where PolyBase external data sources using a SQL Server 2019+ generic connector generated an invalid deployment script and showed a permanent false difference against scripts folders and snapshots</li></ul><b>New Features</b><ul><li>ZD-361618: Support for the NULL ON NULL / ABSENT ON NULL clause in the JSON_ARRAY function</li><li>We’re starting to roll out a new implementation of the SQL Compare TSQL parser. This new implementation has improved performance and should allow for more precise handling of unsupported syntax. We’ll start by rolling out to Frequent Updates users, then a small percentage of users on the default updates channel. As always, please contact support if you run into any issues.</li></ul><b>Improvements</b><ul><li>Made UI updates in the progress dialog more resilient when large amounts of progress is being reported</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Data Compare 16.1.7.29428 — 25 August 2026</title>
+    <link>https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqldcmp:16.1.7.29428:https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</guid>
+    <pubDate>Tue, 25 Aug 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>Made UI updates in the progress dialog more resilient when large amounts of progress is being reported</li></ul><b>New Features</b><ul><li>We’re starting to roll out a new implementation of the SQL Compare TSQL parser. This new implementation has improved performance and should allow for more precise handling of unsupported syntax. We’ll start by rolling out to Frequent Updates users, then a small percentage of users on the default updates channel. As always, please contact support if you run into any issues.</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway Desktop 9.7.2 — 21 August 2026</title>
     <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
     <guid isPermaLink="false">flyway-desktop:9.7.2:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
     <pubDate>Fri, 21 Aug 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Improvements</b><ul><li>After a manual deployment, the review drawer now stays open and shows a dedicated summary of what was deployed, replacing the less prominent success banner</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Prompt 11.5.2.27061 — 21 August 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.5.2.27061:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</guid>
+    <pubDate>Fri, 21 Aug 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>Unsupported query execution plan T-SQL statements (e.g. CREATE TABLE) or scripts with multiple GO batches will now issue an explicit error when being processed in Redgate Assistant.</li><li>Redgate Assistant UI will now provide several suggestions if Redgate licensing authentication failed or if the backend could not connect within the allowed time window (e.g. confirm all prerequisites are met).</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where background coloring was not applied correctly for SQL History 'DeleteConfirmation' and 'Rename Query' window.</li><li>Fixed a bug where talking to Prompt AI might cause SSMS to freeze.</li></ul>]]></description>
   </item>
   <item>
     <title>Flyway Desktop 9.7.1 — 19 August 2026</title>
@@ -511,11 +686,46 @@
     <description><![CDATA[<b>New Features</b><ul><li>Added -BlockSize parameter to New-SqlCloneImage PowerShell cmdlet for specifying block size when creating images from backups. This can improve restore performance when SQL Server reports Event 3285 filemark alignment warnings.</li></ul><b>Improvements</b><ul><li>Retain comments in the stored proc definition template</li></ul>]]></description>
   </item>
   <item>
+    <title>SQL Compare 16.1.6.29333 — 18 August 2026</title>
+    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqlcmp:16.1.6.29333:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</guid>
+    <pubDate>Tue, 18 Aug 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>ZD-362166: Fixed an issue where the USER_SID system function would incorrectly be escaped as an identifier</li><li>Fixed an issue where rebuilding a table to make it system-versioned temporal generated an unrunnable script when the target already had one of the two period columns as an ordinary column</li><li>ZD-362488: Fixed the deployment script header omitting the source control revision number when comparing SQL Source Control “Data Source” revisions</li></ul><b>Improvements</b><ul><li>ZD-361357: The number of progress events reported when performing column mappings has been capped. This prevents the UI being overwhelmed with events and hanging the application.</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Data Compare 16.1.6.29333 — 18 August 2026</title>
+    <link>https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqldcmp:16.1.6.29333:https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</guid>
+    <pubDate>Tue, 18 Aug 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>ZD-361357: The number of progress events reported when performing column mappings has been capped. This prevents the UI being overwhelmed with events and hanging the application.</li></ul><b>Bug Fixes</b><ul><li>ZD-362488: Fixed the deployment script header omitting the source control revision number when comparing SQL Source Control “Data Source” revisions</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Prompt 11.5.1.26824 — 14 August 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.5.1.26824:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</guid>
+    <pubDate>Fri, 14 Aug 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed an issue where the Open In Excel option from the result grid was throwing an error.</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway CLI 13.3.0 — 13 August 2026</title>
     <link>https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</link>
     <guid isPermaLink="false">flyway-cli:13.3.0:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
     <pubDate>Thu, 13 Aug 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Breaking Changes</b><ul><li>Fixed a bug where Redshift CREATE, ALTER and DROP IDENTITY PROVIDER statements were run inside a migration transaction, which Redshift does not support</li></ul><b>Improvements</b><ul><li>ConfigurationExtension.copy() no longer requires jackson-databind on the classpath; if it's absent, copy() falls back to a shallow copy</li><li>Upgraded RgCompare to 1.62.6.5172</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Compare 16.1.5.29295 — 12 August 2026</title>
+    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqlcmp:16.1.5.29295:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</guid>
+    <pubDate>Wed, 12 Aug 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>A column definition carrying a HIDDEN clause without GENERATED ALWAYS AS ROW START/END no longer causes the containing script file to fail to parse</li><li>CREATE FULLTEXT STOPLIST and ALTER FULLTEXT STOPLIST statements without a trailing semicolon no longer cause the containing script file to fail to parse</li><li>Improved error handling for CREATE COLUMN MASTER KEY, CREATE COLUMN ENCRYPTION KEY, CREATE AVAILABILITY GROUP and CREATE/ALTER EXTERNAL RESOURCE POOL statements found in script folders - they should now raise a parser error instead of being silently ignored</li></ul><b>Bug Fixes</b><ul><li>ZD-361518: Fixed an issue where rebuilding a table to make it system-versioned temporal generated an unrunnable script when the target already had PeriodStart/PeriodEnd columns with SYSTEM_VERSIONING off</li></ul><b>New Features</b><ul><li>Registering scripts folders containing ALTER TABLE … ADD COLUMN or ALTER COLUMN should now update the specified column as appropriate</li><li>Registering scripts folders containing ALTER TABLE … ADD INDEX should now model the relevant index</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Data Compare 16.1.5.29295 — 12 August 2026</title>
+    <link>https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqldcmp:16.1.5.29295:https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</guid>
+    <pubDate>Wed, 12 Aug 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>ZD-360534: Fixed “FieldMapping not valid for MatchingMappings” error when comparing databases containing AS EDGE or AS NODE graph tables with no primary key</li></ul>]]></description>
   </item>
   <item>
     <title>Flyway Desktop 9.7.0 — 11 August 2026</title>
@@ -530,6 +740,13 @@
     <guid isPermaLink="false">monitor:14.29.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
     <pubDate>Tue, 11 Aug 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>New Features</b><ul><li>The -EncryptConnection parameter on the PowerShell cmdlets New-RedgateMonitorSqlServer, New-RedgateMonitorAzureSqlManagedInstance and New-RedgateMonitorGoogleCloudSqlServer now accepts Optional, Mandatory and Strict. $false and $true are still accepted, and mean Optional and Mandatory.</li><li>Fixed an issue introduced in 14.14 where adding a SQL Server instance through the PowerShell API used Strict connection encryption when none was specified, rather than Optional.</li><li>Added a DiskUsageDetailsWeeklyGranularity feature flag to reduce the Disk Usage Details history graph to weekly, rather than daily, granularity.</li></ul><b>Improvements</b><ul><li>All base monitors are now shown at once in the tree in the Alert Settings page, rather than using a Base Monitors dropdown in the corner.</li><li>Update-RedgateMonitorMonitoredObjectCredential PowerShell cmdlet now accepts -WmiConnectionMethod and -EncodePortInServicePrincipalNameForWinRM to switch a Windows Cluster or Standalone Machine between DCOM and WinRM.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where error log alert settings for PostgreSQL instances would incorrectly return SQL Server settings with the PowerShell API.</li><li>Fixed an issue where the uptime figures on the Reports page, and in the emailed and printed PDF versions of a report, were wrong for any instance that had been unreachable.</li><li>Fix a issue introduced in 14.28.0 where, when editing an alert in alerts settings, the server tree would not render certain selected elements, such as disks and machines.</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Prompt 11.5.0.26718 — 11 August 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.5.0.26718:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</guid>
+    <pubDate>Tue, 11 Aug 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>Added a button to open the Redgate Assistant window in SSMS toolbar.</li><li>Added an option to open the Redgate Assistant window in SSMS query editor window context menu.</li><li>Added information on all the new AI features in SQL Prompt. Check it out in SQL Prompt &gt; Help &gt; What's new in SQL Prompt? menu option.</li></ul><b>Improvements</b><ul><li>Changed the model for AI autocompletion from Alibaba Cloud's Qwen3-Coder to Mistral AI's Devstral 2.</li><li>The Redgate Assistant chat window will now automatically detect state changes without requiring to be closed and reopened.</li><li>Turning on Prompt AI now also turns on Redgate Assistant if it is not already enabled.</li><li>Redgate Assistant will now provide better and faster guidance if there are any issues retrieving the query execution plan (e.g. malformed T-SQL, database mismatches, etc.) for the current active query.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where SELECT statements in views containing Common Table Expressions (CTEs) were formatted incorrectly.</li><li>Fixed an issue where users authenticated with Microsoft Entra MFA were repeatedly prompted for re-authentication on Visual Studio 2026</li><li>Fixed an issue where Redgate Assistant chat shows up as a blank window if the user is logged out when opening SSMS.</li><li>Fixed an issue that could incorrectly throw an ObjectDisposedException when Redgate Assistant's MCP server was stopped.</li><li>Fixed an issue that caused an execution timeout when viewing the script of a database object in Azure Synapse.</li><li>Fixed an issue where function call formatting was not getting applied to JSON_OBJECT and JSON_OBJECTAGG.</li><li>Fixed an issue where JSON_OBJECT did not suggest the ABSENT ON NULL or NULL ON NULL clauses.</li><li>Fixed an issue where renaming an alias in a CTE could result in mismatched references and invalid SQL.</li></ul>]]></description>
   </item>
   <item>
     <title>Flyway CLI 13.2.0 — 6 August 2026</title>
@@ -551,6 +768,20 @@
     <guid isPermaLink="false">monitor:14.28.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
     <pubDate>Wed, 05 Aug 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Improvements</b><ul><li>Redgate Monitor can now run in a Docker container.</li><li>Redgate Assistant (RGA) (preview) is now available. See https://www.red-gate.com/monitor14/redgate-assistant for details.</li><li>MCP server (preview) is now available. See https://www.red-gate.com/monitor14/mcp-server for details.</li><li>Enterprise edition - Sensitive webhook notification headers are now masked in the Sensitive action log.</li><li>Improved SASL authentication handling when configuring an SMTP server for email notifications.</li><li>Alert notifications now include the value that triggered the alert and the threshold it crossed. For example, an email, Slack message or webhook for a Server waits alert now reads &quot;Server waits reached 1.25 s/s (High threshold: 1 s/s)&quot;. For custom webhook templates, this text is available in the alertDetailText field.</li><li>Sorting the Alert Suppression Windows page by the Duration column now orders windows by their actual duration rather than alphabetically.</li><li>SaaS only - Sorting the Agents overview by the Last activity column now orders agents chronologically rather than alphabetically.</li></ul><b>New Features</b><ul><li>Enterprise edition - The SQL Server logon failure alert is now supported for Amazon RDS SQL Server instances.</li><li>Added an Instance Properties section to the Aurora PostgreSQL instance overview, showing key configuration details such as parameter group, size, and role.</li><li>Fixed an issue where refreshing the Analysis page after selecting one or more metrics could silently add an extra, unselected metric to the graph.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where clicking an alert marker on the graph at the top of the Server overview page did not open the alert sidebar. The sidebar now opens showing the alert's details, or the list of alerts for a grouped marker.</li><li>Fixed an issue where a Logon failures report tile could crash the Base Monitor when targeting an entity that could not be resolved.</li><li>Fixed an issue where backup details supplied by Redgate SQL Backup, such as compression and encryption status, could be missing from the Backups page, most commonly for SQL Servers not running in UTC.</li><li>Fixed an issue introduced in 14.19 where Monitor ran more queries than necessary when collecting database size and space used from SQL Server instances. Offline databases on Amazon RDS and Azure Managed Instance are no longer sampled for size and space used, so they no longer log a collection error every minute.</li><li>Fixed an issue where SQL Server backups were not shown on the Estate &gt; Backups page, and backup overdue alerts were raised incorrectly, when the database name recorded in the backup history differed in case from the actual database name.</li><li>Fixed an issue where server waits data was not collected from SQL Server instances whose database compatibility level was below 100.</li><li>Fixed an issue where some monitoring queries ran at the default deadlock priority rather than the lowest.</li><li>Fixed an issue where the blocking processes list on the Server overview omitted sessions depending on the selected time range.</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Compare 16.1.3.29242 — 31 July 2026</title>
+    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqlcmp:16.1.3.29242:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</guid>
+    <pubDate>Fri, 31 Jul 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>ZD-360555: Fix ‘Data type not recognised’ error for JSON columns during table rebuilds</li><li>ZD-360534: Fixed an issue where creating a non-clustered index on a graph table causes an undeployable difference</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Data Compare 16.1.3.29242 — 31 July 2026</title>
+    <link>https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqldcmp:16.1.3.29242:https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</guid>
+    <pubDate>Fri, 31 Jul 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>ZD-360661: WHERE clause validation no longer warns about valid T-SQL such as NOT LIKE, EXISTS and subqueries</li></ul>]]></description>
   </item>
   <item>
     <title>Flyway CLI 13.1.0 — 30 July 2026</title>
@@ -579,6 +810,20 @@
     <guid isPermaLink="false">flyway-desktop:9.6.3:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
     <pubDate>Tue, 28 Jul 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>New Features</b><ul><li>Added support for Databricks Lakebase as a distinct database type; the existing Databricks database type has been renamed to Databricks Lakehouse (Unity Catalog)</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Prompt 11.4.2.26116 — 23 July 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-4-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.4.2.26116:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-4-release-notes</guid>
+    <pubDate>Thu, 23 Jul 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>Added a new MCP tool for Redgate Assistant, allowing it to fetch the query run plan for optimization.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where query indentation formatting broke when comments were present inside parentheses.</li><li>Fixed an issue where table definition was not fetched for Azure Synapse Dedicated Pools.</li><li>Fixed an issue where JSON_OBJECTAGG and JSON_ARRYAGG were incorrectly suggested when utilizing &quot;All non-aggregated columns&quot;.</li><li>Fixed an issue where SQL query tab text had low contrast when Tab Coloring was enabled.</li><li>Fixed an issue in SSMS 22.6 and later where SQL Error highlighting was disabled when IntelliSense was turned off by SQL Prompt.</li></ul><b>Improvements</b><ul><li>Removed unnecessary logging noise from Redgate Assistant chat UI operations.</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Compare 16.1.2.29188 — 23 July 2026</title>
+    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqlcmp:16.1.2.29188:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</guid>
+    <pubDate>Thu, 23 Jul 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>ZD-359333: Fixed a few places that could cause a NullReferenceException: permissions on securables that aren’t yet supported, on non-object securables whose name collides with a function, and on table-valued functions registered from a scripts folder.</li></ul>]]></description>
   </item>
   <item>
     <title>Redgate Monitor 14.26.0 — July 22, 2026</title>
@@ -617,8 +862,8 @@
   </item>
   <item>
     <title>SQL Compare 16.1.1.29148 — 14 July 2026</title>
-    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes</link>
-    <guid isPermaLink="false">sqlcmp:16.1.1.29148:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes</guid>
+    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqlcmp:16.1.1.29148:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</guid>
     <pubDate>Tue, 14 Jul 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed a NullReferenceException that could occur when comparing mappings for non-database sources such as backups, snapshots, or scripts folders</li><li>Fixed a NullReferenceException that could occur when navigating to the next/previous difference in the results grid</li></ul>]]></description>
   </item>
@@ -628,6 +873,13 @@
     <guid isPermaLink="false">monitor:14.24.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
     <pubDate>Fri, 10 Jul 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Improvements</b><ul><li>Google Cloud SQL monitoring is now available for PostgreSQL instances.</li><li>The Virtual Machines page now lists the SQL Server instances running on each machine, along with their version and edition, in the machine details panel.</li><li>Report summary tile now shows Linux and Google Cloud hosted machines.</li></ul><b>New Features</b><ul><li>Enterprise edition - New alert type for database permission changes is now available for SQL Server instances with SQL Audit enabled. This alert is raised when a permission is granted, revoked, denied, or ownership is transferred on a database or database securables.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where links on the AG overview for default instances were not working correctly.</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Prompt 11.4.1.25856 — 10 July 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-4-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.4.1.25856:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-4-release-notes</guid>
+    <pubDate>Fri, 10 Jul 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>Added support for grouping Stored Procedures, Functions and Views by Schema in Object Explorer.</li><li>Added a new MCP tool to retrieve build and IntelliSense errors of the content in the current editor window to complement the existing one to gather execution errors.</li></ul><b>Improvements</b><ul><li>Removed the Open Data Modeler Object Explorer context-menu option for the selected database (SSMS only).</li><li>Removed 9,500 character limit on Redgate Assistant MCP tool calls.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where SQL Prompt CLI did not respect formatting exclusions.</li><li>Fixed an issue where SQL Prompt would crash when a menu command fails to load.</li><li>Fixed issue where Redgate Assistant MCP server could fail to launch if Redgate licensing was not yet ready.</li><li>Fixed an issue where the Redgate Assistant MCP tool for checking T-SQL execution errors could crash when the script contained a batch with a severe syntax error.</li></ul>]]></description>
   </item>
   <item>
     <title>Flyway CLI 12.11.0 — 9 July 2026</title>
@@ -645,15 +897,15 @@
   </item>
   <item>
     <title>SQL Compare 16.1.0.29116 — 06 July 2026</title>
-    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes</link>
-    <guid isPermaLink="false">sqlcmp:16.1.0.29116:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes</guid>
+    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqlcmp:16.1.0.29116:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</guid>
     <pubDate>Mon, 06 Jul 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Improvements</b><ul><li>SQL Compare command line now stops if your project’s WHERE clauses might have unintended side effects when deploying static data. Use /AllowDangerousWhereClauses to suppress the error.</li></ul>]]></description>
   </item>
   <item>
     <title>SQL Data Compare 16.1.0.29116 — 06 July 2026</title>
-    <link>https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-0-release-notes</link>
-    <guid isPermaLink="false">sqldcmp:16.1.0.29116:https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-0-release-notes</guid>
+    <link>https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqldcmp:16.1.0.29116:https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</guid>
     <pubDate>Mon, 06 Jul 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Improvements</b><ul><li>SQL Data Compare command line now stops if your project’s WHERE clauses might have unintended side effects. Please pass /AllowDangerousWhereClauses as an option to compare anyway</li></ul>]]></description>
   </item>
@@ -686,6 +938,13 @@
     <description><![CDATA[<b>Improvements</b><ul><li>SQL Data Compare UI now shows a warning if your project’s WHERE clauses might have unintended side effects</li></ul><b>New Features</b><ul><li>Added Information as a valid /logLevel option in the command line tool.</li></ul>]]></description>
   </item>
   <item>
+    <title>SQL Prompt 11.4.0.25545 — 01 July 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-4-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.4.0.25545:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-4-release-notes</guid>
+    <pubDate>Wed, 01 Jul 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>Released a new AI preview feature, Redgate Assistant, a chat based AI interface within SQL Prompt that can be used to generate SQL, fix bugs, and more.</li></ul><b>Improvements</b><ul><li>Redgate Assistant can be enabled in the SQL Prompt options, on the AI page, under the preview section.</li><li>Please note that Redgate Assistant requires WebView2 to be installed to work.</li><li>It can be accessed through the SQL Prompt menu button, or through the keybind Alt-A</li><li>Redgate Assistant is able to read the information inside your query editor window, database information (but not contents), and schema information.</li><li>Please see our documentation for more information</li><li>For information on models used, and other AI related information, please see our AI hub: https://ai.redgate.cloud/hub/trust.</li><li>Due to a change in our licensing system, users will be logged out and need to log back in to SQL Prompt to continue using the product after this update.</li><li>Please go to the SQL Prompt &gt; Help &gt; Manage License... main menu in SSMS/VS to log in again.</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway Desktop 9.5.10 — 30 June 2026</title>
     <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
     <guid isPermaLink="false">flyway-desktop:9.5.10:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
@@ -698,6 +957,13 @@
     <guid isPermaLink="false">flyway-cli:12.10.0:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
     <pubDate>Tue, 30 Jun 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Improvements</b><ul><li>smart docker provisioner keepAlive reuses the build database container across Flyway commands</li><li>filesystem location 'not found' messages now report the effective working directory and prompt you to check it, since running Flyway from the wrong working directory (without -workingDirectory) is a common cause</li><li>Native Connectors mode is now enabled by default for Cassandra</li><li>outOfOrder mode is now reported at info level instead of as a warning</li><li>The preview docker environment provisioner has been renamed to docker-compose. Existing docker provisioner configurations that use a compose file continue to work via automatic forwarding.</li><li>A missing callback location (including the default filesystem:callbacks) is now skipped instead of being logged as an error or failing the command</li><li>drift resolution script generation failures no longer fail the check drift command; drift is still reported and any scripts that can be generated are still written</li><li>The smart docker provisioner now starts Postgres and MySQL build containers with valid credentials and a usable default schema, so provisioning and migrating against them succeeds</li><li>skip building an unused Flyway instance for configuration-only commands (e.g. constructMigrationName, parseMigrationName, comparison-capabilities), reducing their startup latency</li><li>Upgraded com.fasterxml.jackson.core:jackson-databind from 2.21.2 to 2.22.0</li><li>Upgraded tools.jackson.core:jackson-databind from 3.1.1 to 3.1.4</li><li>Upgraded RgCompare to 1.58.5.4666</li></ul><b>Bug Fixes</b><ul><li>Fixed drift resolution failing to generate scripts when the drift included object types whose names contain spaces (e.g. user-defined types)</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Prompt 11.3.18.25519 — 30 June 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.3.18.25519:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</guid>
+    <pubDate>Tue, 30 Jun 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>Several improvements to reduce synchronization issues between client and server side access (Prompt AI and Query Index Analysis).</li><li>Prompt AI now asks the end user to log in when necessary instead of giving confusing generic error messages.</li></ul><b>New Features</b><ul><li>Added support for grouping Tables by Schema in Object Explorer.</li><li>Added support for new OPENROWSET BULK options in SQL Server 2005, SQL Server 2017, Azure SQL and Microsoft Fabric.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where Prompt AI would fail to load in SSMS 21</li><li>Fixed an issue where JSON_OBJECTAGG did not format key-value pairs correctly.</li><li>Fixed an issue where SQL Prompt was unable to disable the built-in SSMS IntelliSense in SSMS 22.6 and later versions.</li></ul>]]></description>
   </item>
   <item>
     <title>Redgate Monitor 14.22.0 — June 25, 2026</title>
@@ -747,6 +1013,13 @@
     <guid isPermaLink="false">monitor:14.21.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
     <pubDate>Tue, 16 Jun 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Improvements</b><ul><li>Snapshot backups can now be excluded from sampling using the ExcludeSnapshotBackupsFromCollection key value pair setting.</li></ul><b>New Features</b><ul><li>The built-in REST API documentation has a new interface that's faster, fully searchable, and makes exploring and testing endpoints easier and more intuitive.</li><li>Fixed an issue where machine data collection could silently stop after a monitored server reboot, requiring the server to be removed and re-added.</li></ul><b>Breaking Changes</b><ul><li>Fixed an issue where the tag selection drop-down was not fully visible for the last server in the Configuration -&gt; Monitored Servers list.</li></ul><b>Bug Fixes</b><ul><li>Fixed OpenID Connect sign-in failing when Redgate Monitor is hosted under a virtual path (for example behind a reverse proxy that sets X-Forwarded-Prefix); the post-login redirect now keeps the path prefix.</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Prompt 11.3.17.25200 — 16 June 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.3.17.25200:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</guid>
+    <pubDate>Tue, 16 Jun 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>The SQL Prompt installer no longer ships a FormatCommandLine.zip as this added more than 10MB to the installer size and the SqlPrompt.Format.CommandLine.exe is already present in the SQL Prompt install folder. See bulk operations via the command line docs for details.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where JSON datatype was not being converted to uppercase during formatting.</li><li>Fixed an issue where tab coloring was not applied correctly in the vertical tab layout.</li><li>Fixed an issue where renaming an alias in the script caused one of the alias columns to be missed.</li><li>Fixed an issue where JSON_OBJECT did not format key-value pairs correctly.</li></ul>]]></description>
   </item>
   <item>
     <title>Flyway Desktop 9.5.7 — 15 June 2026</title>
@@ -826,6 +1099,13 @@
     <description><![CDATA[<b>Breaking Changes</b><ul><li>After upgrading, PostgreSQL queries with existing plan history will show a duplicate plan entry. This is due to a breaking change to query plan storage which greatly improves efficiency, and will resolve as the data reaches its retention period.</li></ul><b>Improvements</b><ul><li>Native ServiceNow and Microsoft Teams notifications are now out of preview.</li><li>Individual query execution monitoring is now available for Azure SQL Database and Azure SQL Managed Instance. See https://www.red-gate.com/monitor14/individual-query-executions for details.</li><li>When a SQL Server database is inaccessible to the monitoring account (for example, a database restored from another server where the monitoring user has no user mapping), the monitored server now shows Monitoring with limited sampling in amber, and the monitoring log lists each affected database with the specific error. Previously this was silently ignored and no indication was shown in the UI.</li><li>PostgreSQL query plan history now distinguishes plans that use different indexes, making index changes visible as plan changes.</li><li>Configuration Compliance now uses a ≠ icon (rather than an up/down arrow) when Min server memory or Max server memory differs from the baseline, since the baseline is a target value rather than a threshold.</li><li>Enterprise edition - Removed some rules from the built-in compliance templates that incorrectly specified expectations for unused SQL Server protocols and the SQL Server Browser service.</li></ul><b>New Features</b><ul><li>Added hover functionality for medium-sized cards on the global dashboard.</li><li>New Analysis chart now locks the Y-axis for percentage metrics to 0 to 100%</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where viewing the details of a low disk space alert raised on an Azure Database for PostgreSQL/MySQL Flexible Server host would fail with an error.</li><li>Fixed an issue where the &quot;View actual plan&quot; button was hidden on the Top Queries drilldown for SQL Server 2022 instances, even when actual execution plans were being collected.</li><li>Fixed an issue where query execution monitoring would fall back to full scans after restarting the Base Monitor on on-premises SQL Server instances.</li><li>Fixed an issue where Amazon Aurora PostgreSQL instance log sampling could throw an ArgumentOutOfRangeException due to log entries being split or duplicated across AWS RDS API pagination boundaries.</li><li>Fixed an issue causing cluster query errors to be displayed for standalone SQL Server instances.</li></ul>]]></description>
   </item>
   <item>
+    <title>SQL Prompt 11.3.16.24782 — 03 June 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.3.16.24782:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</guid>
+    <pubDate>Wed, 03 Jun 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed an issue in SSMS 22.6 that could cause an unexpected error dialog to appear when accessing the SQL Prompt Manage License screen.</li></ul>]]></description>
+  </item>
+  <item>
     <title>SQL Compare 16.0.17.29004 — 03 June 2026</title>
     <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes</link>
     <guid isPermaLink="false">sqlcmp:16.0.17.29004:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes</guid>
@@ -852,6 +1132,13 @@
     <guid isPermaLink="false">monitor:14.18.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
     <pubDate>Thu, 28 May 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Security Fixes</b><ul><li>CVE-2026-44503 Updated the Microsoft.Kiota.Http.HttpClientLibrary package to 1.22.2 to address a reported vulnerability with a CVSS 3.1 base score of 6.5 (Medium). Redgate Monitor uses this library in its support for monitoring Microsoft Entra domains. Requests are only made to Microsoft Azure APIs, and there's no evidence that any of these APIs have been compromised. See https://github.com/advisories/GHSA-7j59-v9qr-6fq9 for more details.</li></ul><b>Improvements</b><ul><li>Linux host CPU utilization metrics now exclude I/O wait time from the calculation. The CPU is idle during I/O waits, so including it previously overstated utilization. This results in lower reported CPU percentages for Linux machines with significant I/O activity. Customers with CPU alert thresholds configured for Linux hosts may need to adjust their thresholds.</li><li>Amazon RDS Host and Azure Flex monitored entities can now be removed using the Powershell API.</li><li>Redgate Monitor now warns on the monitored server's log page when msdb.dbo.sysjobhistory has grown large enough to slow SQL Server Agent job history collection. See https://www.red-gate.com/monitor14/improving-job-history-sampling-performance for recommended maintenance, indexing, and how to adjust the warning threshold.</li><li>Improved the load time of PostgreSQL top queries.</li><li>Stop showing Azure SQL Database Hyperscale instances on the Estate -&gt; Backups page.</li><li>Alerts for a custom metric will now be raised for Amazon RDS for SQL Server when the metric is running against system databases. If this behavior is not intended, specify the databases to be excluded from the custom metrics configuration page.</li><li>Exclude VM snapshot backups from backup history and RPO calculations on the Backups Estate page.</li><li>Linux installations: environment variable names for connection strings are now REDGATE_MONITOR_PostgresRepositoryConnectionString / REDGATE_MONITOR_SqlServerRepositoryConnectionString and are now read directly by the Base Monitor. Existing installations using the old names will continue to work without any changes.</li><li>As a result of performance improvement changes, PostgreSQL query plans are no longer accessible from a query's kebab menu.</li><li>Change the default timeout for Postgres sampling to 15 minutes and make it configurable through the key value pair setting Postgres-EntitySamplingQueryTimeoutMinutes.</li></ul><b>New Features</b><ul><li>Added effective costs to the Estate -&gt; Virtual machines page (originally only showing billed costs).</li><li>Enterprise edition - New alert type for server role membership changes is now available. This alert is raised when a principal is added to or removed from a server role, indicating potential privilege changes.</li><li>Added a Spills column to the Query Executions tab showing the count of pages each query spilled to tempdb.</li><li>New Analysis graph uses stepping when based on stable samples (to match orginal behaviour)</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where the PowerShell module would report a misleading version mismatch error when a transient connection problem occurred, instead of reporting the actual connection failure.</li><li>Fixed an issue where PostgreSQL monitoring would fail with an interval syntax error on systems with a locale that uses a comma as the decimal separator (e.g. Italian, German, Turkish).</li><li>Fixed an issue where Postgres query plan compare would fail in some cases for IIS installations.</li><li>Fixed an issue where multiple Availability Groups that contain databases with the same name would cause an ArgumentException.</li><li>Fixed an issue to collect and raise alert for custom metrics running against system databases on Amazon RDS for SQL Server.</li><li>Fixed an issue where the alert suppression windows displayed in the UI could diverge from the repository.</li><li>Fixed the white space issue seen in some viewports.</li><li>Fixed an issue where severity sections on the Overview Dashboard could appear in the wrong order when grouped by status.</li><li>Fixed an issue where alert notifications were not sent when an alert ended because its configuration was changed (e.g. the threshold was raised above the current value).</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Prompt 11.3.15.24535 — 28 May 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.3.15.24535:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</guid>
+    <pubDate>Thu, 28 May 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>Added Open Data Modeler Object Explorer context-menu option for the selected database to show Redgate Data Modeler in the default system browser (SSMS only).</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where SQL Prompt did not show suggestions for ORDER and columns while creating ORDERED CLUSTERED COLUMNSTORES INDEX.</li><li>Fixed UI issues that caused some pages to become unreadable when the dark theme was enabled.</li></ul>]]></description>
   </item>
   <item>
     <title>Flyway Desktop 9.5.3 — 27 May 2026</title>
@@ -921,7 +1208,7 @@
     <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</link>
     <guid isPermaLink="false">sqlprompt:11.3.13.23933:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</guid>
     <pubDate>Tue, 12 May 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>Updated the SQL Prompt SSMS Check for Updates (CFU) flow to launch the SQL Toolbelt Essentials installer instead of the standalone SQL Prompt installer.</li><li>This removes the need to restart SSMS/VS to be able to re-use Prompt AI in those scenarios.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where SQL Prompt did not auto-fill the default NUMERIC values for a stored procedure.</li><li>Fixed an issue where SQL Prompt suggestions failed to load on read-only replicas in Availability Groups.</li><li>Fixed issue where SQL History could cause errors and SSMS freezes when disabled or enabled via the SQL Prompt options.</li><li>Fixed an issue where the COPY AS IN clause in the result grid returned duplicate values when multiple cell with identical values were selected using Ctrl+Click.</li><li>Fixed an issue where the SQL Prompt right‑click context menu failed to appear in the Registered Servers window in SSMS 21 and SSMS 22 after signing out of SQL Prompt.</li><li>Fixed issue that could cause the Prompt AI availability check to always fail in the same IDE session, even if AI access</li><li>Fixed an issue where SQL Prompt Table definition tooltip suggestions failed to load System-Versioning scripts for Temporal tables.</li></ul>]]></description>
+    <description><![CDATA[<b>Improvements</b><ul><li>Updated the SQL Prompt SSMS Check for Updates (CFU) flow to launch the SQL Toolbelt Essentials installer instead of the standalone SQL Prompt installer.</li><li>This removes the need to restart SSMS/VS to be able to re-use Prompt AI in those scenarios.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where SQL Prompt did not auto-fill the default NUMERIC values for a stored procedure.</li><li>Fixed an issue where SQL Prompt suggestions failed to load on read-only replicas in Availability Groups.</li><li>Fixed issue where SQL History could cause errors and SSMS freezes when disabled or enabled via the SQL Prompt options.</li><li>Fixed an issue where the COPY AS IN clause in the result grid returned duplicate values when multiple cell with identical values were selected using Ctrl+Click.</li><li>Fixed an issue where the SQL Prompt right‑click context menu failed to appear in the Registered Servers window in SSMS 21 and SSMS 22 after signing out of SQL Prompt.</li><li>Fixed issue that could cause the Prompt AI availability check to always fail in the same IDE session, even if AI access was subsequently restored (e.g. temporary network blip or server-side downtime).</li><li>Fixed an issue where SQL Prompt Table definition tooltip suggestions failed to load System-Versioning scripts for Temporal tables.</li></ul>]]></description>
   </item>
   <item>
     <title>SQL Compare 16.0.15.28900 — 12 May 2026</title>
@@ -952,32 +1239,18 @@
     <description><![CDATA[<b>New Features</b><ul><li>Adds a SQL Server data deployment behavior option to use existence checks for INSERT statements.</li><li>Added support for the oracle.checksumIncludeReferencedScripts parameter in migration commands</li></ul><b>Improvements</b><ul><li>Now lists the changes that will happen as part of the upgrade process, when upgrading projects with obsolete configuration</li><li>Don’t show the ‘Execute in a transaction’ option for an Oracle deployment script</li></ul>]]></description>
   </item>
   <item>
-    <title>SQL Compare 14.2.1.15041 — 05 May 2026</title>
-    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes</link>
-    <guid isPermaLink="false">sqlcmp:14.2.1.15041:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes</guid>
-    <pubDate>Tue, 05 May 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>SC-10773: Scripts folders containing Microsoft Database projects are now correctly recognized</li><li>SC-10774: When using the “Don’t use transactions in deployment scripts” option, SQL Compare no longer includes a rollback statement at the end of the script</li><li>SC-10777: Deploying a trigger change to a scripts folder no longer causes duplicate EXEC sp_settriggerorder statements</li><li>SC-10776: When sys.sql_expression_dependencies claims a dependency against an object that does not exist in the database, SQL Compare now ignores the dependency and outputs an error to the logfile</li><li>SC-10763: Scripts folders without a valid metadata file will now default to SQL Server 2019 instead of SQL Azure DB</li></ul>]]></description>
-  </item>
-  <item>
     <title>SQL Compare 16.0.14.28844 — 05 May 2026</title>
     <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes</link>
     <guid isPermaLink="false">sqlcmp:16.0.14.28844:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes</guid>
     <pubDate>Tue, 05 May 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>ZD-355966: The Edit Filter Rules dialog now adds nested AND/OR clauses correctly.</li><li>ZD-355509: Added support for SET TEXTSIZE -1 in stored procedure bodies.</li><li>The Docker image base has changed from Ubuntu Noble to Alpine 3.23. If you use this image as a base for your own Dockerfile, you will need to update it to use Alpine-compatible commands (e.g. apk add instead of apt-get install).</li></ul><b>Improvements</b><ul><li>The Docker image base has been updated from Ubuntu Noble to Alpine 3.23, reducing image size and resolving security vulnerabilities in the base OS.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>SQL Data Compare 12.2.2.4140 — 05 May 2026</title>
-    <link>https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-0-release-notes</link>
-    <guid isPermaLink="false">sqldcmp:12.2.2.4140:https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-0-release-notes</guid>
-    <pubDate>Tue, 05 May 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>SC-9338: The My Projects dialog will now remember the previous sort ordering</li><li>SDC-2448: Improved warning messages around referential integrity.</li><li>SC-9204: Filenames are no longer truncated in the deployment wizard when updating a scripts folder</li><li>SC-8944: Improved the title bars of various dialogs in high DPI mode</li></ul>]]></description>
+    <description><![CDATA[<b>New Features</b><ul><li>ZD-355966: The Edit Filter Rules dialog now adds nested AND/OR clauses correctly.</li><li>ZD-355509: Added support for SET TEXTSIZE -1 in stored procedure bodies.</li><li>The Docker image base has changed from Ubuntu Noble to Alpine 3.23. If you use this image as a base for your own Dockerfile, you will need to update it to use Alpine-compatible commands (e.g.apk add instead of apt-get install).</li></ul><b>Improvements</b><ul><li>The Docker image base has been updated from Ubuntu Noble to Alpine 3.23, reducing image size and resolving security vulnerabilities in the base OS.</li></ul>]]></description>
   </item>
   <item>
     <title>SQL Data Compare 16.0.14.28844 — 05 May 2026</title>
     <link>https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-0-release-notes</link>
     <guid isPermaLink="false">sqldcmp:16.0.14.28844:https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-0-release-notes</guid>
     <pubDate>Tue, 05 May 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Add an option to include existence checks when generating insert statements</li><li>The Docker image base has changed from Ubuntu Noble to Alpine 3.23. If you use this image as a base for your own Dockerfile, you will need to update it to use Alpine-compatible commands (e.g. apk add instead of apt-get install).</li></ul><b>Improvements</b><ul><li>The Docker image base has been updated from Ubuntu Noble to Alpine 3.23, reducing image size and resolving security vulnerabilities in the base OS.</li></ul>]]></description>
+    <description><![CDATA[<b>New Features</b><ul><li>Add an option to include existence checks when generating insert statements</li><li>The Docker image base has changed from Ubuntu Noble to Alpine 3.23. If you use this image as a base for your own Dockerfile, you will need to update it to use Alpine-compatible commands (e.g.apk add instead of apt-get install).</li></ul><b>Improvements</b><ul><li>The Docker image base has been updated from Ubuntu Noble to Alpine 3.23, reducing image size and resolving security vulnerabilities in the base OS.</li><li>SQL Data Compare will refresh the comparison when options are changed, to ensure the change is reflected in the deployment script.</li></ul>]]></description>
   </item>
   <item>
     <title>Flyway Desktop 9.4.2 — 29 April 2026</title>
@@ -998,7 +1271,7 @@
     <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</link>
     <guid isPermaLink="false">sqlprompt:11.3.12.23605:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</guid>
     <pubDate>Tue, 28 Apr 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed incorrect issue highlighting for queries containing IS DISTINCT predicate.</li><li>Fixed SQLPrompt crash that occurred when applying changes from Copilot Chat.</li><li>Fixed an issue where SQL Prompt could freeze or hang SSMS and Visual Studio when switching tabs or opening files.</li><li>Fixed low-contrast SQL text in SQL History under dark mode, improving readability.</li><li>Fixed formatting issues for REGEXP and CURRENT_DATE when connected to Azure SQL Database.</li></ul><b>New Features</b><ul><li>Fixed An unexpected error occurred. Try again later or contact Redgate support if issue persists when gathering initial AI suggestions if SQL History was disabled.</li></ul>]]></description>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed incorrect issue highlighting for queries containing IS DISTINCT predicate.</li><li>Fixed SQL Prompt crash that occurred when applying changes from Copilot Chat.</li><li>Fixed an issue where SQL Prompt could freeze or hang SSMS and Visual Studio when switching tabs or opening files.</li><li>Fixed low-contrast SQL text in SQL History under dark mode, improving readability.</li><li>Fixed formatting issues for REGEXP and CURRENT_DATE when connected to Azure SQL Database.</li></ul><b>New Features</b><ul><li>Fixed An unexpected error occurred. Try again later or contact Redgate support if issue persists when gathering initial AI suggestions if SQL History was disabled.</li></ul>]]></description>
   </item>
   <item>
     <title>Flyway CLI 12.5.0 — 27 April 2026</title>
@@ -1019,7 +1292,7 @@
     <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</link>
     <guid isPermaLink="false">sqlprompt:11.3.11.23448:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</guid>
     <pubDate>Tue, 21 Apr 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Added link to the new Redgate AI trust &amp; transparency hub in SQL Prompt AI options, which</li><li>Added suggestion support for functions - JSON_QUERY, JSON_ARRAYAGG and JSON_OBJECTAGG.</li><li>Added support for theme switching, aligned with SSMS 21 (modern preview themes) and SSMS 22. - Learn More.</li></ul><b>Improvements</b><ul><li>Complements our own existing SQL Prompt AI data handling documentation.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where restored SQL History queries forget save path.</li><li>Fixed incorrect suggestions for BACKUP DATABASE, RESTORE DATABASE, and CREATE LOGIN in Azure SQL Managed Instance.</li><li>Fixed SQLCMD syntax query formatting issue while using COLLATE clause.</li></ul>]]></description>
+    <description><![CDATA[<b>New Features</b><ul><li>Added link to the new Redgate AI trust &amp; transparency hub in SQL Prompt AI options, which provides a live public portal showing how data is processed per Redgate product, who has access, and what policies govern AI usage.</li><li>Added suggestion support for functions - JSON_QUERY, JSON_ARRAYAGG and JSON_OBJECTAGG.</li><li>Added support for theme switching, aligned with SSMS 21 (modern preview themes) and SSMS 22. - Learn More.</li><li>Added support for Azure SQL Managed Instance</li></ul><b>Improvements</b><ul><li>Complements our own existing SQL Prompt AI data handling documentation.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where restored SQL History queries forget save path.</li><li>Fixed incorrect suggestions for BACKUP DATABASE, RESTORE DATABASE, and CREATE LOGIN in Azure SQL Managed Instance.</li><li>Fixed SQLCMD syntax query formatting issue while using COLLATE clause.</li></ul>]]></description>
   </item>
   <item>
     <title>SQL Compare 16.0.13.28757 — 21 April 2026</title>
@@ -1082,7 +1355,7 @@
     <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes</link>
     <guid isPermaLink="false">sqlcmp:16.0.11.28694:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes</guid>
     <pubDate>Wed, 08 Apr 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>ZD-352570: Fixed a case where PERIOD FROM SYSTEM TIME is added between an existing column and a new one</li></ul><b>Bug Fixes</b><ul><li>ZD-353428: Fixed an issue where function dependencies on tables might not be recognized correctly if a user-defined table type existed with the same name as the table.</li></ul>]]></description>
+    <description><![CDATA[<b>Improvements</b><ul><li>Modernized engine progress tracking</li></ul><b>New Features</b><ul><li>ZD-352570: Fixed a case where PERIOD FROM SYSTEM TIME is added between an existing column and a new one</li></ul><b>Bug Fixes</b><ul><li>ZD-353428: Fixed an issue where function dependencies on tables might not be recognized correctly if a user-defined table type existed with the same name as the table.</li></ul>]]></description>
   </item>
   <item>
     <title>SQL Data Compare 16.0.11.28694 — 08 April 2026</title>
@@ -1132,279 +1405,6 @@
     <guid isPermaLink="false">sqlprompt:11.3.9.22706:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</guid>
     <pubDate>Mon, 30 Mar 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed Index was outside the bounds error when expanding stored procedures.</li><li>Fixed duplicate entries in the Registered Servers and Object Explorer context menus for Tab Color.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway CLI 12.2.0 — 26 March 2026</title>
-    <link>https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</link>
-    <guid isPermaLink="false">flyway-cli:12.2.0:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
-    <pubDate>Thu, 26 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Added a new rule: RG19 - Simple check to ensure table names are not pluralized. More complex pluralizations should be handled by hand.</li><li>Added a new rule: RG20 - Object names should be contained within square brackets.</li><li>Add RG21, a configurable rule that can enforce naming prefixes for multiple object types. (Table, View, Procedure, Function, Schema)</li><li>added check.code.noqaSeverity setting for configuring the severity of the warning about use of --noqa in migrations checked by SQLFluff as part of check -code</li></ul><b>Improvements</b><ul><li>check -code now generates a SARIF 2.1.0 report file (.sarif) alongside JSON and HTML reports, enabling integration with GitHub Code Scanning, Azure DevOps, and other SARIF-compatible tools</li><li>Code Analysis renamed to Code Review in output from check command</li><li>the regex rule engine used by check -code will no longer automatically convert line endings before applying rules for the contents of migrations</li><li>Flyway now correctly exits with a non-zero exit code when migrations fail and multiple report generators are loaded</li><li>Updated Snowflake JDBC driver to 4.0.2</li><li>Upgrade aws-secretsmanager to 2.0.4</li><li>Updated RgCompare.Cli from 1.52.0.3327 to 1.52.0.3345</li><li>Updated RgCompare.Cli from 1.52.0.3345 to 1.52.0.3385</li><li>Upgraded RgCompare.Cli from 1.52.1.3407 to 1.52.1.3410</li><li>Upgraded RgCompare.Cli from 1.52.1.3410 to 1.52.1.3424</li><li>Upgraded RgCompare.Cli from 1.52.1.3424 to 1.52.1.3430</li></ul><b>Bug Fixes</b><ul><li>Fix parsing of backticks for quoted strings in MySQL</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Redgate Monitor 14.13.0 — March 26, 2026</title>
-    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
-    <guid isPermaLink="false">monitor:14.13.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
-    <pubDate>Thu, 26 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Added disk read and write latency metrics to the analysis page for Amazon RDS hosts.</li><li>Added support for gMSA accounts being used in the Installer UI rather than requiring automation.</li><li>SQL Server query plans now display information about the instance it originated from in the modal and new tabs.</li></ul><b>Improvements</b><ul><li>Enterprise edition - SQL Audit events can now be filtered by a custom date and time range, allowing for a more granular view of audit activity.</li><li>The Query Executions tab is now available alongside the History tab on SQL Server instance overviews, with guidance for enabling this type of monitoring if not yet enabled for the monitored server.</li><li>Addressed a potential issue where hosts monitored via WinRM could become permanently unreachable until the Base Monitor service was restarted.</li><li>Improved error handling and propagation for failed Top Queries search requests.</li><li>Reduced PostgreSQL query plan data storage volume, improving repository performance.</li><li>GSS encyption mode is now set to disabled for PostgreSQL connection strings.</li><li>Disabled Query Executions monitoring for SQL Server 2016 and earlier, which could cause sampling to get stuck on busy servers due to slow Extended Events log reading.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where certain monitored object types would not correctly raise alerts for internal monitoring errors.</li><li>Fixes an issue where retained SQL Audit data on Amazon RDS was not being read alongside the active file.</li><li>Fixed an issue where a single invalid alert configuration could prevent other alerts from triggering correctly.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway Desktop 9.2.2 — 19 March 2026</title>
-    <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
-    <guid isPermaLink="false">flyway-desktop:9.2.2:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
-    <pubDate>Thu, 19 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed issue where the Generate Migrations page could run generate when there were no differences, or only unselectable differences</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Redgate Monitor 14.12.0 — March 19, 2026</title>
-    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
-    <guid isPermaLink="false">monitor:14.12.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
-    <pubDate>Thu, 19 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>The new Analysis graph experience is now the default, featuring improved performance, better user experience, and modern design. Users can still switch back to the classic experience if needed.</li></ul><b>Improvements</b><ul><li>Modernized the current activity tabs for SQL Server and PostgreSQL instances.</li><li>CPU and memory usage statistics can now be seen for SQL Server sessions in the current activity tab.</li><li>Suspended instances can now be filtered by tags on the global dashboard.</li><li>The server overview instance selector and active alert banner now display a blue border for monitored objects with Info severity.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where PostgreSQL error log sampling could get stuck after a log file rotation.</li><li>Fixed PostgreSQL server overview pages becoming unresponsive when monitoring instances with large volumes of query plan data.</li><li>Fixed a casing issue that prevented availability group replicas from being retrieved.</li><li>Fix an issue where disks on Windows drives were treated as case-sensitive, causing them to be omitted from the Estate disk usage details page.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>SQL Prompt 11.3.8.22342 — 19 March 2026</title>
-    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</link>
-    <guid isPermaLink="false">sqlprompt:11.3.8.22342:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</guid>
-    <pubDate>Thu, 19 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed SQL Prompt not loading correctly on start up in SSMS 22.4.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway Desktop 9.2.1 — 18 March 2026</title>
-    <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
-    <guid isPermaLink="false">flyway-desktop:9.2.1:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
-    <pubDate>Wed, 18 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed headings appearing too large on some pages</li><li>Fixed an issue preventing the creation of MongoDB projects</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Redgate Monitor 14.11.1 — March 18, 2026</title>
-    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
-    <guid isPermaLink="false">monitor:14.11.1:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
-    <pubDate>Wed, 18 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed an issue that could result in false overdue backup alerts when using SQL Backup.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway Desktop 9.2.0 — 17 March 2026</title>
-    <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
-    <guid isPermaLink="false">flyway-desktop:9.2.0:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
-    <pubDate>Tue, 17 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Code review display (preview) added to the generate migrations and deployment script screens. Code review will show potential issues in scripts identified during generation, and by configured code analysis engines for Flyway check. By default, Flyway check will use the SQL Fluff engine.</li></ul><b>Improvements</b><ul><li>On the baseline screen, the list of available tables for static data configuration will now be retrieved from the configured target environment, if set. If not it will use the development environment.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway CLI 12.1.1 — 17 March 2026</title>
-    <link>https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</link>
-    <guid isPermaLink="false">flyway-cli:12.1.1:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
-    <pubDate>Tue, 17 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>Implement non statement level callbacks in Native Connectors for undo, info, baseline and repair</li><li>serverId in Maven plugin now correctly respects user-configured value via flyway.serverId</li><li>snapshot no longer saved during dry run for migrate, undo, and deploy commands</li><li>Gradle plugin now correctly reads connectRetries, connectRetriesInterval, and failOnMissingLocations from the flyway extension configuration</li><li>Java Migrations correctly show the script path when an exception is thrown due to duplicated versions</li><li>improved startup time for lightweight CLI commands like flyway version and flyway auth</li><li>Upgrade lombok to 1.18.44</li></ul><b>Bug Fixes</b><ul><li>fixed NPE in Oracle database type when using instrumentation agents like JaCoCo</li><li>fix NullPointerException in SnapshotVersionRetriever when applied migrations include null-version entries (repeatable migrations, SCHEMA markers)</li></ul>]]></description>
-  </item>
-  <item>
-    <title>SQL Prompt 11.3.7.21945 — 12 March 2026</title>
-    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</link>
-    <guid isPermaLink="false">sqlprompt:11.3.7.21945:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</guid>
-    <pubDate>Thu, 12 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>Prompt AI requests now include the SQL Server version of the connected database alongside its schema.</li><li>This significantly increases the chance of the AI-generated T-SQL being fully compatible with the current version and not using newer language features.</li><li>The Prompt AI window now displays the SQL Server version of the connected database as a gray suffix after the database name.</li><li>Several improvements to the categorization and display of items in the SSMS/VS command palette.</li><li>Prevent unnecessary AI requests when the SQL query editor window is not connected to a database or when its schema is empty.</li></ul><b>Bug Fixes</b><ul><li>Prompt AI fix now respects GO batches and will no longer try to incorrectly remove them or flag them as syntax errors when executing SQL if the Show fix suggestions popup dialog option is enabled.</li><li>Several tweaks to Prompt AI fix behavior to improve outcome (especially in cases where multiple syntax errors occur in the</li><li>Fixed registration of Select Synonym in Object Explorer command in SSMS and command palette.</li><li>Fixed Exception has been thrown by the target of an invocation error that could be shown when saving SQL Prompt options while the SSMS registered servers tool window was active.</li><li>Fixed inconsistent formatting when Check constraint is used.</li><li>Fixed an issue where SQL Prompt did not insert a space before the NOT LIKE keyword when formatting SQL.</li><li>Fixed an issue where Registered Server tab colors were not displayed in SSMS 21 and 22.</li><li>Fixed display of friendly-name hyperlinks in SQL Prompt options interactive help dialogs (? buttons).</li><li>Fixed issue that could cause non-SQL errors (e.g. connection timeouts) to incorrectly trigger the Prompt AI fix suggestion popup dialog.</li><li>Fixed an issue where SQL Prompt menu was not shown on menu bar in SSMS 21 and SSMS 22 after installation/upgrade.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Redgate Monitor 14.11.0 — March 11, 2026</title>
-    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
-    <guid isPermaLink="false">monitor:14.11.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
-    <pubDate>Wed, 11 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>Index sampling is now enabled by default for all PostgreSQL instances. This will result in a change of configuration if it was previously disabled. It can be disabled by visiting the &quot;Additional monitoring settings&quot; section of the &quot;Configuration&quot; page.</li><li>the blocking processes table now shows system processes and the blocking process alert now alerts about system processes.</li><li>Improved performance when loading host-level metrics (CPU, disk I/O, memory), when running the Base Monitor with TimescaleDB repository.</li><li>ServiceNow URLs are no longer required to follow a specific format in notification settings.</li><li>PostgreSQL connection strings will no longer enforce the 'C' locale for time and date formatting.</li><li>Filtering on the alerts page now works properly when there are multiple Base Monitors that each have custom alerts.</li><li>Reduced the frequency of Windows authentication attempts when monitoring a SQL Server instance with invalid credentials.</li><li>Changed the default working directory for PowerShell script alert notification from the Base Monitor installation directory to %TEMP%, existing scripts that rely on the previous working directory will need to be updated to use absolute paths or change their working directory within the script.</li></ul><b>New Features</b><ul><li>Added Machine: processor time (excluding steal) metric for Linux hosts on the server overview, showing CPU usage excluding hypervisor steal time.</li><li>Added support for AI analysis of Top queries for MongoDb instances.</li><li>The Get-RedgateMonitorServicePrincipalCredential, Add-RedgateMonitorServicePrincipalCredential, and Remove-RedgateMonitorServicePrincipalCredential cmdlets now support AWS credentials using the -Provider AWS flag, in addition to Azure credentials.</li><li>Modernized the Configuration information page with collapsible base monitor details to better support larger estates.</li><li>Enterprise edition - SQL Audit now supports all action types that belong to the DATABASE_PRINCIPAL_CHANGE_GROUP.</li><li>Added AWS EC2 cloud details support in the Estate &gt; Virtual Machines page (and the ability to add credentials) for Monitor SaaS.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where filtering a database in the custom metric test UI would have no effect when performing the test.</li><li>Fixed an issue where SQL Backup compressed backups could be stored with incorrect size, compression, and encryption data if Monitor sampled during SQL Backup's post-processing window.</li><li>Fixed an issue in Estate &gt; SQL Server versions for customers who have disabled automatic refresh of the latest available updates of SQL Server. A notification about the freshness of update data was incorrectly based on a stale update file, if still present.</li><li>Fixed an issue where the script notifications set the $AlertData.Target.MachineName to the cluster name and set the $AlertData.Target.ClusterName to null.</li><li>Fixed an issue where the script notifications set the $AlertData.Target.FailoverClusterActiveNodeName to null for certain alert types.</li><li>Fixed an issue where Analyze query functionality in Server overview &gt; Current activity tab was not working in some cases on IIS hosts.</li><li>Fixed an issue where custom metrics imported from the external library could not be installed on a specific base monitor when multiple base monitors were configured.</li><li>Fixed an issue where servers could show as Green/Healthy on the overview page when they had alerts suppressed</li><li>Fixed an issue where Redgate Monitor did not correctly detect some types of connection error for an Azure Database for MySQL Flexible Server.</li><li>Enterprise edition - Fixed a loading error on Security → Users Tab when clicking on a user to view details.</li><li>Fixed an issue preventing stored procedure statistics from appearing in the Top Procedures tab for Azure SQL Database.</li><li>Fixed an issue where the PostgreSQL index usage chart could appear empty for users outside the UTC timezone.</li><li>Fixed an issue where a Backup Overdue alert could fire incorrectly when the most recent backup was copy-only, even if a valid regular backup was within the threshold.</li><li>Fixed an issue where PostgreSQL top queries collection would fail after upgrading the PostgreSQL server without updating the pg_stat_statements extension.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>SQL Clone 5.6.25 — 10 March 2026</title>
-    <link>https://documentation.red-gate.com/clone/release-notes-and-other-versions/sql-clone-5-release-notes</link>
-    <guid isPermaLink="false">clone:5.6.25:https://documentation.red-gate.com/clone/release-notes-and-other-versions/sql-clone-5-release-notes</guid>
-    <pubDate>Tue, 10 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Added support for SQL Server 2025.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway CLI 12.1.0 — 9 March 2026</title>
-    <link>https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</link>
-    <guid isPermaLink="false">flyway-cli:12.1.0:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
-    <pubDate>Mon, 09 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Flyway now supports using the 'init' command to automatically update TOML configuration files for Desktop users</li><li>InsertRowLock now supports custom locking strategies for databases without primary key support</li><li>Foundational support for Babelfish added.</li></ul><b>Improvements</b><ul><li>Removed SQL Server 'IgnoreSynonymDependencies' comparison option</li><li>changed the snapshot history limit default to 5, so that ad-hoc rollbacks are available for recent deployments by default</li><li>drift resolution folder path in JSON output now serializes as an absolute file path string instead of a URI</li><li>Upgrade Jetty-server from 12.0.21 to 12.1.6</li><li>Upgrade Jackson from 3.0.4 to 3.1.0</li></ul><b>Bug Fixes</b><ul><li>Fix NullPointerException when executing callbacks where callback name is null</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway Desktop 9.1.1 — 04 March 2026</title>
-    <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
-    <guid isPermaLink="false">flyway-desktop:9.1.1:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
-    <pubDate>Wed, 04 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>Removed SQL Server ‘IgnoreSynonymDependencies’ comparison option</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Redgate Monitor 14.10.0 — March 4, 2026</title>
-    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
-    <guid isPermaLink="false">monitor:14.10.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
-    <pubDate>Wed, 04 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>Top waits data is now available for PostgreSQL on the server overview and database details pages.</li><li>Improved filtering options for the returned values of a custom metric query in the 'Test metric' step of configuration.</li><li>PostgreSQL tracked queries are now available from the database overview page.</li><li>The top waits graph display type selection (Stacked graph or Line graph) now persists across page reloads.</li><li>The page life expectancy alert description now clearly indicates that the alert triggers when the value is below the threshold for a period of 1 minute.</li><li>Monitor now correctly displays a monitoring error when WMI is not configured correctly.</li><li>The database sampler will now be able to continue sampling on SQL Server instances where the msdb system database is no longer online.</li><li>Improved OracleErrorLogSampler performance.</li><li>The ALTER TABLE SWITCH statement no longer fails when upgrading the repository with a schema which has multiple indexes on a single table with different data compression values as a result of Azure SQL DB Automatic Index Tuning or custom changes.</li><li>Sorting on Disk usage details page now works as expected.</li></ul><b>New Features</b><ul><li>Users can now run an optional secondary SQL query during custom metric collection that adds additional context when a custom metric alert is raised.</li><li>Add ability to see subscription details of AWS virtual machines on virtual machine page.</li><li>You can now copy the Query analysis AI response to your clipboard using the new copy button.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where tags applied to Oracle, MySQL, and MongoDB instances were not appearing in the global dashboard filter options.</li><li>Fixed an issue in the session table where the row colour on the table would not match the one in the graph.</li><li>Fixed an issue where the access token rights view would not update correctly when changing the token role.</li><li>Fixed an issue preventing PostgreSQL queries from being tracked correctly.</li><li>Fixed an issue where expanding a top query on the Alert Details page for a PostgreSQL instance would cause the page to crash.</li><li>Fixed an issue for SQL Server logon failure alert where negative regex statements matched incorrectly.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway CLI 12.0.3 — 27 February 2026</title>
-    <link>https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</link>
-    <guid isPermaLink="false">flyway-cli:12.0.3:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
-    <pubDate>Fri, 27 Feb 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>report filenames and drift resolution folder now included in JSON output when check -drift fails with failOnDrift enabled</li><li>Oracle Schema History Table synonyms no longer appear as drift in Check reports</li><li>Upgrade Jackson from 2.19.1 to 3.0.4</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where Flyway failed when applied migrations specified in 'cherryPick' were not found in Native Connectors mode</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway CLI 12.0.2 — 20 February 2026</title>
-    <link>https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</link>
-    <guid isPermaLink="false">flyway-cli:12.0.2:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
-    <pubDate>Fri, 20 Feb 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Add flag -check.generateReport to control whether check should write the result to a file</li></ul><b>Improvements</b><ul><li>flyway check now honours environment-specific cleanDisabled override when no provisioner set for the build database</li><li>running snapshot against an Oracle database without specifying schemas will now use the default schema if set</li><li>Auth can now be output as JSON when outputType=json is set</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway Desktop 9.1.0 — 18 February 2026</title>
-    <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
-    <guid isPermaLink="false">flyway-desktop:9.1.0:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
-    <pubDate>Wed, 18 Feb 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Add Oracle comparison option to ignore invisible columns</li><li>Add Oracle comparison option to ignore inivisble indexes</li></ul><b>Improvements</b><ul><li>Multiple project tabs can now be opened</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Redgate Monitor 14.9.0 — February 18, 2026</title>
-    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
-    <guid isPermaLink="false">monitor:14.9.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
-    <pubDate>Wed, 18 Feb 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Added a column to the SQL Server Availability Group page to show the backup priority of each replica.</li><li>Restored Extended Event sampling support for SQL Server 2008R2 SP2 CU12 and SQL Server 2012 SP1 CU6.</li><li>Script notifications now run using PowerShell 5.1 in a separate process. Previously, they ran in-process using PowerShell 7. Please contact Redgate Support if this change impacts you.</li><li>Script notifications alert data payload now includes a new property $AlertData.Target.FailoverClusterActiveNodeName for alerts regarding a SQL Server hosted on a failover cluster.</li></ul><b>Improvements</b><ul><li>The Virtual machine name column on the Estate &gt; Virtual Machines page now displays a cloud icon next to the name of virtual machines hosted in Azure.</li><li>All PowerShell executions are now logged to 'Base Monitor_PowerShellScriptNotifications*'.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where the time range would be incorrect when clicking a Server Overview redirect URL from Jobs page in the Estate section.</li><li>Fixed an issue that caused the UI to hang when creating a custom metric where the default instance was selected.</li><li>Fixed an issue that caused retrieval of a large number of alerts in the alert inbox and global dashboard to fail when using a SQL Server data repository.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>SQL Prompt 11.3.6.21421 — 13 February 2026</title>
-    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</link>
-    <guid isPermaLink="false">sqlprompt:11.3.6.21421:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</guid>
-    <pubDate>Fri, 13 Feb 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Added support for SQL Server 2025 database-scoped configuration preview features..</li></ul><b>Bug Fixes</b><ul><li>Fixed an incompatibility between SQL Prompt and SSMS 22.3 which caused SSMS to consistently crash when SQL Prompt was installed. Refer Documentation.</li><li>Fixed an issue where aggregate totals were calculated incorrectly when using the German language/region settings.</li><li>Fixed an issue that caused code completion to fail for user‑defined stored procedures in Microsoft Fabric SQL Databases..</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway Desktop 9.0.3 — 12 February 2026</title>
-    <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
-    <guid isPermaLink="false">flyway-desktop:9.0.3:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
-    <pubDate>Thu, 12 Feb 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Added previous/next change navigation buttons to the version control diff viewer</li></ul><b>Improvements</b><ul><li>The diff viewer header now adapts to its container width instead of the screen width</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue when reviewing dependencies during deployment with a partial selection of objects</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway CLI 12.0.1 — 12 February 2026</title>
-    <link>https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</link>
-    <guid isPermaLink="false">flyway-cli:12.0.1:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
-    <pubDate>Thu, 12 Feb 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>check -changes now honours target parameter for setting a target version</li><li>Redgate Clone documentation marked as deprecated and Flyway Desktop sections removed</li><li>Bump Oauth2-oidc-sdk to 11.32</li></ul><b>New Features</b><ul><li>Added alias for azureAdInteractive resolver to entraId</li><li>Oracle now uses synonyms on new schema and snapshot history tables to enable them to be called unquoted</li></ul><b>Bug Fixes</b><ul><li>Fixed issue where configuration parameters would not be listed when running --help on check with a flag specified</li><li>Fixed issue where drift resolution filter generation would fail when drift found involving objects with no schema</li><li>Fix static data ordering when on Windows and using a string primary key</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Redgate Monitor 14.8.2 — February 12, 2026</title>
-    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
-    <guid isPermaLink="false">monitor:14.8.2:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
-    <pubDate>Thu, 12 Feb 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Restored Extended Event sampling support for SQL Server 2008R2 SP2 CU12 and SQL Server 2012 SP1 CU6.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway Desktop 9.0.2 — 11 February 2026</title>
-    <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
-    <guid isPermaLink="false">flyway-desktop:9.0.2:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
-    <pubDate>Wed, 11 Feb 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>The automated deployment page no longer displays commands which are not supported, for database flavors without advanced comparison support</li></ul><b>Bug Fixes</b><ul><li>Fixed error in automated deployment page ad hoc rollback scripts</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Redgate Monitor 14.8.1 — February 6, 2026</title>
-    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
-    <guid isPermaLink="false">monitor:14.8.1:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
-    <pubDate>Fri, 06 Feb 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed an issue that caused retrieval of a large number of alerts in the alert inbox and global dashboard to fail when using a SQL Server data repository.</li><li>Fixed an issue that causes the current activity tab to fail to display sessions with no text (including sleeping sessions) for SQL Server instances.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway Desktop 9.0.1 — 05 February 2026</title>
-    <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
-    <guid isPermaLink="false">flyway-desktop:9.0.1:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
-    <pubDate>Thu, 05 Feb 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Added scripts for deploying specific migrations and for rolling back deployments to the automated deployment page</li></ul><b>Improvements</b><ul><li>Baseline scripts no longer give the option for AI descriptions as such scripts are often too large to be used for generation.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where an error page could not be dismissed on the Migration scripts page</li></ul>]]></description>
-  </item>
-  <item>
-    <title>SQL Prompt 11.3.5.21197 — 05 February 2026</title>
-    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</link>
-    <guid isPermaLink="false">sqlprompt:11.3.5.21197:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</guid>
-    <pubDate>Thu, 05 Feb 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>Two SQL Prompt suggestion-based opt-in experimental settings have been promoted to regular options and moved from</li><li>Automatically refresh suggestions - When this option is on, SQL Prompt automatically refreshes the suggestion list</li><li>Refresh Microsoft IntelliSense cache when refreshing suggestions (SSMS only) - By default, SSMS's IntelliSense functionality</li></ul><b>New Features</b><ul><li>Opt-in setting to prevent Excel's rounding of numerical values with more than 15 digits when exporting SQL query results -- introduced as an experimental feature in version 10.14.12.11.347 -- has now been promoted to a regular option in the new Query Results options pane.</li></ul><b>Bug Fixes</b><ul><li>Fixed issue where a GUI notification about SQL Prompt product usage could be shown incorrectly on SSMS/VS startup.</li><li>Fixed issue that could cause SQL Prompt to fail to load on startup if some of its configuration settings could not be read from disk.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway Desktop 9.0.0 — 03 February 2026</title>
-    <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
-    <guid isPermaLink="false">flyway-desktop:9.0.0:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
-    <pubDate>Tue, 03 Feb 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Removing preview support for Redgate Clone as a provisioner and resolver from connection dialogues.</li><li>Added copy script to clipboard button on Automate deployment page</li><li>check.majorRules, check.majorTolerance, check.minorRules, check.minorTolerance settings have been removed from the list of advanced parameters on the migration scripts page, as they are no longer supported by the flyway commandline</li></ul><b>Improvements</b><ul><li>There is now a dedicated deploy page for manual deployments on projects with migrations enabled</li><li>Improved form validation in the create branch modal to show validation messages instead of disabling the button</li></ul><b>Bug Fixes</b><ul><li>Fixed warning messages for generated undo scripts showing the same content as those for deployment scripts</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Redgate Monitor 14.8.0 — January 29, 2026</title>
-    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
-    <guid isPermaLink="false">monitor:14.8.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
-    <pubDate>Thu, 29 Jan 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Added Current activity pages with AI capability for Oracle and MySQL instances</li><li>Enterprise edition - SQL Audit now supports all action types that belong to the SERVER_PRINCIPAL_CHANGE_GROUP.</li></ul><b>Improvements</b><ul><li>The Alert Inbox now displays timestamps with seconds precision in the &quot;Last updated&quot; column.</li><li>Improved handling of SQL Server Instance vs Master DB collation differences.</li><li>The Estate &gt; Virtual Machines page no longer shows the &quot;(formatted)&quot; values columns (which are useful for exporting only, and they still show up when exporting the data table).</li><li>The PowerShell Module can now be downloaded by users in any role on the Configuration page</li><li>Access to the 'Configuration Information' page has been restricted to users with the Administrator role. This page is no longer available to other user types.</li></ul><b>Bug Fixes</b><ul><li>Fixed PostgreSQL CurrentActivity page erroring on certain time data</li><li>Fixed an issue where the blocking process alert details were showing blocked by 0.</li><li>Fixed an issue where the blocked process alert details displayed unknown database name when the database name is known.</li><li>Fixed an issue where the link to alert configuration from the alert details page was sometimes not visible.</li><li>Fixed an issue where proxy settings were not being applied correctly. This fix ensures that &quot;Use Default Credentials&quot; and &quot;Bypass Proxy for Local Addresses&quot; now function as expected.</li><li>Fixed an issue with sorting on the Backups and Disk Estate pages when &quot;Show groups&quot; is disabled.</li><li>Fixed an issue that caused TimeOut on individual query monitoring.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway CLI 12.0.0 — 28 January 2026</title>
-    <link>https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</link>
-    <guid isPermaLink="false">flyway-cli:12.0.0:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
-    <pubDate>Wed, 28 Jan 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>The 'passOnRegexMatch' field in the Code Analysis Regex Rule is no longer supported</li><li>The 'plugin' namespace for configuration parameters is no longer supported</li><li>The 'majorRules', 'minorRules', 'majorTolerance', and 'minorTolerance' settings have been removed and are now no longer supported in Code Analysis</li><li>MongoDB support via JDBC has been removed. MongoDB is now supported only in Native Connectors mode</li><li>Support for SQLFluff versions prior to '1.3' has been removed</li><li>Issue 4194 Add support for nested IF statements in Snowflake parser</li></ul><b>Improvements</b><ul><li>The environment variable 'REDGATE_LICENSING_PERMIT_PATH' has been replaced by the standard 'FLYWAY_OFFLINE_PERMIT_PATH'</li><li>Flyway no longer ships the default Redgate regex ruleset</li><li>Reports now display results from separate flyway command invocations on the main page. Reports no longer contain a timestamp dropdown.</li><li>Changed the method signature of the public 'CommandExtension' interface</li><li>CompositeResult is now a record</li><li>Upgraded RgCompare.Cli from 1.48.1.2582 to 1.50.1.2648</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway CLI 11.20.3 — 26 January 2026</title>
-    <link>https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</link>
-    <guid isPermaLink="false">flyway-cli:11.20.3:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
-    <pubDate>Mon, 26 Jan 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>Upgraded RgCompare.Cli from 1.48.1.2503 to 1.48.1.2582</li><li>Upgraded sqlfluff from 3.5.0 to 4.0.0</li></ul><b>Security Fixes</b><ul><li>Issue 4152 Upgrade google-cloud-spanner to 2.34.1 and google-cloud-storage to 2.60.0 to fix CVE-2025-55163</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Redgate Monitor 14.7.2 — January 26, 2026</title>
-    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
-    <guid isPermaLink="false">monitor:14.7.2:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
-    <pubDate>Mon, 26 Jan 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed an issue that prevented access tokens from being created or deleted.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Redgate Monitor 14.7.1 — January 22, 2026</title>
-    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
-    <guid isPermaLink="false">monitor:14.7.1:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
-    <pubDate>Thu, 22 Jan 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed an issue where mixed SQL Server Collations could lead to issues during upgrades.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Redgate Monitor 14.7.0 — January 22, 2026</title>
-    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
-    <guid isPermaLink="false">monitor:14.7.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
-    <pubDate>Thu, 22 Jan 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>The Estate &gt; Virtual Machines page now displays cloud resource details for Azure VMs in the details sidebar, if the appropriate cloud credentials are provided.</li><li>Microsoft Teams notifications now include a link to the alert in Redgate Monitor.</li><li>All notification types can now be rate limited with a default of 30 notifications per alert type per server to prevent notification overload. This can be configured in the notification settings.</li><li>Extended the error logging performed when samples are received out of order. Logs now include by how much time the samples were out of order.</li><li>When a Node is selected on a Query plan it will be highlighted with a blue border.</li><li>Enterprise edition - &quot;Audit level&quot; rule has been renamed to &quot;Login audit level&quot; in Configuration Compliance templates.</li></ul><b>New Features</b><ul><li>Added database version and edition to the configuration information page.</li><li>Enterprise edition - Added the new &quot;All databases are encrypted with TDE&quot; rule to the CIS Benchmark in Configuration compliance templates.</li><li>Add user or group modal on Manage user and permissions page now shows tree view again.</li><li>Enterprise: Removed the &quot;FIPS Enabled&quot; rule from the CIS Microsoft SQL Server 2022 Benchmark. The rule can still be added to other templates.</li><li>It's no longer possible to use the Individual query monitoring feature with SQL Server versions running 2008R2 and 2012. This is because Extended Events functionality is not fully supported on these versions.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where active alerts wouldn't end during a suppression window.</li><li>Fixed an issue where the Estate Backups page displayed uncompressed backup sizes instead of compressed sizes for compressed backups.</li><li>Fixed an issue where the 'last updated' timestamp on current activity tab of server overview was not updating correctly.</li><li>Fixed an issue where OracleErrorLogSampler times out.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>SQL Prompt 11.3.4.20814 — 20 January 2026</title>
-    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</link>
-    <guid isPermaLink="false">sqlprompt:11.3.4.20814:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</guid>
-    <pubDate>Tue, 20 Jan 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>Failure to retrieve the database schema no longer prevents AI requests from completing. They will instead be performed without</li><li>If this happens, a warning will be displayed in the Prompt AI window to offer contextual information.</li><li>Prompt AI window will no longer wrongly claim you are not connected to a database when clicking in non SQL editor windows (e.g. &quot;Object Explorer&quot;).</li><li>The list of AI suggestions (initial or follow-up) will now only be re-generated when necessary (e.g. if the database connection changed) to avoid needless processing and server-side network requests.</li></ul><b>Bug Fixes</b><ul><li>Fixed issue where failure to perform an AI request (e.g. Explain SQL) could leave the work in progress spinner UI element visible and would not surface the problem in the Prompt AI window (other than a cryptic -- ERROR comment in the SQL editor window).</li><li>Fixed an issue where SQL Prompt repeatedly displayed error messages for unsupported authentication types.</li><li>Fixed an issue where clicking the 'Snippet Manager' caused a null reference error when on a non-query tab.</li><li>Fixed enablement and disablement of SQL Prompt suggestions and code analysis features in main menu and options in all Visual Studio versions.</li><li>Fixed issue where intermittent failures to retrieve database schema would not recover unless the Prompt AI window was closed and re-opened.</li><li>Fixed an issue in Code Analysis where extended stored procedures were incorrectly suggested to use named parameter style.</li><li>Fixed an issue in Code Analysis where SYSUTCDATETIME was incorrectly identified as a user-defined function (UDF).</li><li>Fixed an issue in SQL Prompt where script containing JSON_OBJECT would not get formatted.</li><li>Fixed issue that would prevent SQL Prompt from reacting to database connection modifications if suggestions were disabled.</li><li>Fixed an issue where SSMS 22 freezes during the initial import of user settings with SQL Prompt already installed.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Redgate Monitor 14.6.2 — January 16, 2026</title>
-    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
-    <guid isPermaLink="false">monitor:14.6.2:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
-    <pubDate>Fri, 16 Jan 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed an issue where some rules were not being included in the configuration compliance score calculation for some servers</li></ul><b>New Features</b><ul><li>Added further defensive logic to handle an issue where Active Directory sampling was encountering unexpected data from domain controllers.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway CLI 11.20.2 — 15 January 2026</title>
-    <link>https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</link>
-    <guid isPermaLink="false">flyway-cli:11.20.2:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
-    <pubDate>Thu, 15 Jan 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>Upgraded RgCompare.Cli from 1.47.1.2438 to 1.48.1.2503</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Redgate Monitor 14.6.1 — January 13, 2026</title>
-    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
-    <guid isPermaLink="false">monitor:14.6.1:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
-    <pubDate>Tue, 13 Jan 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed an issue that prevented Active Directory sampling from proceeding where some expected fields were not present.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway CLI 11.20.1 — 8 January 2026</title>
-    <link>https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</link>
-    <guid isPermaLink="false">flyway-cli:11.20.1:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
-    <pubDate>Thu, 08 Jan 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>generated drift incorporate script will now contain object existence checks for SQL Server</li><li>When check is called with both -drift and -changes flags, -drift is now always run first as there will be a performance improvement when using a build environment</li><li>Upgraded RgCompare.Cli from 1.47.0.2331 to 1.47.1.2438</li><li>Upgrade Netty from 4.2.7 to 4.2.9</li></ul>]]></description>
   </item>
   </channel>
 </rss>

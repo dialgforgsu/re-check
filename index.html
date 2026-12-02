@@ -96,6 +96,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);min-hei
 .search:focus{border-color:rgba(200,16,46,.3);box-shadow:0 0 0 2px rgba(200,16,46,.06)}
 .search::placeholder{color:var(--t3)}
 .chips{display:flex;gap:4px;flex-wrap:wrap}
+.fly-filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.fly-filter-lbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-right:2px}
+.fly-btn{padding:5px 13px;border-radius:100px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--t2);transition:all .12s;font-family:'Inter',sans-serif}
+.fly-btn:hover{border-color:var(--border2);color:var(--t1);background:var(--bg2)}
+.fly-btn.on{background:var(--rg-dim);border-color:rgba(200,16,46,.28);color:var(--rg)}
+.fly-btn .n{font-family:'DM Mono',monospace;font-size:10px;opacity:.7;margin-left:5px}
+.ver-prod{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;padding:3px 8px;border-radius:5px;flex-shrink:0}
 .chip{padding:3px 10px;border-radius:100px;font-size:11px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--t2);transition:all .12s;font-family:'Inter',sans-serif;letter-spacing:-.01em}
 .chip:hover{border-color:var(--border2);color:var(--t1);background:var(--bg2)}
 .chip.on{background:var(--rg-dim);border-color:rgba(200,16,46,.28);color:var(--rg)}
@@ -107,14 +114,17 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);min-hei
 .feed-wrap::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
 .feed{max-width:1600px;margin:0 auto;padding:22px 24px}
 
-.all-products-columns{display:grid;grid-template-columns:320px 1fr 360px;gap:16px;align-items:start}
-@media (max-width:1500px){.all-products-columns{grid-template-columns:280px 1fr 320px;}}
-@media (max-width:1180px){.all-products-columns{grid-template-columns:1fr;}}
+.all-products-columns{display:grid;grid-template-columns:320px minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media (max-width:1500px){.all-products-columns{grid-template-columns:280px minmax(0,1fr) 320px;}}
+@media (max-width:1180px){.all-products-columns{grid-template-columns:minmax(0,1fr);}}
 .all-left-sticky{position:sticky;top:60px;height:fit-content;overflow-y:auto;max-height:calc(100vh - 120px);scrollbar-width:thin}
 .all-left-sticky::-webkit-scrollbar{width:4px}
 .all-left-sticky::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
-.all-left,.all-right{display:flex;flex-direction:column;gap:14px}
-.all-middle{display:flex;flex-direction:column;gap:14px}
+.all-left,.all-right{display:flex;flex-direction:column;gap:14px;min-width:0}
+.all-middle{display:flex;flex-direction:column;gap:14px;min-width:0}
+.all-middle .wrap{min-width:0;overflow-x:auto}
+.all-right .notes-product,.all-right .notes-release,.all-right .notes-change-list,.all-right .change-item{min-width:0;max-width:100%}
+.change-text{min-width:0;overflow-wrap:anywhere;word-break:break-word}
 .notes-panel{display:flex;flex-direction:column;gap:12px}
 .notes-product{background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
 .notes-product-hdr{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--t1);margin-bottom:8px}
@@ -393,28 +403,43 @@ const PRODUCTS_DEF = [
     urls:[{url:'https://documentation.red-gate.com/clone/release-notes-and-other-versions/sql-clone-5-release-notes'}] },
 
   { id:'sqlprompt', name:'SQL Prompt',    abbr:'SP',  color:'#10B981', bg:'rgba(16,185,129,0.14)',
-    urls:[{url:'https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes'}] },
+    urls:[{url:'https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes'},{url:'https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-4-release-notes'},{url:'https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes'}] },
 
   { id:'sqlcmp',  name:'SQL Compare',     abbr:'SC',  color:'#3B82F6', bg:'rgba(59,130,246,0.14)',
-    urls:[{url:'https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes'}] },
+    urls:[{url:'https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes'},{url:'https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes'}] },
 
   { id:'sqldcmp', name:'SQL Data Compare', abbr:'SDC', color:'#8B5CF6', bg:'rgba(139,92,246,0.14)',
-    urls:[{url:'https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-0-release-notes'}] },
+    urls:[{url:'https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes'},{url:'https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-0-release-notes'}] },
 ];
 
 /* ═══════════════════════════════════════════
    STATE
 ═══════════════════════════════════════════ */
 const DEF_ORDER = PRODUCTS_DEF.map(p=>p.id);
+
+/* Flyway Desktop, CLI and Insights share ONE tab ('flyway'); buttons inside it filter between them. */
+const FLYWAY_IDS = ['flyway-desktop','flyway-cli','flyway-insights'];
+const FLYWAY_TAB = { id:'flyway', name:'Flyway', abbr:'FLY', color:'#E66C1E', bg:'rgba(230,108,30,0.14)', members:FLYWAY_IDS };
+const FLYWAY_LABEL = { 'flyway-desktop':'Desktop', 'flyway-cli':'CLI', 'flyway-insights':'Insights' };
+let flywaySel = (()=>{ try{ const v=JSON.parse(sessionStorage.getItem('rg_flyway_sel')||'null'); const ok=Array.isArray(v)?v.filter(x=>FLYWAY_IDS.includes(x)):[]; return ok.length?ok:[...FLYWAY_IDS]; }catch{ return [...FLYWAY_IDS]; } })();
 // Restore saved drag order from session, filling in any new products at the end
 function loadTabOrder(){
   try{
     const saved = JSON.parse(sessionStorage.getItem('rg_tab_order')||'null');
-    if(!Array.isArray(saved)) return [...DEF_ORDER];
+    if(!Array.isArray(saved)) return groupFlyway([...DEF_ORDER]);
     const valid = saved.filter(id=>DEF_ORDER.includes(id));
     const added = DEF_ORDER.filter(id=>!valid.includes(id));
-    return [...valid,...added];
-  }catch{return [...DEF_ORDER];}
+    return groupFlyway([...valid,...added]);
+  }catch{return groupFlyway([...DEF_ORDER]);}
+}
+// Keep the three Flyway products adjacent, at the position of whichever came first.
+function groupFlyway(order){
+  const first = order.findIndex(id=>FLYWAY_IDS.includes(id));
+  if(first<0) return order;
+  const out = order.filter(id=>!FLYWAY_IDS.includes(id));
+  const at = order.slice(0,first).filter(id=>!FLYWAY_IDS.includes(id)).length;
+  out.splice(at,0,...FLYWAY_IDS);
+  return out;
 }
 let tabOrder = loadTabOrder();
 
@@ -653,25 +678,36 @@ function renderTabBar(){
     <div class="tab-meta">compare versions</div>
   </div>`;
 
-  const ordered = getOrdered();
-  html += ordered.map(p=>{
-    const st  = statuses[p.id]||'';
-    const ver = latestVer[p.id]||'';
-    const dt  = latestDate[p.id]||'';
+  // Flyway Desktop/CLI/Insights collapse into a single 'flyway' tab at the first member's position.
+  const items = []; let flySeen = false;
+  getOrdered().forEach(p=>{
+    if(FLYWAY_IDS.includes(p.id)){ if(!flySeen){ flySeen=true; items.push(FLYWAY_TAB); } }
+    else items.push(p);
+  });
+  html += items.map(p=>{
+    const isGrp = p.id==='flyway';
+    const mem = isGrp ? FLYWAY_IDS : [p.id];
+    const st  = mem.some(m=>statuses[m]==='fetching') ? 'fetching' : (statuses[mem[0]]||'');
+    const ver = isGrp ? '' : (latestVer[p.id]||'');
+    const dt  = isGrp
+      ? (mem.map(m=>latestDate[m]||'').sort((a,b)=>parseDateToTimestamp(b)-parseDateToTimestamp(a))[0]||'')
+      : (latestDate[p.id]||'');
+    const hasData = isGrp ? mem.some(m=>latestVer[m]) : !!ver;
     return `<div class="tab ${st} ${activeTab===p.id?'active':''}" id="tab-${p.id}"
       draggable="true"
       ondragstart="dStart(event,'${p.id}')" ondragover="dOver(event,'${p.id}')"
       ondrop="dDrop(event,'${p.id}')" ondragend="dEnd()"
       onclick="switchTab('${p.id}')">
       <div class="tab-name">
-        <div class="tab-dot" style="${ver?'background:'+p.color:''}"></div>
+        <div class="tab-dot" style="${hasData?'background:'+p.color:''}"></div>
         ${p.name}
       </div>
       <div class="tab-meta">
         ${ver?`<span class="tab-ver">v${esc(ver)}</span>`:''}
         ${dt?`<span class="tab-date">${esc(dt)}</span>`:''}
-        ${!ver&&!dt&&st!=='fetching'?`<span class="tab-date">not fetched</span>`:''}
-        ${upToDate[p.id]&&(ver||dt)?`<span class="tab-utd">✓ up to date</span>`:''}
+        ${isGrp?`<span class="tab-ver">Desktop · CLI · Insights</span>`:''}
+        ${!hasData&&!dt&&st!=='fetching'?`<span class="tab-date">not fetched</span>`:''}
+        ${mem.every(m=>upToDate[m])&&(hasData||dt)?`<span class="tab-utd">✓ up to date</span>`:''}
       </div>
       <button class="tab-fetch-btn" title="Refresh ${p.name}" onclick="fetchOneTab('${p.id}',event)">${st==='fetching'?'…':'↓'}</button>
     </div>`;
@@ -683,7 +719,17 @@ function renderTabBar(){
 /* Drag */
 function dStart(e,id){dragId=id;e.dataTransfer.effectAllowed='move';setTimeout(()=>document.getElementById('tab-'+id)?.classList.add('dragging'),0);}
 function dOver(e,id){e.preventDefault();document.querySelectorAll('.tab').forEach(t=>t.classList.remove('drag-over'));if(id!==dragId)document.getElementById('tab-'+id)?.classList.add('drag-over');}
-function dDrop(e,id){e.preventDefault();if(!dragId||dragId===id)return;const fi=tabOrder.indexOf(dragId),ti=tabOrder.indexOf(id);if(fi<0||ti<0)return;tabOrder.splice(fi,1);tabOrder.splice(ti,0,dragId);saveSS('rg_tab_order',tabOrder);renderTabBar();}
+function dDrop(e,id){
+  e.preventDefault(); if(!dragId||dragId===id) return;
+  const mv  = dragId==='flyway' ? FLYWAY_IDS.slice() : [dragId];   // the Flyway tab moves as a unit
+  const tgt = id==='flyway' ? FLYWAY_IDS[0] : id;
+  const tgtSize = id==='flyway' ? FLYWAY_IDS.length : 1;
+  const fi=tabOrder.indexOf(mv[0]), ti=tabOrder.indexOf(tgt);
+  if(fi<0||ti<0||mv.includes(tgt)) return;
+  const rest = tabOrder.filter(x=>!mv.includes(x));
+  rest.splice(rest.indexOf(tgt)+(fi<ti?tgtSize:0), 0, ...mv);   // dragging forward lands after, backward lands before
+  tabOrder = rest; saveSS('rg_tab_order',tabOrder); renderTabBar();
+}
 function dEnd(){dragId=null;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('dragging','drag-over'));}
 
 function switchTab(id){
@@ -736,6 +782,14 @@ async function fetchAll(){
 
 async function fetchOneTab(id,e){
   if(e) e.stopPropagation();
+  if(id==='flyway'){   // refresh every Flyway product, one after another
+    const prods=FLYWAY_IDS.map(m=>PRODUCTS_DEF.find(p=>p.id===m)).filter(Boolean);
+    prods.forEach(p=>{ delete releases[p.id]; delete errors[p.id]; setSt(p.id,'fetching'); });
+    switchTab('flyway'); renderTabBar(); renderFeed();
+    for(const p of prods){ await doFetch(p); renderTabBar(); renderFeed(); }
+    setSyncLabel();
+    return;
+  }
   const prod=PRODUCTS_DEF.find(p=>p.id===id); if(!prod)return;
   delete releases[id]; delete errors[id];
   setSt(id,'fetching');
@@ -1129,8 +1183,13 @@ function dateHeadingsToVersions(text) {
   }).join('\n');
 }
 
+function stripHeadingLinks(text) {
+  return text.replace(/^(#{1,6}\s.*)$/gm, h => h.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'));
+}
+
 function parseContent(text, prod, sourceUrl){
   if (prod && prod.id === 'flyway-insights') text = dateHeadingsToVersions(text);
+  text = stripHeadingLinks(text);
   const lines  = text.split('\n');
   const result = [];
   const seen   = new Set();
@@ -1366,6 +1425,7 @@ function buildQ1HTML(allData, productName){
 
   const topThemes = themeHits.slice(0,2).map(t=>t.label);
   const label = productName || 'the Redgate portfolio';
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 
   // Detect primary databases/platforms affected by analyzing top features and themes
   const detectPrimaryDBs = (feat, themes) => {
@@ -1449,6 +1509,29 @@ function buildQ1HTML(allData, productName){
     }
   }
 
+  else if(productName === 'Flyway Insights'){
+    const txt = changes.map(c=>c.text).join(' ').toLowerCase();
+    const roiFeat  = changes.find(c=>/\broi\b|return on investment|business value/i.test(c.text));
+    const doraFeat = changes.find(c=>/\bdora\b/i.test(c.text));
+    const roiMode   = !!roiFeat;
+    const doraMode  = !!doraFeat;
+    const driftMode = /drift/.test(txt);
+    if(roiMode){
+      summary = `Flyway Insights is building the business case into the product. "${roiFeat.text}" is part of the ROI view that turns delivery data into predicted and, once a full quarter of deployments exists, measured return on investment — the number budget holders ask for, without anyone building a spreadsheet by hand.${breakingNote}`;
+      bullets.push(`Lead with the ROI page in renewal and expansion conversations. It answers "what are we getting for this?" in the economic buyer's language, and it exports to PDF for the internal approval pack.`);
+      bullets.push(`Ask which accounts already have Flyway pipelines reporting into Insights. Where deployments are flowing, measured ROI is a quarter away; where they are not, the new instructions drawer shows how to connect a project.`);
+    } else if(doraMode){
+      summary = `Flyway Insights is giving engineering leaders the DORA metrics they already report on. "${doraFeat.text}" ties database deployments to deployment frequency and lead time — the numbers platform and DevOps teams are asked for every quarter.${breakingNote}`;
+      bullets.push(`Position Insights to platform engineering and DevOps leads, not just DBAs. Database change is usually the missing slice in their DORA reporting.`);
+      bullets.push(`Filtering by environment makes it easy to show where database deployments slow a release down, which is the conversation that justifies pipeline automation.`);
+    } else {
+      summary = `Flyway Insights is maturing quickly. ${topFeat ? `"${topFeat.text}" is the headline.` : 'The updates this cycle are about polish and reliability.'} ${driftMode ? 'Drift reporting and alerting keep production honest against what source control says should be there.' : 'Deployment history, environments and drift are now visible in one place.'}${breakingNote}`;
+      bullets.push(`Insights is the visibility layer on top of Flyway pipelines. Use it to show a customer what they would see, not just what Flyway does.`);
+      bullets.push(`Drift alerts ordered by when the check ran give an accurate picture of what is changing in each environment right now — useful for audit and change-control conversations.`);
+    }
+    bullets.push(topFeat && !roiMode ? `"${topFeat.text}" is the sharpest new talking point. Frame it as visibility and confidence for delivery leaders rather than as a feature.` : `Insights was renamed from Flyway Pipelines in September 2026, so older material may still use the previous name. Make sure customers know it is the same product, now with Metrics and ROI.`);
+  }
+
   else if(productName === 'Redgate Monitor'){
     const cloudMode = topThemes.some(t => /cloud|finops|cost/i.test(t));
     const aiMode    = topThemes.some(t => /ai.*alert|dynamic.*threshold|intelligent.*alert/i.test(t));
@@ -1524,21 +1607,21 @@ function buildQ1HTML(allData, productName){
       .filter(Boolean);
 
     if(topThemes.length >= 2 && topFeat){
-      summary = `${portfolioContext}${label} is executing on ${topThemes[0]} while extending ${topThemes[1]}. "${topFeat.text}" directly removes a friction point that has kept ${dbText} customers from fully automating their database delivery pipeline — and that's the kind of concrete outcome that makes renewal conversations straightforward and expansion conversations natural.${breakingNote}`;
+      summary = `${portfolioContext}${cap(label)} is executing on ${topThemes[0]} while extending ${topThemes[1]}. "${topFeat.text}" directly removes a friction point that has kept ${dbText} customers from fully automating their database delivery pipeline — and that's the kind of concrete outcome that makes renewal conversations straightforward and expansion conversations natural.${breakingNote}`;
     } else if(topThemes.length >= 1 && topFeat){
-      summary = `${portfolioContext}${label} has a clear focus on ${topThemes[0]} this cycle. "${topFeat.text}" is the most customer-visible output — it solves a named problem for ${dbText} teams and gives a clear answer to "what has Redgate shipped recently?" before your next account call.${breakingNote}`;
+      summary = `${portfolioContext}${cap(label)} has a clear focus on ${topThemes[0]} this cycle. "${topFeat.text}" is the most customer-visible output — it solves a named problem for ${dbText} teams and gives a clear answer to "what has Redgate shipped recently?" before your next account call.${breakingNote}`;
     } else if(topFeat){
-      summary = `${portfolioContext}${label} shipped a meaningful update with "${topFeat.text}." For ${dbText} environments this is the kind of incremental improvement that compounds over time — reducing manual steps and shrinking the error surface. The kind of thing that shows up in QBRs as "Redgate keeps getting better" and supports the renewal case without needing a separate slide.${breakingNote}`;
+      summary = `${portfolioContext}${cap(label)} shipped a meaningful update with "${topFeat.text}." For ${dbText} environments this is the kind of incremental improvement that compounds over time — reducing manual steps and shrinking the error surface. The kind of thing that shows up in QBRs as "Redgate keeps getting better" and supports the renewal case without needing a separate slide.${breakingNote}`;
     } else {
-      summary = `${portfolioContext}${label} prioritised reliability and operational consistency this cycle, with targeted fixes that reduce friction for ${dbText} teams under production load. Stability releases don't grab headlines, but they're what keeps long-term NPS high and makes enterprise renewals straightforward — customers notice when things stop breaking, even when they don't say so.${breakingNote}`;
+      summary = `${portfolioContext}${cap(label)} prioritised reliability and operational consistency this cycle, with targeted fixes that reduce friction for ${dbText} teams under production load. Stability releases don't grab headlines, but they're what keeps long-term NPS high and makes enterprise renewals straightforward — customers notice when things stop breaking, even when they don't say so.${breakingNote}`;
     }
 
     if(coreThemes.length){
-      bullets.push(`${label} is actively shipping on ${coreThemes[0]} right now. Accounts with this as a live initiative are the highest-conversion targets — product timing and internal pressure are aligned.`);
+      bullets.push(`${cap(label)} is actively shipping on ${coreThemes[0]} right now. Accounts with this as a live initiative are the highest-conversion targets — product timing and internal pressure are aligned.`);
     } else if(topThemes.length){
-      bullets.push(`${label} is making a clear bet on ${topThemes[0]} this cycle. Lead with the outcome for ${dbText} teams — reduced risk, easier migrations, faster deployment cadence — not the feature list.`);
+      bullets.push(`${cap(label)} is making a clear bet on ${topThemes[0]} this cycle. Lead with the outcome for ${dbText} teams — reduced risk, easier migrations, faster deployment cadence — not the feature list.`);
     } else {
-      bullets.push(`${label} continues to tighten its core database tooling. For risk-averse enterprise accounts, consistent reliability is the signal they need before committing to a larger investment.`);
+      bullets.push(`${cap(label)} continues to tighten its core database tooling. For risk-averse enterprise accounts, consistent reliability is the signal they need before committing to a larger investment.`);
     }
 
     if(coreThemes.length >= 2){
@@ -1580,6 +1663,43 @@ function buildQ1HTML(allData, productName){
 /* ═══════════════════════════════════════════
    FEED RENDERER
 ═══════════════════════════════════════════ */
+/* The product(s) feeding the current tab. */
+function activeProds(){
+  if(activeTab==='all') return getOrdered();
+  if(activeTab==='flyway') return FLYWAY_IDS.filter(id=>flywaySel.includes(id)).map(id=>PRODUCTS_DEF.find(p=>p.id===id)).filter(Boolean);
+  return PRODUCTS_DEF.filter(p=>p.id===activeTab);
+}
+function curTabDef(){ return activeTab==='flyway' ? FLYWAY_TAB : PRODUCTS_DEF.find(p=>p.id===activeTab); }
+/* Name the summary copy is written for: one product when a single Flyway filter is on, otherwise 'Flyway'. */
+function summaryName(){
+  if(activeTab==='all') return null;
+  if(activeTab==='flyway') return flywaySel.length===1 ? (PRODUCTS_DEF.find(p=>p.id===flywaySel[0])?.name||'Flyway') : 'Flyway';
+  return PRODUCTS_DEF.find(p=>p.id===activeTab)?.name||'';
+}
+/* "Current Quarter" summaries use only releases dated in the current calendar quarter; if there are none, all data. */
+function quarterScoped(allData){
+  const now=new Date(), q0=Math.floor(now.getMonth()/3)*3;
+  const start=new Date(now.getFullYear(),q0,1).getTime(), end=new Date(now.getFullYear(),q0+3,1).getTime();
+  const inQ=allData.filter(d=>{ const t=parseDateToTimestamp(d.release.date||''); return t>=start && t<end; });
+  return inQ.length ? inQ : allData;
+}
+function setFlywayFilter(id){
+  if(id==='all') flywaySel=[...FLYWAY_IDS];
+  else if(flywaySel.length===FLYWAY_IDS.length) flywaySel=[id];          // all on -> show just this one
+  else flywaySel = flywaySel.includes(id) ? flywaySel.filter(x=>x!==id) : [...flywaySel,id];
+  if(!flywaySel.length) flywaySel=[...FLYWAY_IDS];                         // never leave an empty view
+  saveSS('rg_flyway_sel',flywaySel);
+  renderFeed();
+}
+function flywayFilterBar(){
+  const allOn=flywaySel.length===FLYWAY_IDS.length;
+  return `<div class="fly-filter" role="group" aria-label="Filter Flyway release notes by product">
+    <span class="fly-filter-lbl">Show</span>
+    <button class="fly-btn ${allOn?'on':''}" aria-pressed="${allOn}" onclick="setFlywayFilter('all')">All</button>
+    ${FLYWAY_IDS.map(id=>`<button class="fly-btn ${flywaySel.includes(id)?'on':''}" aria-pressed="${flywaySel.includes(id)}" onclick="setFlywayFilter('${id}')">${FLYWAY_LABEL[id]}<span class="n">${(releases[id]||[]).length}</span></button>`).join('')}
+  </div>`;
+}
+
 function renderFeed(){
   const feed=document.getElementById('feed');
 
@@ -1590,7 +1710,9 @@ function renderFeed(){
   }
 
   const q   =document.getElementById('search').value.toLowerCase();
-  const prods=activeTab==='all'?getOrdered():PRODUCTS_DEF.filter(p=>p.id===activeTab);
+  const prods=activeProds();
+  const isFly=activeTab==='flyway';
+  const flyBar=isFly?flywayFilterBar():'';
   const anyFetching=prods.some(p=>statuses[p.id]==='fetching');
 
   // Flatten all data
@@ -1619,7 +1741,7 @@ function renderFeed(){
 
   // ── EMPTY / ERROR ──
   if(!allData.length&&!anyFetching){
-    const p=activeTab!=='all'?PRODUCTS_DEF.find(p=>p.id===activeTab):null;
+    const p=activeTab!=='all'?curTabDef():null;
     const hasErr=activeTab!=='all'&&errors[activeTab];
     if(hasErr){
       feed.innerHTML=`<div class="err-banner">⚠ ${esc(errors[activeTab])} — <a href="${p?.urls[0]?.url||p?.urls[0]||'#'}" target="_blank" style="color:inherit;text-decoration:underline">open docs →</a></div>
@@ -1629,10 +1751,10 @@ function renderFeed(){
       return;
     }
     const isProduct=activeTab!=='all';
-    feed.innerHTML=`<div class="empty"><div class="ei">${q||typeFilter!=='all'?'🔍':'📋'}</div>
+    feed.innerHTML=flyBar+`<div class="empty"><div class="ei">${q||typeFilter!=='all'?'🔍':'📋'}</div>
       <div class="et">${q||typeFilter!=='all'?'No matches':'No release notes loaded'}</div>
       <div class="ed">${q||typeFilter!=='all'?'Try adjusting your search or filter.':'Click ↓ Fetch in the tab, or Fetch All.'}</div>
-      ${!q&&typeFilter==='all'?`<button class="btn btn-primary" onclick="${isProduct?`fetchOneTab('${activeTab}',event)`:'fetchAll()'}">↓ ${isProduct?'Fetch '+(PRODUCTS_DEF.find(p=>p.id===activeTab)?.name||''):'Fetch All'}</button>`:''}
+      ${!q&&typeFilter==='all'?`<button class="btn btn-primary" onclick="${isProduct?`fetchOneTab('${activeTab}',event)`:'fetchAll()'}">↓ ${isProduct?'Fetch '+(curTabDef()?.name||''):'Fetch All'}</button>`:''}
     </div>`;
     return;
   }
@@ -1661,10 +1783,9 @@ function renderFeed(){
   let q1HTML = '';
   if(!q && typeFilter==='all' && allData.length>0){
     if(activeTab==='all'){
-      q1HTML = buildQ1HTML(allData,null);
+      q1HTML = buildQ1HTML(quarterScoped(allData),null);
     } else {
-      const p = PRODUCTS_DEF.find(p=>p.id===activeTab);
-      q1HTML = buildQ1HTML(allData,p?.name||'');
+      q1HTML = buildQ1HTML(quarterScoped(allData),summaryName());
     }
   }
 
@@ -1740,9 +1861,10 @@ function renderFeed(){
 
   } else {
     // Single product view
-    const p=PRODUCTS_DEF.find(p=>p.id===activeTab);
-    const ver=latestVer[p?.id]||'';
-    const dt =latestDate[p?.id]||'';
+    const p=curTabDef();
+    const ver=isFly?'':(latestVer[p?.id]||'');
+    const dt =isFly?(FLYWAY_IDS.map(m=>latestDate[m]||'').sort((a,b)=>parseDateToTimestamp(b)-parseDateToTimestamp(a))[0]||''):(latestDate[p?.id]||'');
+    const docsHref=isFly?'https://documentation.red-gate.com/flyway/release-notes-and-older-versions':(p?.urls[0]?.url||p?.urls[0]||'#');
 
     html+=`<div class="prod-page-hdr" style="flex-wrap:wrap;gap:8px">
       <div class="prod-page-icon" style="background:${p?.bg};color:${p?.color}">${p?.abbr}</div>
@@ -1751,11 +1873,16 @@ function renderFeed(){
       ${dt?`<div class="prod-page-date">${esc(dt)}</div>`:''}
       <div style="margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
         <button class="btn btn-ghost" onclick="fetchOneTab('${activeTab}',event)" style="font-size:11px;padding:5px 11px">↻ Refresh</button>
-        <a href="${p?.urls[0]?.url||p?.urls[0]||'#'}" target="_blank" class="btn btn-ghost" style="font-size:11px;padding:5px 11px">↗ Docs</a>
+        <a href="${docsHref}" target="_blank" class="btn btn-ghost" style="font-size:11px;padding:5px 11px">↗ Docs</a>
       </div>
     </div>`;
+    html+=flyBar;
 
-    if(errors[activeTab]){
+    if(isFly){
+      prods.filter(m=>errors[m.id]).forEach(m=>{
+        html+=`<div class="err-banner">⚠ ${esc(m.name)}: ${esc(errors[m.id])} — <a href="${m.urls[0]?.url||'#'}" target="_blank" style="color:inherit;text-decoration:underline">open docs →</a></div>`;
+      });
+    } else if(errors[activeTab]){
       html+=`<div class="err-banner">⚠ ${esc(errors[activeTab])} — <a href="${p?.urls[0]?.url||'#'}" target="_blank" style="color:inherit;text-decoration:underline">open docs →</a></div>`;
     }
 
@@ -1765,14 +1892,18 @@ function renderFeed(){
     // Group changes by version
     const byVer={}, verOrder=[];
     allData.forEach(d=>{
-      if(!byVer[d.release.version]){byVer[d.release.version]={rel:d.release,items:[]};verOrder.push(d.release.version);}
-      byVer[d.release.version].items.push(d.change);
+      const key=d.prod.id+'|'+d.release.version;   // the same version number can exist in more than one Flyway product
+      if(!byVer[key]){byVer[key]={rel:d.release,prod:d.prod,items:[]};verOrder.push(key);}
+      byVer[key].items.push(d.change);
     });
+    // Mixed Flyway products interleave newest-first by date; single products keep page order.
+    if(isFly) verOrder.sort((a,b)=>parseDateToTimestamp(byVer[b].rel.date||'')-parseDateToTimestamp(byVer[a].rel.date||''));
 
     verOrder.forEach((ver,vi)=>{
-      const {rel,items}=byVer[ver];
+      const {rel,items,prod}=byVer[ver];
       html+=`<div class="ver-block" style="animation:fadeUp .2s ease ${vi*40}ms both">
         <div class="ver-hdr">
+          ${isFly?`<span class="ver-prod" style="background:${prod.bg};color:${prod.color}">${esc(FLYWAY_LABEL[prod.id]||prod.name)}</span>`:''}
           <span class="ver-pill">v${esc(rel.version)}</span>${rel.date?`<span class="ver-date">${esc(rel.date)}</span>`:''}
           <a href="${rel.docsUrl||p?.urls[0]?.url||'#'}" target="_blank" class="ver-docslink">↗ full notes</a>
         </div>
@@ -1937,7 +2068,7 @@ function refreshSummary(btn){
   btn.textContent = '⟳';
 
   // Rebuild from already-loaded releases — no network round-trip
-  const prods = activeTab==='all' ? getOrdered() : PRODUCTS_DEF.filter(p=>p.id===activeTab);
+  const prods = activeProds();
   let allData = [];
   prods.forEach(p=>{
     (releases[p.id]||[]).forEach(r=>{
@@ -1946,8 +2077,7 @@ function refreshSummary(btn){
   });
   if(activeTab==='all') allData=allData.filter(d=>!GLOBAL_IGNORE.some(re=>re.test(d.change.text)));
 
-  const productName = activeTab==='all' ? null : (PRODUCTS_DEF.find(p=>p.id===activeTab)?.name||'');
-  const newHTML = allData.length ? buildQ1HTML(allData, productName) : '';
+  const newHTML = allData.length ? buildQ1HTML(quarterScoped(allData), summaryName()) : '';
   if(newHTML){
     const tmp = document.createElement('div');
     tmp.innerHTML = newHTML.trim();

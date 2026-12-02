@@ -6,7 +6,7 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import cron from 'node-cron';
-import { runCheck, generateSnapshotJson } from './check_updates.mjs';
+import { runCheck, generateSnapshotJson, PRODUCTS_DEF, productForUrl } from './check_updates.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname  = path.dirname(__filename);
@@ -14,20 +14,8 @@ const DB_FILE      = path.resolve(__dirname, 'recheck.sqlite');
 const RN_FILE      = path.resolve(__dirname, 'release_notes.md');
 const RN_TEMP_FILE = path.resolve(__dirname, 'release_notes_temp.md');
 
-const PRODUCTS_DEF = [
-  { id:'flyway-desktop', name:'Flyway Desktop',      urls:['https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html'] },
-  { id:'flyway-cli',     name:'Flyway CLI',           urls:['https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html'] },
-  { id:'monitor',        name:'Redgate Monitor',      urls:['https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html'] },
-  { id:'flyway-insights', name:'Flyway Insights',     urls:['https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights'] },
-  { id:'clone',          name:'SQL Clone',            urls:['https://documentation.red-gate.com/clone/release-notes-and-other-versions/sql-clone-5-release-notes'] },
-  { id:'sqlprompt',      name:'SQL Prompt',           urls:['https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes'] },
-  { id:'sqlcmp',         name:'SQL Compare',          urls:['https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes'] },
-  { id:'sqldcmp',        name:'SQL Data Compare',     urls:['https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-0-release-notes'] },
-];
 
 // Build a flat URL→productId lookup
-const URL_TO_PRODUCT = {};
-PRODUCTS_DEF.forEach(p => p.urls.forEach(u => { URL_TO_PRODUCT[u] = p.id; }));
 
 const JINA_HEADERS = {
   'Accept': 'text/plain',
@@ -142,8 +130,13 @@ function dateHeadingsToVersions(text) {
   }).join('\n');
 }
 
+function stripHeadingLinks(text) {
+  return text.replace(/^(#{1,6}\s.*)$/gm, h => h.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'));
+}
+
 function parseReleaseNotes(text, productId, sourceUrl){
   if (productId === 'flyway-insights') text = dateHeadingsToVersions(text);
+  text = stripHeadingLinks(text);
   const lines  = text.split('\n');
   const result = [];
   const seen   = new Set();
@@ -223,7 +216,7 @@ function parseReleaseNotesFile(){
     const sourceMatch = block.match(/<!--\s*source:\s*(https?:\/\/[^\s>]+)/);
     if(!sourceMatch) continue;
     const url = sourceMatch[1].trim();
-    const productId = URL_TO_PRODUCT[url];
+    const productId = productForUrl(url);
     if(!productId) continue;
     const releases = parseReleaseNotes(block, productId, url);
     result[url] = { productId, releases };

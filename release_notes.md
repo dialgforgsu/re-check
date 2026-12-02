@@ -2709,7 +2709,31 @@
 ---PRODUCT---
 # Redgate Monitor 14
 <!-- source: https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html -->
-<!-- fetched: 2026-11-26 | latest: 14.42.0 (November 25, 2026) -->
+<!-- fetched: 2026-12-02 | latest: 14.43.0 (December 2, 2026) -->
+## 14.43.0 — December 2, 2026
+
+### New Features
+- Support for PostgreSQL 19 is now available.
+- The get_top_waits MCP tool now supports Oracle instances and containers. It returns the wait classes and wait events that the Oracle wait classes table shows.
+- The get_queries_per_wait MCP tool now supports PostgreSQL 14 and later. Given a wait event type and a wait event, it returns the queries seen waiting on that event. Given a query, it returns the wait events that the query was seen waiting on. Both use the same samples as the PostgreSQL Waits page.
+- An Azure SQL database that you add to a suspended server is now also suspended.
+
+### Bug Fixes
+- Fixed an issue where the database view of the PostgreSQL Waits page showed the waits of every database on the instance, not only the selected database.
+- Fixed an issue where the Global Dashboard did not show the host type, such as Linux or Windows, for a suspended instance or for an instance whose host had no data.
+- Fixed an issue where PostgreSQL query plans and their recommendations did not load when auto_explain.log_analyze was off.
+- Fixed an issue where the For longer than duration box was missing from the alert settings page for alert types without dynamic thresholds, such as Availability group - replication falling behind and custom metrics.
+- Enterprise edition - Fixed an issue where the SQL Audit tab of the Permissions page, and the Repeated login failures alert, included failed logins with no login name, such as from a port scan, a load balancer health check or an SSPI handshake failure.
+- Fixed an issue in SaaS where Redgate Monitor did not know which SQL Servers were replicas of an Availability Group. Features that use this, such as Backup overdue alerts that take backups on other replicas into account, now work.
+- Fixed an issue where custom metric collection error alerts stay active after their custom metric is deleted.
+
+### Improvements
+- The Permission changes tab now shows one day at a time, and the SQL Audit tab now opens on the last 24 hours. This stops the Base Monitor running out of memory on large estates. To see changes from another day, pick that day in the date picker.
+- The SQL Audit Excel export now includes at most the newest 100,000 events in the selected range. When the range has more events, the first row of the export says so.
+- When you remove the last monitored instance on a host machine, Redgate Monitor now removes the host machine too. This applies in the Monitored servers page, the REST API and PowerShell. The Remove servers dialog lists the host before you confirm. The host's data stays in the Data Repository unless you select Delete all existing data.
+- OpenID Connect users must now sign in again after the Website restarts. If your identity provider session is still active, you are usually signed in again automatically.
+- The REST API validation messages for invalid query parameters (HTTP 422) now use the standard ASP.NET wording, for example "The MetricTypeId field is required." The response format and field names are unchanged.
+
 ## 14.42.0 — November 25, 2026
 
 ### Security Fixes
@@ -7963,10 +7987,50 @@ arch 2025
 - [https://github.com/dotnet/core/blob/main/release-notes/3.1/3.1-supported-os.md](https://github.com/dotnet/core/blob/main/release-notes/3.1/3.1-supported-os.md)
 
 ---PRODUCT---
-# SQL Prompt 11.3
+# SQL Prompt
 <!-- source: https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes -->
-<!-- fetched: 2026-05-18 | latest: 11.3.14.24187 (18 May 2026) -->
-<!-- fetched: 2026-04-03 | latest: 11.3.8.22342 (19 March 2026) -
+<!-- fetched: 2026-12-02 | latest: 11.3.18.25519 (30 June 2026) -->
+
+## 11.3.18.25519 — 30 June 2026
+
+### Improvements
+- Several improvements to reduce synchronization issues between client and server side access (Prompt AI and Query Index Analysis).
+- Prompt AI now asks the end user to log in when necessary instead of giving confusing generic error messages.
+
+### New Features
+- Added support for grouping Tables by Schema in Object Explorer.
+- Added support for new OPENROWSET BULK options in SQL Server 2005, SQL Server 2017, Azure SQL and Microsoft Fabric.
+
+### Bug Fixes
+- Fixed an issue where Prompt AI would fail to load in SSMS 21
+- Fixed an issue where JSON_OBJECTAGG did not format key-value pairs correctly.
+- Fixed an issue where SQL Prompt was unable to disable the built-in SSMS IntelliSense in SSMS 22.6 and later versions.
+
+## 11.3.17.25200 — 16 June 2026
+
+### New Features
+- The SQL Prompt installer no longer ships a FormatCommandLine.zip as this added more than 10MB to the installer size and the SqlPrompt.Format.CommandLine.exe is already present in the SQL Prompt install folder. See bulk operations via the command line docs for details.
+
+### Bug Fixes
+- Fixed an issue where JSON datatype was not being converted to uppercase during formatting.
+- Fixed an issue where tab coloring was not applied correctly in the vertical tab layout.
+- Fixed an issue where renaming an alias in the script caused one of the alias columns to be missed.
+- Fixed an issue where JSON_OBJECT did not format key-value pairs correctly.
+
+## 11.3.16.24782 — 03 June 2026
+
+### Bug Fixes
+- Fixed an issue in SSMS 22.6 that could cause an unexpected error dialog to appear when accessing the SQL Prompt Manage License screen.
+
+## 11.3.15.24535 — 28 May 2026
+
+### New Features
+- Added Open Data Modeler Object Explorer context-menu option for the selected database to show Redgate Data Modeler in the default system browser (SSMS only).
+
+### Bug Fixes
+- Fixed an issue where SQL Prompt did not show suggestions for ORDER and columns while creating ORDERED CLUSTERED COLUMNSTORES INDEX.
+- Fixed UI issues that caused some pages to become unreadable when the dark theme was enabled.
+
 ## 11.3.14.24187 — 18 May 2026
 
 ### Bug Fixes
@@ -7986,14 +8050,14 @@ arch 2025
 - Fixed issue where SQL History could cause errors and SSMS freezes when disabled or enabled via the SQL Prompt options.
 - Fixed an issue where the COPY AS IN clause in the result grid returned duplicate values when multiple cell with identical values were selected using Ctrl+Click.
 - Fixed an issue where the SQL Prompt right‑click context menu failed to appear in the Registered Servers window in SSMS 21 and SSMS 22 after signing out of SQL Prompt.
-- Fixed issue that could cause the Prompt AI availability check to always fail in the same IDE session, even if AI access
+- Fixed issue that could cause the Prompt AI availability check to always fail in the same IDE session, even if AI access was subsequently restored (e.g. temporary network blip or server-side downtime).
 - Fixed an issue where SQL Prompt Table definition tooltip suggestions failed to load System-Versioning scripts for Temporal tables.
 
 ## 11.3.12.23605 — 28 April 2026
 
 ### Bug Fixes
 - Fixed incorrect issue highlighting for queries containing IS DISTINCT predicate.
-- Fixed SQLPrompt crash that occurred when applying changes from Copilot Chat.
+- Fixed SQL Prompt crash that occurred when applying changes from Copilot Chat.
 - Fixed an issue where SQL Prompt could freeze or hang SSMS and Visual Studio when switching tabs or opening files.
 - Fixed low-contrast SQL text in SQL History under dark mode, improving readability.
 - Fixed formatting issues for REGEXP and CURRENT_DATE when connected to Azure SQL Database.
@@ -8004,9 +8068,10 @@ arch 2025
 ## 11.3.11.23448 — 21 April 2026
 
 ### New Features
-- Added link to the new Redgate AI trust & transparency hub in SQL Prompt AI options, which
+- Added link to the new Redgate AI trust & transparency hub in SQL Prompt AI options, which provides a live public portal showing how data is processed per Redgate product, who has access, and what policies govern AI usage.
 - Added suggestion support for functions - JSON_QUERY, JSON_ARRAYAGG and JSON_OBJECTAGG.
 - Added support for theme switching, aligned with SSMS 21 (modern preview themes) and SSMS 22. - Learn More.
+- Added support for Azure SQL Managed Instance
 
 ### Improvements
 - Complements our own existing SQL Prompt AI data handling documentation.
@@ -8043,7 +8108,7 @@ arch 2025
 
 ### Bug Fixes
 - Prompt AI fix now respects GO batches and will no longer try to incorrectly remove them or flag them as syntax errors when executing SQL if the Show fix suggestions popup dialog option is enabled.
-- Several tweaks to Prompt AI fix behavior to improve outcome (especially in cases where multiple syntax errors occur in the
+- Several tweaks to Prompt AI fix behavior to improve outcome (especially in cases where multiple syntax errors occur in the same T-SQL statement).
 - Fixed registration of Select Synonym in Object Explorer command in SSMS and command palette.
 - Fixed Exception has been thrown by the target of an invocation error that could be shown when saving SQL Prompt options while the SSMS registered servers tool window was active.
 - Fixed inconsistent formatting when Check constraint is used.
@@ -8066,9 +8131,11 @@ arch 2025
 ## 11.3.5.21197 — 05 February 2026
 
 ### Improvements
-- Two SQL Prompt suggestion-based opt-in experimental settings have been promoted to regular options and moved from
-- Automatically refresh suggestions - When this option is on, SQL Prompt automatically refreshes the suggestion list
-- Refresh Microsoft IntelliSense cache when refreshing suggestions (SSMS only) - By default, SSMS's IntelliSense functionality
+- Two SQL Prompt suggestion-based opt-in experimental settings have been promoted to regular options and moved from the Labs > Experimental features options pane to the Suggestions > Behavior one:
+- Automatically refresh suggestions - When this option is on, SQL Prompt automatically refreshes the suggestion list when a change to a connected database is detected (e.g. modification to its schema). This is equivalent to manually calling the Refresh Suggestions command (Ctrl+Shift+D).
+
+### Breaking Changes
+- Refresh Microsoft IntelliSense cache when refreshing suggestions (SSMS only) - By default, SSMS's IntelliSense functionality doesn't react to database objects created by another connection after your editor window has connected to the database (e.g. running a script that does CUD operations such as ALTER, CREATE or DROP). When this option is on, it will override this behavior when refreshing SQL Prompt suggestions (either manually or automatically with the previous option) to also automatically refresh the Microsoft IntelliSense cache (equivalent to calling Edit > IntelliSense > Refresh Local Cache in SSMS).
 
 ### New Features
 - Opt-in setting to prevent Excel's rounding of numerical values with more than 15 digits when exporting SQL query results -- introduced as an experimental feature in version 10.14.12.11.347 -- has now been promoted to a regular option in the new Query Results options pane.
@@ -8080,7 +8147,7 @@ arch 2025
 ## 11.3.4.20814 — 20 January 2026
 
 ### Improvements
-- Failure to retrieve the database schema no longer prevents AI requests from completing. They will instead be performed without
+- Failure to retrieve the database schema no longer prevents AI requests from completing. They will instead be performed without schema-awareness.
 - If this happens, a warning will be displayed in the Prompt AI window to offer contextual information.
 - Prompt AI window will no longer wrongly claim you are not connected to a database when clicking in non SQL editor windows (e.g. "Object Explorer").
 - The list of AI suggestions (initial or follow-up) will now only be re-generated when necessary (e.g. if the database connection changed) to avoid needless processing and server-side network requests.
@@ -8137,34 +8204,13 @@ arch 2025
 - Added new opt-in preview SQL Prompt AI feature to generate AI-based code completion suggestions that understand your current query editor context (and can react to instructions in SQL comments).
 - The feature is disabled by default on new installations of SQL Prompt, but can be enabled via the options.
 - Added SQL Prompt main menu option (shortcut: Ctrl+Shift+B) to quickly enable/disable SQL Prompt AI features.
-- Added contextual help (shortcut: F1) to Prompt AI main and onboarding windows which link to official documentation (opens
+- Added contextual help (shortcut: F1) to Prompt AI main and onboarding windows which link to official documentation (opens in a browser window).
 - Added SQL Prompt AI commands to the Command Palette.
 
 ### Improvements
 - You can manually trigger AI code completion suggestions on demand (CTRL+Alt+Up arrow) or optionally set it to show automatically after a configurable delay in milliseconds to auto-complete for you as you type in the SQL editor window (as is the case for normal SQL Prompt code suggestions). See AI code completion docs for more information.
-- This preview feature is tagged as experimental as it's currently still under development and we would love to hear your
-- No longer fails silently if something goes wrong when registering SQL Prompt editor commands as this will leave
-- 11.3.10.22862
-- 11.3.9.22706
-- 11.3.8.22342
-- 11.3.7.21945
-- command palette
-- Select Synonym in Object Explorer
-- 11.3.6.21421
-- Refer Documentation
-- 11.3.5.21197
-- exporting SQL query results
-- 11.3.4.20814
-- initial or follow-up
-- 11.3.3.20567
-- Query Index Analysis
-- 11.3.2.20417
-- Learn more
-- 11.3.1.20365
-- 11.3.0.20275
-- enabled via the options
-- AI online feedback form
-- enable/disable SQL Prompt AI features
+- This preview feature is tagged as experimental as it's currently still under development and we would love to hear your thoughts and opinions via our AI online feedback form or built-in link at the top of the SQL Prompt AI window.
+- No longer fails silently if something goes wrong when registering SQL Prompt editor commands as this will leave SQL Prompt in a partially working state. Instead, an error will always be shown in this unlikely scenario.
 
 ### Bug Fixes
 - Fixed several UI-based errors in SQL Prompt options components.
@@ -8172,23 +8218,11 @@ arch 2025
 - Fixed an issue where Tab Color for databases was not displaying correctly in Dark Mode.
 - Fixed issue where the right button context menu entry for Query Index Analysis could be missing depending on the SQL editor window contents.
 - Fixed an issue where SQL Prompt was not showing suggestion for ALTER USER.
-- Prompt AI fix
 
 ---PRODUCT---
-# SQL Compare 16.0
+# SQL Compare
 <!-- source: https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes -->
-<!-- fetched: 2026-07-14 | latest: 16.1.1.29148 (14 July 2026) -->
-<!-- fetched: 2026-04-03 | latest: 16.0.10.28672 (31 March 
-## 16.1.1.29148 — 14 July 2026
-
-### Bug Fixes
-- Fixed a NullReferenceException that could occur when comparing mappings for non-database sources such as backups, snapshots, or scripts folders
-- Fixed a NullReferenceException that could occur when navigating to the next/previous difference in the results grid
-
-## 16.1.0.29116 — 06 July 2026
-
-### Improvements
-- SQL Compare command line now stops if your project’s WHERE clauses might have unintended side effects when deploying static data. Use /AllowDangerousWhereClauses to suppress the error.
+<!-- fetched: 2026-12-02 | latest: 16.0.19.29095 (01 July 2026) -->
 
 ## 16.0.19.29095 — 01 July 2026
 
@@ -8222,6 +8256,92 @@ arch 2025
 
 ### New Features
 - Support for JSON_QUERY WITH ARRAY WRAPPER introduced in SQL Server 2025
+
+## 16.0.14.28844 — 05 May 2026
+
+### New Features
+- ZD-355966: The Edit Filter Rules dialog now adds nested AND/OR clauses correctly.
+- ZD-355509: Added support for SET TEXTSIZE -1 in stored procedure bodies.
+- The Docker image base has changed from Ubuntu Noble to Alpine 3.23. If you use this image as a base for your own Dockerfile, you will need to update it to use Alpine-compatible commands (e.g.apk add instead of apt-get install).
+
+### Improvements
+- The Docker image base has been updated from Ubuntu Noble to Alpine 3.23, reducing image size and resolving security vulnerabilities in the base OS.
+
+## 16.0.13.28757 — 21 April 2026
+
+### Improvements
+- ZD-354140: Ignore Collations option now works for memory-optimised tables on SQL Server 2016+
+
+### New Features
+- Support for the CURRENT_DATE keyword introduced in SQL Server 2025
+- Support for JSON_ARRAYAGG and JSON_OBJECTAGG aggregate functions introduced in SQL Server 2025
+
+## 16.0.11.28694 — 08 April 2026
+
+### Improvements
+- Modernized engine progress tracking
+
+### New Features
+- ZD-352570: Fixed a case where PERIOD FROM SYSTEM TIME is added between an existing column and a new one
+
+### Bug Fixes
+- ZD-353428: Fixed an issue where function dependencies on tables might not be recognized correctly if a user-defined table type existed with the same name as the table.
+
+## 16.0.10.28672 — 31 March 2026
+
+### New Features
+- Support for ORDER clause on clustered and non-clustered columnstore indexes
+
+## 16.0.9.28654 — 24 March 2026
+
+### Bug Fixes
+- ZD-351864: Fixed Null Reference exception when deploying a data type change to XML column
+
+## 16.0.8.28634 — 17 March 2026
+
+### Improvements
+- ZD-346605: Memory optimized tables with replaced indexes are now correctly modelled
+
+## 16.0.6.28582 — 24 February 2026
+
+### Bug Fixes
+- ZD-350862: Fixed an issue where SQL Compare would fail to handle CREATE EXTERNAL MODEL syntax in stored procedure or function bodies.
+
+## 16.0.4.28477 — 20 January 2026
+
+### Improvements
+- ZD-347175: Many more system function names are now correctly recognized.
+
+### Bug Fixes
+- Fixed offline licensing workflow for SQL Compare docker container
+
+## 16.0.3.28451 — 14 January 2026
+
+### Improvements
+- Improved error message for certain invalid filter files
+- ZD-339523: Database collation is now written to snapshots
+
+### Bug Fixes
+- ZD346735: Fixed a connection issue in SQL Snapper where “Encrypt” option was incorrectly set to True when the checkbox was unchecked.
+
+### New Features
+- Support for || string concatenation operator introduced in SQL Server 2025
+
+## 16.0.1.28365 — 19 December 2025
+
+### Improvements
+- Use Distroless base image for Sql Compare docker image to reduce image size and improve security.
+
+### Bug Fixes
+- ZD-335843: Fix issue where USING locale was not included for PARSE and TRY_PARSE functions
+
+### New Features
+- Add the name of the file where a parsing error occurs into the error message
+
+## 16.0.0.28327 — 11 December 2025
+
+### New Features
+- Remove support for storing passwords in the project file and instead store these passwords in the Windows Credential Manager.
 
 ## 15.4.29.28207 — 04 December 2025
 
@@ -9071,137 +9191,10 @@ arch 2025
 ### New Features
 - SC-10801: Fixed the case when a computed column is added to a temporal table.
 
-## 14.2.5.15352 — March 16th 2020
-
-### Bug Fixes
-- SC-10797: Fixed a script ordering error when altering a queue with an event notification on it
-
-### New Features
-- SC-10798: Fixed support for newer SQL Server features (introduced in SQL Server 2016 or later) on Azure Managed Instances
-
-## 14.2.4.15334 — March 5th 2020
-
-### Bug Fixes
-- Fix performance issue with large text objects when the “Ignore WITH element order” option is enabled.
-- SC-10795: Fixed a crash when opening the Create Scripts Folder dialog
-
-## 14.2.3.15242 — March 2nd 2020
-
-### Improvements
-- SC-10786: When dropping a user with a permission set on a built-in user from a scripts folder, the permission will now be removed from the built-in user
-
-## 14.2.2.15139 — February 24th 2020
-
-### Breaking Changes
-- SC-10785: When dropping a column, clustered columnstore indexes on the table are no longer dropped
-
-## 14.2.1.15041 — February 11th 2020
-
-### Improvements
-- SC-10773: Scripts folders containing Microsoft Database projects are now correctly recognized
-- SC-10774: When using the “Don’t use transactions in deployment scripts” option, SQL Compare no longer includes a rollback statement at the end of the script
-- SC-10777: Deploying a trigger change to a scripts folder no longer causes duplicate EXEC sp_settriggerorder statements
-- SC-10776: When sys.sql_expression_dependencies claims a dependency against an object that does not exist in the database, SQL Compare now ignores the dependency and outputs an error to the logfile
-- SC-10763: Scripts folders without a valid metadata file will now default to SQL Server 2019 instead of SQL Azure DB
-
-## 16.0.14.28844 — 05 May 2026
-
-### New Features
-- ZD-355966: The Edit Filter Rules dialog now adds nested AND/OR clauses correctly.
-- ZD-355509: Added support for SET TEXTSIZE -1 in stored procedure bodies.
-- The Docker image base has changed from Ubuntu Noble to Alpine 3.23. If you use this image as a base for your own Dockerfile, you will need to update it to use Alpine-compatible commands (e.g. apk add instead of apt-get install).
-
-### Improvements
-- The Docker image base has been updated from Ubuntu Noble to Alpine 3.23, reducing image size and resolving security vulnerabilities in the base OS.
-
-## 16.0.13.28757 — 21 April 2026
-
-### Improvements
-- ZD-354140: Ignore Collations option now works for memory-optimised tables on SQL Server 2016+
-
-### New Features
-- Support for the CURRENT_DATE keyword introduced in SQL Server 2025
-- Support for JSON_ARRAYAGG and JSON_OBJECTAGG aggregate functions introduced in SQL Server 2025
-
-## 16.0.11.28694 — 08 April 2026
-
-### New Features
-- ZD-352570: Fixed a case where PERIOD FROM SYSTEM TIME is added between an existing column and a new one
-
-### Bug Fixes
-- ZD-353428: Fixed an issue where function dependencies on tables might not be recognized correctly if a user-defined table type existed with the same name as the table.
-2026) --
-## 16.0.2.28399 — 06 January 2026
-
-### Improvements
-- Internal library updates
->
-
-## 16.0.10.28672 — 31 March 2026
-
-### New Features
-- Support for ORDER clause on clustered and non-clustered columnstore indexes
-
-## 16.0.9.28654 — 24 March 2026
-
-### Bug Fixes
-- Fixed Null Reference exception when deploying a data type change to XML column
-
-## 16.0.8.28634 — 17 March 2026
-
-### Bug Fixes
-- Memory optimized tables with replaced indexes are now correctly modelled
-
-## 16.0.6.28582 — 24 February 2026
-
-### Bug Fixes
-- Fixed an issue where SQL Compare would fail to handle CREATE EXTERNAL MODEL syntax in stored procedure or function bodies
-
-## 16.0.4.28477 — 20 January 2026
-
-### Bug Fixes
-- Many more system function names are now correctly recognized
-- Fixed offline licensing workflow for SQL Compare docker container
-
-## 16.0.3.28451 — 14 January 2026
-
-### New Features
-- Support for || string concatenation operator introduced in SQL Server 2025
-
-### Bug Fixes
-- Improved error message for certain invalid filter files
-- Database collation is now written to snapshots
-- Fixed a connection issue in SQL Snapper where "Encrypt" option was incorrectly set to True when the checkbox was unchecked
-
-## 16.0.1.28365 — 19 December 2025
-
-### New Features
-- Use Distroless base image for SQL Compare docker image to reduce image size and improve security
-
-### Bug Fixes
-- Fix issue where USING locale was not included for PARSE and TRY_PARSE functions
-
-### Improvements
-- Add the name of the file where a parsing error occurs into the error message
-
-## 16.0.0.28327 — 11 December 2025
-
-### Features
-- Support for SQL Server 2025
-
-### Breaking Changes
-- Remove support for storing passwords in the project file; passwords are now stored in the Windows Credential Manager
-
-
 ---PRODUCT---
-# SQL Data Compare 16.0
+# SQL Data Compare
 <!-- source: https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-0-release-notes -->
-<!-- fetched: 2026-07-06 | latest: 16.1.0.29116 (06 July 2026) -->
-
-## 16.1.0.29116 — 06 July 2026
-
-### Improvements
-- SQL Data Compare command line now stops if your project’s WHERE clauses might have unintended side effects. Please pass /AllowDangerousWhereClauses as an option to compare anyway
+<!-- fetched: 2026-12-02 | latest: 16.0.19.29095 (01 July 2026) -->
 
 ## 16.0.19.29095 — 01 July 2026
 
@@ -9221,10 +9214,46 @@ arch 2025
 ### Bug Fixes
 - Fixed an issue so that a recomparison is not required after making a change to deployment behavior options.
 
+## 16.0.14.28844 — 05 May 2026
+
+### New Features
+- Add an option to include existence checks when generating insert statements
+- The Docker image base has changed from Ubuntu Noble to Alpine 3.23. If you use this image as a base for your own Dockerfile, you will need to update it to use Alpine-compatible commands (e.g.apk add instead of apt-get install).
+
+### Improvements
+- The Docker image base has been updated from Ubuntu Noble to Alpine 3.23, reducing image size and resolving security vulnerabilities in the base OS.
+- SQL Data Compare will refresh the comparison when options are changed, to ensure the change is reflected in the deployment script.
+
 ## 16.0.11.28694 — 08 April 2026
 
 ### Improvements
 - Modernized engine progress tracking
+
+## 16.0.5.28494 — 28 January 2026
+
+### New Features
+- Add support for JSON Data Type in SQL Server 2025
+
+## 16.0.4.28477 — 20 January 2026
+
+### Bug Fixes
+- Fixed offline licensing workflow for SQL Compare docker container
+
+## 16.0.1.28365 — 19 December 2025
+
+### Improvements
+- Use Distroless base image for Data Compare docker image to reduce image size and improve security.
+
+### Bug Fixes
+- ZD-345268: Fixed an issue preventing viewing a deployment script for an object
+
+### New Features
+- Add the name of the file where a parsing error occurs into the error message
+
+## 16.0.0.28327 — 11 December 2025
+
+### New Features
+- Remove support for storing passwords in the project file and instead store these passwords in the Windows Credential Manager.
 
 ## 15.4.28.28077 — 14 November 2025
 
@@ -10064,72 +10093,6 @@ arch 2025
 ### Bug Fixes
 - Fixed a silent crash on start up that could occur when upgrading from SQL Data Compare 12.2.3 or 12.2.4
 
-## 12.3.0.4373 — April 10th 2017
-
-### Improvements
-- SQL Data Compare can now register SQL Server vNext backups and scripts folders
-- SDC-2485: DateTime data is now formatted consistently in the differences grid.
-- SC-9339: The size of the My Projects dialog is now saved between sessions
-
-### New Features
-- SDC-2493: Regular expressions are now supported when using the excludecolumns and includecolumns switches in the command line.
-
-## 12.2.4.4299 — March 30th 2017
-
-### Improvements
-- SC-9066: It is now possible to compare to a historical git revision (Requires SQL Source Control 5.5.4 or later)
-- SDC-2383: Individual cells in the Data Compare differences grid are now highlighted only when they contain a difference.
-- SC-9374, SC-9376: Choosing ‘HEAD’ as the source control revision no longer causes a ‘Value cannot be null’ error in the UI or command line
-
-## 12.2.2.4140 — March 13th 2017
-
-### Improvements
-- SC-9338: The My Projects dialog will now remember the previous sort ordering
-- SDC-2448: Improved warning messages around referential integrity.
-- SC-9204: Filenames are no longer truncated in the deployment wizard when updating a scripts folder
-- SC-8944: Improved the title bars of various dialogs in high DPI mode
-
-## 16.0.14.28844 — 05 May 2026
-
-### New Features
-- Add an option to include existence checks when generating insert statements
-- The Docker image base has changed from Ubuntu Noble to Alpine 3.23. If you use this image as a base for your own Dockerfile, you will need to update it to use Alpine-compatible commands (e.g. apk add instead of apt-get install).
-
-### Improvements
-- The Docker image base has been updated from Ubuntu Noble to Alpine 3.23, reducing image size and resolving security vulnerabilities in the base OS.
-
-## 16.0.9.28654 — 24 March 2026
-- Compatibility with SQL Compare 16.0.9.28654
-
-## 16.0.5.28494 — 28 January 2026
-
-### Features
-- Add support for JSON Data Type in SQL Server 2025
-
-## 16.0.4.28477 — 20 January 2026
-
-### Bug Fixes
-- Fixed offline licensing workflow for SQL Compare docker container
-
-## 16.0.1.28365 — 19 December 2025
-
-### New Features
-- Use Distroless base image for Data Compare docker image to reduce image size and improve security
-
-### Bug Fixes
-- Fixed an issue preventing viewing a deployment script for an object
-
-### Improvements
-- Add the name of the file where a parsing error occurs into the error message
-
-## 16.0.0.28327 — 11 December 2025
-
-### Features
-- Support for SQL Server 2025
-
-### Breaking Changes
-- Remove support for storing passwords in the project file; passwords are now stored in the Windows Credential Manager
-
 ---PRODUCT---
 # Flyway Insights
 <!-- source: https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights -->
@@ -10197,3 +10160,600 @@ arch 2025
 
 ### New Features
 - Added Flyway Pipelines in preview. You can now see your pipelines, their environments and their deployment history in one place
+
+---PRODUCT---
+# SQL Prompt
+<!-- source: https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-0-release-notes -->
+<!-- fetched: 2026-12-02 | latest: 11.0.9.18131 (03 September 2025) -->
+
+## 11.0.9.18131 — 03 September 2025
+
+### Bug Fixes
+- Fixed formatting issues when BEGIN and THROW statements are used repeatedly within a single block.
+- Fixed an issue preventing users from logging into the Redgate Platform via the SSMS menu bar dropdown.
+- Fixed table script for an Azure SQL database that includes a Full-Text Index column.
+
+## 11.0.8.17849 — 19 August 2025
+
+### Bug Fixes
+- Fixed incorrect formatting for AS keyword.
+- Fixed an issue in SSMS 18 that caused SQL Prompt to throw an error when used with the latest release of SQL Source control.
+- Fixed an issue causing SSMS to crash when connecting to SQL Server with mandatory encryption.
+- Fixed an issue that allowed multiple simultaneous requests in the Prompt AI window.
+- Fixed formatting issue for JSON_ARRAY and JSON_OBJECT Functions.
+- Fixed incorrect formatting for BEGIN and THROW statement.
+
+## 11.0.7.17604 — 07 August 2025
+
+### New Features
+- Added options to disable the SQL Prompt+ AI selection icon and empty window text.
+- Added support for authenticating with Microsoft Entra ID using custom Client ID, Redirect URI, and Scopes. - Learn more
+
+### Bug Fixes
+- Fixed formatting issue occurring when THROW is used inside a BEGIN…END block.
+- Fixed an issue that occurred while formatting SQL scripts generated for the 'ALTER VIEW' operation.
+
+## 11.0.6.17341 — 07 July 2025
+
+### Bug Fixes
+- Fixed an issue preventing SQL Prompt installation when SSMS 21 was located on a drive other than the C: drive.
+- Fixed an issue causing incorrect autocompletion of stored procedures that contain the "WITH EXEC AS" clause.
+- Fixed an issue where OBJECT DEFINITION scripts for views and stored procedures on Azure Dedicated Pools resulted in errors.
+
+### New Features
+- Added suggestion support for 'IDENTITYPROPERTY'.
+
+## 11.0.5.17209 — 30 June 2025
+
+### New Features
+- Added Analyze Query Indexes feature to help understand the impact of indexes on query performance. Simply right click on a SELECT query that has a JOIN or WHERE clause and select Analyze Query Indexes. Please note, you may need to log out of your Redgate license and log back in again from the Help\Manage License menu to enable this feature.Learn more
+
+### Bug Fixes
+- Fixed performance issue caused by stored procedure parameters loading.
+- Fixed an issue where SQL scripts containing JSON_ARRAY or JSON_OBJECT would incorrectly auto-capitalize SQL reserved keywords (e.g. , AS INPUT), preserving the original casing as intended.
+
+## 11.0.4.17149 — 26 June 2025
+
+### Bug Fixes
+- Fixed an issue related to user permissions in Azure Synapse Dedicated SQL Pool Integration.
+- Fixed an issue in SQL history where search text containing the equals sign (=) did not return the expected results.
+
+## 11.0.3.17058 — 17 June 2025
+
+### Improvements
+- Entra ID authentication to Azure SQL Database now uses the Redgate public client application - Learn more
+
+### Bug Fixes
+- Fixed the formatting issue for OPENJSON
+- Fixed formatting for WITHIN GROUP clause.
+
+## 11.0.2.16884 — 10 June 2025
+
+### Bug Fixes
+- Fixed issue while connecting with master database for Azure Dedicated Pools.
+
+## 11.0.1.16766 — 03 June 2025
+
+### Bug Fixes
+- Fixed an issue where user settings were not correctly migrated after prompt upgrade.
+
+## 11.0.0.16715 — 28th May 2025
+
+### New Features
+- Added support for SQL Server Management Studio 21 (Known Issue).
+- Added support for Synapse Dedicated SQL Pools.
+
+---PRODUCT---
+# SQL Prompt
+<!-- source: https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-1-release-notes -->
+<!-- fetched: 2026-12-02 | latest: 11.1.7.19758 (18 November 2025) -->
+
+## 11.1.7.19758 — 18 November 2025
+
+### Bug Fixes
+- Fixed issue with JSON_ARRAYAGG suggestions and formatting when connected to Azure SQL Database.
+- Fixed issue with environment detection to correctly distinguish between Dedicated SQL Pool and PDW.
+- Fixed issue where SQL Prompt was not showing suggestion for a secondary read only node in an Availability Group.
+- Fixed issue where SQLPrompt provided duplicate column suggestions.
+- Fixed crash that could occur when trying to set Prompt AI selection markers.
+- Fixed Exception has been thrown by the target of an invocation crash that could occur when changing active connections in the SQL query window.
+- Fixed issue where SQLPrompt did not provide column name suggestions for the database tables when used without an owner name in an UPDATE statement.
+- Fixed an issue where Column Smart Rename feature did not detect dependencies within stored procedures that contain a MERGE statement.
+- Fixed issue that prevented Prompt AI errors from being displayed and reported correctly.
+
+### Improvements
+- Prevent crash Unsupported SSMS authentication method: X when SQL History cannot automatically restore a database connection (e.g. Azure Entra MFA).
+
+## 11.1.6.19448 — 29 October 2025
+
+### New Features
+- Added a popup dialog for Prompt AI to help fix SQL errors when query execution fails (SSMS only).
+- Fixed formatting to avoid adding a semicolon after BEGIN before THROW statements, ensuring correct T-SQL syntax.
+
+### Bug Fixes
+- Fixed issue where empty tooltips were displayed for Prompt AI disabled buttons when an AI prompt was executing.
+- Fixed alias rename and highlight issue for aliases falling within a subquery.
+- Improved error messages when running into timeouts using "Fix Selected SQL with AI" or "Optimize Selected SQL with AI" actions.
+- Fixed bug that could trigger for some users when opening SQL History.
+- Fixed problem where non-SQL documents were wrongly being processed by SQL History when closed in SSMS 21 and VS 2022.
+- Fixed multiple stability issues and crashes when manipulating SQL query editor documents in several areas of SQL Prompt but mainly SQL History.
+- Fixed flickering (e.g. when moving mouse cursor) in the Prompt AI selection shortcut popup red icon.
+
+## 11.1.5.19005 — 15 October 2025
+
+### New Features
+- Added support for SQL Server 2025 Preview. (Preview Feature) Refer Documentation.
+
+## 11.1.4.18963 — 13 October 2025
+
+### Bug Fixes
+- You can now use Prompt AI to fix errors in a selected SQL query in one click. See here for more details.
+- Fixed argument out of range exception that was sometimes thrown when switching between history items in Prompt AI.
+- Fixed AI empty window placeholder (Press ALT-Z to open Prompt AI...) showing up when editing non-SQL documents.
+- Fixed null reference exception that could trigger when attempting to close the AI Prompt window or a SQL query window.
+
+### New Features
+- Added a Prompt AI feature that allows you to optimize a SQL query. See here for more details.
+
+## 11.1.3.18786 — 07 October 2025
+
+### New Features
+- Added a scroll bar to the explain window of Prompt AI, making it easier to look through longer explanations.
+
+### Bug Fixes
+- Fixed refactoring issue for built-in functions like JSON_ARRAY and JSON_OBJECT on Azure SQL Server.
+- Fixed null reference exception that could trigger when a SSMS/VS query window would gain/lose focus rapidly.
+- Fixed null reference exception that could trigger when SSMS/VS did not have focus.
+
+## 11.1.2.18525 — 25 September 2025
+
+### Improvements
+- Improvements to error handling for different kinds of AI responses.
+
+### Bug Fixes
+- Fixed an issue where closing the Welcome to SQL Prompt AI! screen would cause the keyboard controls to become locked for the whole editor.
+- Fixed formatting issue when the query has nested "AND" and "OR" inside parentheses.
+
+## 11.1.1.18395 — 19 September 2025
+
+### Improvements
+- You can now select (e.g. mouse/CTRL+A) and copy (e.g. context menu/CTRL+C) content from SQL Prompt AI's Explain SQL text box.
+- You can now use Prompt AI with databases of unlimited size. In previous versions Prompt AI had a limit on the number of database objects and their size.
+
+### New Features
+- A give feedback link has been added to the Prompt AI window to make it easier to share your thoughts with us.
+
+## 11.1.0.18267 — 09 September 2025
+
+### New Features
+- Prompt+ has been promoted to General Availability (GA) with a new name Prompt AI. It comes with several enhancements and bug fixes:
+- Added scrollbar for long AI prompts.
+
+### Improvements
+- Prompt AI is now available to all subscription users without any additional registration or participation in the EAP program required.
+- EULA has been updated.
+- AI history is now stored in a separate tab instead of a collapsible region in the Prompt AI window.
+- Stopped Prompt AI window moving erratically on certain actions.
+- Prevented duplicated follow-up suggestions in Prompt AI window.
+- The action buttons in the Prompt AI window are now disabled when another AI request is taking place.
+- Follow up suggestions are now limited to 1 to provide more accuracy.
+- Multiple usability improvements.
+- Improvements to error handling.
+- Please check our documentation for more information.
+
+### Bug Fixes
+- Fixed several instances of AI empty window placeholder (Press ALT-Z to open Prompt AI...) showing up incorrectly.
+
+---PRODUCT---
+# SQL Prompt
+<!-- source: https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-2-release-notes -->
+<!-- fetched: 2026-12-02 | latest: 11.2.2.20219 (12 December 2025) -->
+
+## 11.2.2.20219 — 12 December 2025
+
+### New Features
+- Fixed an issue where ADD SENSITIVITY CLASSIFICATION was formatted incorrectly.
+
+### Bug Fixes
+- Fixed an issue where SQL Search did not load correctly when SQL Prompt was installed.
+
+## 11.2.1.20094 — 08 December 2025
+
+### New Features
+- Added support for Visual Studio 2026.
+
+### Bug Fixes
+- Fixed issue that could trigger an "Unexpected error occurred while checking access to SQL Prompt AI" error dialog that would prevent usage of Prompt AI.
+- Fixed issue SQL Prompt Bulk Formatter would not retain the UTF-8 with BOM encoding.
+- Fixed an issue where tab colors were not applying correctly to the Visual Studio theme in SSMS 21 and SSMS 22.
+
+## 11.2.0.19838 — 21 November 2025
+
+### New Features
+- Added support for SQL Server Management Studio 22 (Known Issue).
+- Added support for SQL Server 2025.Refer Documentation.
+
+---PRODUCT---
+# SQL Prompt
+<!-- source: https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes -->
+<!-- fetched: 2026-12-02 | latest: 11.5.9.28464 (20 November 2026) -->
+
+## 11.5.9.28464 — 20 November 2026
+
+### Bug Fixes
+- Fixed an issue where the Tab Color submenu text was difficult to read in dark themes in Registered Servers.
+- Fixed an issue where the tab color did not match the status bar text color in dark mode.
+- Fixed an issue where inconsistent spacing was applied when formatting IIF expressions with the IS operator.
+- Fixed an issue on the Manage License page where users were unable to refresh the license.
+
+## 11.5.8.28226 — 09 November 2026
+
+### Improvements
+- Redgate Assistant is now generally available and no longer in preview.
+
+## 11.5.7.28121 — 27 October 2026
+
+### Bug Fixes
+- Fixed an issue where SQL History advanced search fields for server and database contained outdated entries.
+- Fixed an issue where some aliases were not resolved when using the WINDOW clause.
+
+## 11.5.6.27904 — 13 October 2026
+
+### Bug Fixes
+- Fixed NullReferenceException that could be triggered when trying to get a query execution plan when optimizing a T-SQL script with syntax errors in Redgate Assistant.
+- Fixed an issue where MAX_FILES attribute caused formatter to error in CREATE SERVER AUDIT statement.
+- Fixed an issue where SQL Prompt caused SSMS to become temporarily unresponsive during startup.
+
+## 11.5.5.27669 — 29 September 2026
+
+### Bug Fixes
+- Fixed an issue where object definition grips could fail to appear when working with database objects.
+- Fixed inconsistent behavior when modifying certain SQL Prompt options (e.g. enablement of code suggestions, code analysis or SQL History) when triggered from different locations (e.g. main menu, SQL Prompt options, command palette, shortcuts, etc.).
+- Related with the above, fixed issue where licensing or code suggestion enablement changes could have been partially missed if the focus was not on a query editor window.
+- Fixed Linked Server suggestions when using the MSOLEDBSQL19 provider.
+- Fixed an issue where the Redgate Assistant shows a blank window instead of an error message if WebView2 is not installed.
+- Fixed an issue where MI003 – Unqualified column name was incorrectly flagged for UNPIVOT clause.
+- Fixed an issue where renaming an alias in MERGE statement failed to update all of its references.
+- Fixed issue that was causing SQL Prompt UI options to needlessly be written to disk without any changes when interacting with code suggestion UI elements (e.g. click on a suggestion item).
+
+### New Features
+- Fixed error pop-up Exception has been thrown by the target of an invocation that could happen when opening a new query editor window if you had server or database filters specified in SQL Prompt options.
+
+### Improvements
+- This could lead to stale or invalid cached state that would require re-opening the query editor window, changing the database connection or even restarting the IDE.
+- Redgate Assistant will no longer wrongly instruct you to restart SSMS after signing in as it will auto-recover on its own.
+
+## 11.5.4.27450 — 10 September 2026
+
+### New Features
+- Changed the Get Query Execution Plan MCP tool in Redgate Assistant to allow it to accept T-SQL snippets (including query editor window selections), rather than limiting it to the entire T-SQL in the open editor window.
+- The default delay before AI code completion requests a suggestion after you stop typing is now 2 seconds (previously 500 milliseconds). This applies to new installations; existing users keep their current delay and can adjust it as they prefer from 500 milliseconds upwards in SQL Prompt > Options > Prompt AI.
+- Added a Fix Code Analysis Issues MCP tool to Redgate Assistant, which runs your code analysis rules over the T-SQL in the open editor window and returns an auto-fixed version.
+
+### Bug Fixes
+- Expanded SQL Prompt options locking fix from previous release to cover all disk I/O options operations and not only save.
+- Fixed enablement and disablement of code suggestions in main menu (SQL Prompt > Enable suggestions) and SQL Prompt options (SQL Prompt > Options... > Suggestions > Behavior > Show code suggestions) to prevent stale data that could cause faulty behavior in schema-dependent features (e.g. database refactorings, code analysis, Prompt AI, Redgate Assistant, etc.) until the next IDE restart.
+- Fixed an issue where SSMS process lingered after application shutdown.
+- Fixed race condition that could cause a An attempt was made to transition a task to a final state when it had already completed when loading the schema for a newly connected database.
+- Fixed bug that could cause timeouts and empty results for non-empty databases when calling schema dependent tools in Redgate Assistant and Prompt AI.
+- Fixed bug that caused all DB object names to be returned instead of only those of the type being searched for when querying Redgate Assistant MCP tools without a specific search term (e.g. list all tables or list all views).
+- Fixed an issue where List Code Analysis Issues menu option displayed an empty window in Visual Studio 2026.
+- Fixed an issue where SQL Prompt repeatedly displayed the Azure authentication dialog and consent screen after the user cancelled authentication.
+
+## 11.5.3.27255 — 01 September 2026
+
+### New Features
+- Added Support for Select in Object Explorer feature for Tables, Stored Procedures, Functions and Views in Microsoft Fabric databases.
+- The Check AI Availability button is now available at all times (previously required an open query editor window). An associated popup, where you can launch Prompt AI and Redgate Assistant, is added to improve usability.
+- Fixed an issue where SQL Prompt did not add square brackets to identifiers in the WINDOW clause.
+- Fixed an issue where open new query in SSMS 20 would prompt for repeated authentication when connected to Azure database using MFA.
+
+### Bug Fixes
+- Fixed an issue where SQL Prompt options could fail to save if the options file was temporarily locked.
+- Fixed an issue where aggregate functions like Max and Min showed the return type as Numeric instead of generic.
+- Fixed an issue where the SQL Prompt was crashing when using Table Design in SSMS.
+- Fixed an issue where SQL query tab retained its text color after being disconnected from the server.
+- Fixed an issue in SQL Prompt bulk actions where the text color was not applied correctly in dark mode.
+
+### Improvements
+- All Redgate Assistant tools now provide richer detail if something goes wrong -- similarly to what was done for the query execution plan in version 11.5.2.27061 -- which can save time and lead to better diagnosis.
+
+## 11.5.2.27061 — 21 August 2026
+
+### Improvements
+- Unsupported query execution plan T-SQL statements (e.g. CREATE TABLE) or scripts with multiple GO batches will now issue an explicit error when being processed in Redgate Assistant.
+- Redgate Assistant UI will now provide several suggestions if Redgate licensing authentication failed or if the backend could not connect within the allowed time window (e.g. confirm all prerequisites are met).
+
+### Bug Fixes
+- Fixed an issue where background coloring was not applied correctly for SQL History 'DeleteConfirmation' and 'Rename Query' window.
+- Fixed a bug where talking to Prompt AI might cause SSMS to freeze.
+
+## 11.5.1.26824 — 14 August 2026
+
+### Bug Fixes
+- Fixed an issue where the Open In Excel option from the result grid was throwing an error.
+
+## 11.5.0.26718 — 11 August 2026
+
+### New Features
+- Added a button to open the Redgate Assistant window in SSMS toolbar.
+- Added an option to open the Redgate Assistant window in SSMS query editor window context menu.
+- Added information on all the new AI features in SQL Prompt. Check it out in SQL Prompt > Help > What's new in SQL Prompt? menu option.
+
+### Improvements
+- Changed the model for AI autocompletion from Alibaba Cloud's Qwen3-Coder to Mistral AI's Devstral 2.
+- The Redgate Assistant chat window will now automatically detect state changes without requiring to be closed and reopened.
+- Turning on Prompt AI now also turns on Redgate Assistant if it is not already enabled.
+- Redgate Assistant will now provide better and faster guidance if there are any issues retrieving the query execution plan (e.g. malformed T-SQL, database mismatches, etc.) for the current active query.
+
+### Bug Fixes
+- Fixed an issue where SELECT statements in views containing Common Table Expressions (CTEs) were formatted incorrectly.
+- Fixed an issue where users authenticated with Microsoft Entra MFA were repeatedly prompted for re-authentication on Visual Studio 2026
+- Fixed an issue where Redgate Assistant chat shows up as a blank window if the user is logged out when opening SSMS.
+- Fixed an issue that could incorrectly throw an ObjectDisposedException when Redgate Assistant's MCP server was stopped.
+- Fixed an issue that caused an execution timeout when viewing the script of a database object in Azure Synapse.
+- Fixed an issue where function call formatting was not getting applied to JSON_OBJECT and JSON_OBJECTAGG.
+- Fixed an issue where JSON_OBJECT did not suggest the ABSENT ON NULL or NULL ON NULL clauses.
+- Fixed an issue where renaming an alias in a CTE could result in mismatched references and invalid SQL.
+
+---PRODUCT---
+# SQL Prompt
+<!-- source: https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-4-release-notes -->
+<!-- fetched: 2026-12-02 | latest: 11.4.2.26116 (23 July 2026) -->
+
+## 11.4.2.26116 — 23 July 2026
+
+### New Features
+- Added a new MCP tool for Redgate Assistant, allowing it to fetch the query run plan for optimization.
+
+### Bug Fixes
+- Fixed an issue where query indentation formatting broke when comments were present inside parentheses.
+- Fixed an issue where table definition was not fetched for Azure Synapse Dedicated Pools.
+- Fixed an issue where JSON_OBJECTAGG and JSON_ARRYAGG were incorrectly suggested when utilizing "All non-aggregated columns".
+- Fixed an issue where SQL query tab text had low contrast when Tab Coloring was enabled.
+- Fixed an issue in SSMS 22.6 and later where SQL Error highlighting was disabled when IntelliSense was turned off by SQL Prompt.
+
+### Improvements
+- Removed unnecessary logging noise from Redgate Assistant chat UI operations.
+
+## 11.4.1.25856 — 10 July 2026
+
+### New Features
+- Added support for grouping Stored Procedures, Functions and Views by Schema in Object Explorer.
+- Added a new MCP tool to retrieve build and IntelliSense errors of the content in the current editor window to complement the existing one to gather execution errors.
+
+### Improvements
+- Removed the Open Data Modeler Object Explorer context-menu option for the selected database (SSMS only).
+- Removed 9,500 character limit on Redgate Assistant MCP tool calls.
+
+### Bug Fixes
+- Fixed an issue where SQL Prompt CLI did not respect formatting exclusions.
+- Fixed an issue where SQL Prompt would crash when a menu command fails to load.
+- Fixed issue where Redgate Assistant MCP server could fail to launch if Redgate licensing was not yet ready.
+- Fixed an issue where the Redgate Assistant MCP tool for checking T-SQL execution errors could crash when the script contained a batch with a severe syntax error.
+
+## 11.4.0.25545 — 01 July 2026
+
+### New Features
+- Released a new AI preview feature, Redgate Assistant, a chat based AI interface within SQL Prompt that can be used to generate SQL, fix bugs, and more.
+
+### Improvements
+- Redgate Assistant can be enabled in the SQL Prompt options, on the AI page, under the preview section.
+- Please note that Redgate Assistant requires WebView2 to be installed to work.
+- It can be accessed through the SQL Prompt menu button, or through the keybind Alt-A
+- Redgate Assistant is able to read the information inside your query editor window, database information (but not contents), and schema information.
+- Please see our documentation for more information
+- For information on models used, and other AI related information, please see our AI hub: https://ai.redgate.cloud/hub/trust.
+- Due to a change in our licensing system, users will be logged out and need to log back in to SQL Prompt to continue using the product after this update.
+- Please go to the SQL Prompt > Help > Manage License... main menu in SSMS/VS to log in again.
+
+---PRODUCT---
+# SQL Compare
+<!-- source: https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes -->
+<!-- fetched: 2026-12-02 | latest: 16.1.18.29891 (01 December 2026) -->
+
+## 16.1.18.29891 — 01 December 2026
+
+### Bug Fixes
+- ZD-367911: Fixed an issue with CDC functions with custom capture instance name incorrectly not being ignored during database registration
+
+### New Features
+- Fixed an issue where the new parser left views and inline table-valued functions whose query starts with WITH XMLNAMESPACES out of scripts folders, so the objects and their dependencies were missing from comparisons and deployments.
+
+## 16.1.17.29858 — 26 November 2026
+
+### Bug Fixes
+- Fixed an issue where deploying from a snapshot, or from a comparison saved to disk such as Flyway updating a schema model, gave CONNECT to users that lacked it, and scripted a redundant GRANT CONNECT for users that had it
+- Fixed an issue where deployments failed when dropping a user together with a certificate that user owns.
+- ZD-365800: Fixed an issue where a snapshot taken from a scripts folder that was missing certain CREATE SCHEMA statements would fail to map objects correctly at comparison time for objects under those schemas.
+- ZD-365671: Fixed an issue where the scroll bars in SQL script views, such as the deployment script on the review page, could be too thin to see or use on Windows 11, and didn’t follow Windows’ scaling and scroll bar size.
+
+### New Features
+- ZD-367034: Fixed an issue where the new parser left inline table-valued functions written as RETURN ( WITH … ) out of scripts folders, so the functions and their dependencies were missing from comparisons and deployments.
+- Fixed an issue where the new parser would fail to parse SQL in scripts folders that used an IN subquery whose first term was bracketed, such as IN ((SELECT …) UNION SELECT …).
+- ZD-367287: Fixed an issue where the new parser mishandled subqueries with an extra pair of parentheses, such as EXISTS((SELECT …)).
+- ZD-366617: Fixed an issue where the new parser would fail to parse SQL in scripts folders that used a table hint without WITH before the table alias.
+- ZD-366325: Fixed an issue where registering a scripts folder with the new parser failed with “Script folder contains circular object references” when a view selected * from an object with the same name in another database.
+
+## 16.1.16.29775 — 10 November 2026
+
+### New Features
+- Support for JSON indexes introduced in SQL Server 2025, from live databases, scripts folders and snapshots.
+- ZD-364421, ZD-365495, ZD-366617: Fixed a variety of issues where the new parser would fail to parse or incorrectly parse SQL in scripts folders.
+
+### Bug Fixes
+- Fixed issues where the progress shown while registering and comparing databases could jump back to 0%, reach 100% too early, or update an excessive number of times.
+- Fixed an issue where registering a database failed with “Unrecognised securable class code” when it had permissions on a full text stoplist, database scoped credential or external language. Permissions on these securables aren’t compared or deployed.
+
+## 16.1.14.29695 — 22 October 2026
+
+### New Features
+- Fixed a crash where the new parser ran out of stack on a script containing a very long chain of UNION/EXCEPT/INTERSECT, AND/OR or other binary operators. Deeply nested SQL (parenthesised query expressions, subqueries, derived tables, BEGIN/END blocks) now reports the statement as one the parser could not model instead of terminating the process.
+- The new parser now supports more SELECT and DML syntax, including nested joins, CTEs before MERGE, xml methods as table sources, FOR XML/FOR JSON on nested set operations, GROUP BY extensions (ROLLUP, CUBE, GROUPING SETS) and additional built-in functions
+
+### Improvements
+- Reading indexes from databases with heavily partitioned indexes (especially clustered columnstore indexes) is now much faster, as the index query no longer returns a row for every combination of index column and partition
+
+## 16.1.13.29655 — 15 October 2026
+
+### New Features
+- Fixed an issue where adding a temporal period column without its matching period column generated an unrunnable script containing a bare HIDDEN clause
+
+## 16.1.12.29622 — 06 October 2026
+
+### Improvements
+- ZD-360661: Track unsaved project changes and prompt to save before closing when needed.
+
+## 16.1.11.29603 — 29 September 2026
+
+### Bug Fixes
+- ZD-362777: Fixed an issue where the project file would fail to load when schema names contained certain extended characters
+
+### New Features
+- Temporarily disabled new parser gradual rollout in the docker images due to nondeterminism issues
+
+## 16.1.8.29511 — 10 September 2026
+
+### Improvements
+- ZD-362227: A snapshot of the target is no longer written after a deployment unless you asked for one on the “Back up target before deployment” step.
+
+### Bug Fixes
+- ZD-362227: Fixed the deployment wizard defaulting target snapshots to Schema Compare for Oracle’s .onp file extension instead of .snp.
+- Fixed “Failed to acquire access token for ActiveDirectoryInteractive: Unable to load DLL ‘msalruntime’” error when connecting using multi-factor authentication
+
+### New Features
+- The new parser will now attempt to recover to the next statement inside of module (view, function, etc) bodies.
+
+## 16.1.7.29428 — 25 August 2026
+
+### Bug Fixes
+- ZD-361665: Fixed an issue where PolyBase external data sources using a SQL Server 2019+ generic connector generated an invalid deployment script and showed a permanent false difference against scripts folders and snapshots
+
+### New Features
+- ZD-361618: Support for the NULL ON NULL / ABSENT ON NULL clause in the JSON_ARRAY function
+- We’re starting to roll out a new implementation of the SQL Compare TSQL parser. This new implementation has improved performance and should allow for more precise handling of unsupported syntax. We’ll start by rolling out to Frequent Updates users, then a small percentage of users on the default updates channel. As always, please contact support if you run into any issues.
+
+### Improvements
+- Made UI updates in the progress dialog more resilient when large amounts of progress is being reported
+
+## 16.1.6.29333 — 18 August 2026
+
+### Bug Fixes
+- ZD-362166: Fixed an issue where the USER_SID system function would incorrectly be escaped as an identifier
+- Fixed an issue where rebuilding a table to make it system-versioned temporal generated an unrunnable script when the target already had one of the two period columns as an ordinary column
+- ZD-362488: Fixed the deployment script header omitting the source control revision number when comparing SQL Source Control “Data Source” revisions
+
+### Improvements
+- ZD-361357: The number of progress events reported when performing column mappings has been capped. This prevents the UI being overwhelmed with events and hanging the application.
+
+## 16.1.5.29295 — 12 August 2026
+
+### Improvements
+- A column definition carrying a HIDDEN clause without GENERATED ALWAYS AS ROW START/END no longer causes the containing script file to fail to parse
+- CREATE FULLTEXT STOPLIST and ALTER FULLTEXT STOPLIST statements without a trailing semicolon no longer cause the containing script file to fail to parse
+- Improved error handling for CREATE COLUMN MASTER KEY, CREATE COLUMN ENCRYPTION KEY, CREATE AVAILABILITY GROUP and CREATE/ALTER EXTERNAL RESOURCE POOL statements found in script folders - they should now raise a parser error instead of being silently ignored
+
+### Bug Fixes
+- ZD-361518: Fixed an issue where rebuilding a table to make it system-versioned temporal generated an unrunnable script when the target already had PeriodStart/PeriodEnd columns with SYSTEM_VERSIONING off
+
+### New Features
+- Registering scripts folders containing ALTER TABLE … ADD COLUMN or ALTER COLUMN should now update the specified column as appropriate
+- Registering scripts folders containing ALTER TABLE … ADD INDEX should now model the relevant index
+
+## 16.1.3.29242 — 31 July 2026
+
+### Bug Fixes
+- ZD-360555: Fix ‘Data type not recognised’ error for JSON columns during table rebuilds
+- ZD-360534: Fixed an issue where creating a non-clustered index on a graph table causes an undeployable difference
+
+## 16.1.2.29188 — 23 July 2026
+
+### New Features
+- ZD-359333: Fixed a few places that could cause a NullReferenceException: permissions on securables that aren’t yet supported, on non-object securables whose name collides with a function, and on table-valued functions registered from a scripts folder.
+
+## 16.1.1.29148 — 14 July 2026
+
+### Bug Fixes
+- Fixed a NullReferenceException that could occur when comparing mappings for non-database sources such as backups, snapshots, or scripts folders
+- Fixed a NullReferenceException that could occur when navigating to the next/previous difference in the results grid
+
+## 16.1.0.29116 — 06 July 2026
+
+### Improvements
+- SQL Compare command line now stops if your project’s WHERE clauses might have unintended side effects when deploying static data. Use /AllowDangerousWhereClauses to suppress the error.
+
+---PRODUCT---
+# SQL Data Compare
+<!-- source: https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes -->
+<!-- fetched: 2026-12-02 | latest: 16.1.17.29858 (26 November 2026) -->
+
+## 16.1.17.29858 — 26 November 2026
+
+### Improvements
+- ZD-365086: INSERT statements with more than one row in the VALUES clause in scripts folder data files are now read in full. Previously only the first row was read and the rest were ignored.
+
+### Bug Fixes
+- ZD-366675: Fixed crash when comparing data of a table when indexes are ignored
+- ZD-365671: Fixed an issue where the scroll bars in SQL script views, such as the deployment script on the review page, could be too thin to see or use on Windows 11, and didn’t follow Windows’ scaling and scroll bar size.
+
+## 16.1.16.29775 — 10 November 2026
+
+### New Features
+- ZD-364421, ZD-365495, ZD-366617: Fixed a variety of issues where the new parser would fail to parse or incorrectly parse SQL in scripts folders.
+
+### Bug Fixes
+- Fixed issues where the progress shown while registering and comparing databases could jump back to 0%, reach 100% too early, or update an excessive number of times.
+
+## 16.1.14.29695 — 22 October 2026
+
+### Improvements
+- Reading indexes from databases with heavily partitioned indexes (especially clustered columnstore indexes) is now much faster, as the index query no longer returns a row for every combination of index column and partition
+
+## 16.1.12.29622 — 06 October 2026
+
+### Improvements
+- ZD-360661: Track unsaved project changes and prompt to save before closing when needed.
+
+## 16.1.11.29603 — 29 September 2026
+
+### Bug Fixes
+- ZD-362777: Fixed an issue where the project file would fail to load when schema names contained certain extended characters
+
+### New Features
+- Temporarily disabled new parser gradual rollout in the docker images due to nondeterminism issues
+
+## 16.1.8.29511 — 10 September 2026
+
+### Bug Fixes
+- Fixed “Failed to acquire access token for ActiveDirectoryInteractive: Unable to load DLL ‘msalruntime’” error when connecting using multi-factor authentication
+
+## 16.1.7.29428 — 25 August 2026
+
+### Improvements
+- Made UI updates in the progress dialog more resilient when large amounts of progress is being reported
+
+### New Features
+- We’re starting to roll out a new implementation of the SQL Compare TSQL parser. This new implementation has improved performance and should allow for more precise handling of unsupported syntax. We’ll start by rolling out to Frequent Updates users, then a small percentage of users on the default updates channel. As always, please contact support if you run into any issues.
+
+## 16.1.6.29333 — 18 August 2026
+
+### Improvements
+- ZD-361357: The number of progress events reported when performing column mappings has been capped. This prevents the UI being overwhelmed with events and hanging the application.
+
+### Bug Fixes
+- ZD-362488: Fixed the deployment script header omitting the source control revision number when comparing SQL Source Control “Data Source” revisions
+
+## 16.1.5.29295 — 12 August 2026
+
+### Bug Fixes
+- ZD-360534: Fixed “FieldMapping not valid for MatchingMappings” error when comparing databases containing AS EDGE or AS NODE graph tables with no primary key
+
+## 16.1.3.29242 — 31 July 2026
+
+### Improvements
+- ZD-360661: WHERE clause validation no longer warns about valid T-SQL such as NOT LIKE, EXISTS and subqueries
+
+## 16.1.0.29116 — 06 July 2026
+
+### Improvements
+- SQL Data Compare command line now stops if your project’s WHERE clauses might have unintended side effects. Please pass /AllowDangerousWhereClauses as an option to compare anyway

@@ -15,13 +15,63 @@ export const PRODUCTS_DEF = [
   { id:'monitor',        name:'Redgate Monitor',   urls:['https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html'] },
   { id:'flyway-insights', name:'Flyway Insights', urls:['https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights'] },
   { id:'clone',          name:'SQL Clone',         urls:['https://documentation.red-gate.com/clone/release-notes-and-other-versions/sql-clone-5-release-notes'] },
-  { id:'sqlprompt',      name:'SQL Prompt',        urls:['https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes'] },
-  { id:'sqlcmp',         name:'SQL Compare',       urls:['https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes'] },
-  { id:'sqldcmp',        name:'SQL Data Compare',  urls:['https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-0-release-notes'] },
+  { id:'sqlprompt',      name:'SQL Prompt',        urls:['https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes','https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-4-release-notes','https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes'],
+    indexUrl:'https://documentation.red-gate.com/sp/release-notes-and-other-versions', urlPattern:/\/sp\/release-notes-and-other-versions\/sql-prompt-\d+-\d+-release-notes$/ },
+  { id:'sqlcmp',         name:'SQL Compare',       urls:['https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes','https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes'],
+    indexUrl:'https://documentation.red-gate.com/sc/release-notes-and-other-versions', urlPattern:/\/sc\/release-notes-and-other-versions\/sql-compare-\d+-\d+-release-notes$/ },
+  { id:'sqldcmp',        name:'SQL Data Compare',  urls:['https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes','https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-0-release-notes'],
+    indexUrl:'https://documentation.red-gate.com/sdc/release-notes-and-other-versions', urlPattern:/\/sdc\/release-notes-and-other-versions\/sql-data-compare-\d+-\d+-release-notes$/ },
 ];
 
 const URL_TO_PRODUCT = {};
 PRODUCTS_DEF.forEach(p => p.urls.forEach(u => { URL_TO_PRODUCT[u] = p.id; }));
+export function productForUrl(url) {
+  return URL_TO_PRODUCT[url] || PRODUCTS_DEF.find(p => p.urlPattern && p.urlPattern.test(url))?.id;
+}
+
+/**
+ * Some products publish one release-notes page per minor version (SQL Prompt 11.5, SQL Compare 16.1 …).
+ * Read the product's index page, find any page matching urlPattern that we don't track yet, and add it.
+ * New pages get an empty block in release_notes.md; runCheck fills it from the live page.
+ */
+async function discoverUrls(product, { silent = false } = {}) {
+  if (!product.indexUrl || !product.urlPattern) return [];
+  // The version list lives in the docs sidebar, which fetchUrl() strips — so fetch the index page unfiltered.
+  const raw = await fetchIndexPage(product.indexUrl);
+  const found = new Set();
+  for (const m of raw.matchAll(/https?:\/\/documentation\.red-gate\.com\/[^\s)"'<>\]]+/g)) {
+    const u = m[0].replace(/[#?].*$/, '').replace(/\/$/, '');
+    if (product.urlPattern.test(u)) found.add(u);
+  }
+  const added = [];
+  for (const u of found) {
+    if (product.urls.includes(u)) continue;
+    product.urls.unshift(u);
+    URL_TO_PRODUCT[u] = product.id;
+    added.push(u);
+  }
+  if (added.length && !silent) console.log(`  [discover] ${product.name}: ${added.map(u => u.split('/').pop()).join(', ')}`);
+  return added;
+}
+
+async function fetchIndexPage(url) {
+  const attempts = [
+    async () => { const r = await fetch(`https://r.jina.ai/${url}`, { headers: { 'Accept': 'text/plain', 'X-Return-Format': 'markdown', 'X-No-Cache': 'true' }, signal: AbortSignal.timeout(30000) }); if (r.ok) { const t = await r.text(); if (t && t.length > 200) return t; } throw new Error('jina failed'); },
+    async () => { const r = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(20000) }); if (r.ok) { const j = await r.json(); if (j?.contents && j.contents.length > 200) return j.contents; } throw new Error('allorigins failed'); },
+  ];
+  let last;
+  for (const fn of attempts) { try { return await fn(); } catch (e) { last = e; } }
+  throw last;
+}
+
+/** Append an empty block for a URL that has none yet. Returns true when a block was created. */
+function ensureBlock(url, productName) {
+  const content = fs.readFileSync(RN_FILE, 'utf8');
+  if (content.includes(`<!-- source: ${url} -->`)) return false;
+  fs.writeFileSync(RN_FILE,
+    content.replace(/\s*$/, '') + `\n\n---PRODUCT---\n# ${productName}\n<!-- source: ${url} -->\n<!-- fetched: never | latest: pending -->\n\n## 0.0 — placeholder\n`, 'utf8');
+  return true;
+}
 
 const JINA_HEADERS = {
   'Accept': 'text/plain',
@@ -128,8 +178,15 @@ function dateHeadingsToVersions(text) {
   }).join('\n');
 }
 
+// Version headings can carry installer download links ("## [11.5.9](https://…) - Released on … ([Installer](https://…))"),
+// which makes them look too long to be a version heading. Keep the link text, drop the URLs.
+function stripHeadingLinks(text) {
+  return text.replace(/^(#{1,6}\s.*)$/gm, h => h.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'));
+}
+
 export function parseReleaseNotes(text, productId, sourceUrl) {
   if (productId === 'flyway-insights') text = dateHeadingsToVersions(text);
+  text = stripHeadingLinks(text);
   const lines = text.split('\n'), result = [], seen = new Set();
   let cur = null, curSec = '';
   for (let i = 0; i < lines.length; i++) {
@@ -284,7 +341,7 @@ export function parseReleaseNotesFile() {
   for (const block of blocks) {
     const sm = block.match(/<!--\s*source:\s*(https?:\/\/[^\s>]+)/);
     if (!sm) continue;
-    const url = sm[1].trim(), pid = URL_TO_PRODUCT[url];
+    const url = sm[1].trim(), pid = productForUrl(url);
     if (!pid) continue;
     result[url] = { productId: pid, releases: parseReleaseNotes(block, pid, url) };
   }
@@ -443,11 +500,21 @@ export async function runCheck({ silent = false } = {}) {
   let totalNew  = 0;
 
   for (const product of PRODUCTS_DEF) {
-    for (const url of product.urls) {
+    try { await discoverUrls(product, { silent }); }
+    catch (e) { if (!silent) console.log(`  [discover] ${product.name}: ${e.message}`); }
+    for (const url of [...product.urls]) {
       if (!silent) process.stdout.write(`  ${product.name} (${url.split('/').pop()}) … `);
       try {
+        const isNew    = ensureBlock(url, product.name);
         const raw      = await fetchUrl(url);
         const liveRels = parseReleaseNotes(raw, product.id, url);
+        if (isNew) {
+          // Brand-new page: replace the placeholder with everything on it.
+          if (liveRels.length) { replaceBlock(url, liveRels); totalNew += liveRels.length; }
+          if (!silent) console.log(liveRels.length ? `✓ new page, ${liveRels.length} releases` : 'new page, no releases parsed');
+          results.push({ product: product.name, url, newVersions: liveRels.map(r => r.version) });
+          continue;
+        }
         // Compare against ALL version headings in the file — not just the parser-capped subset
         const known    = knownVersionsFromFile(url);
         const newRels  = liveRels.filter(r => !known.has(r.version));
