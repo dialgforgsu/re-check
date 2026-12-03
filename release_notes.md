@@ -5,9 +5,17 @@
 ---PRODUCT---
 # Flyway Desktop
 <!-- source: https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html -->
-<!-- fetched: 2026-12-02 | latest: 9.12.1 (02 December 2026) -->
+<!-- fetched: 2026-12-03 | latest: 9.12.2 (03 December 2026) -->
 
 #
+## 9.12.2 — 03 December 2026
+
+### New Features
+- Publishing results to Flyway Insights now uses your Flyway Desktop sign-in, so you no longer need to add an email and personal access token to ‘flyway.toml’
+
+### Improvements
+- You’ll need to sign in to Flyway Desktop again, once, after upgrading to this version or later. This is because of a change to how Flyway Desktop signs in, needed to improve how it works with Flyway Insights
+
 ## 9.12.1 — 02 December 2026
 
 ### Improvements
@@ -10096,7 +10104,15 @@ arch 2025
 ---PRODUCT---
 # Flyway Insights
 <!-- source: https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights -->
-<!-- fetched: 2026-12-02 | latest: 2026.12.01 (1 December 2026) -->
+<!-- fetched: 2026-12-03 | latest: 2026.12.03 (3 December 2026) -->
+
+## 2026.12.03 — 3 December 2026
+
+### New Features
+- See what’s changed in Flyway Insights from the What’s new button in the top bar
+
+### Improvements
+- Most sample pipelines now start healthy
 
 ## 2026.12.01 — 1 December 2026
 

@@ -7,6 +7,20 @@
     <language>en</language>
     <atom:link href="https://dialgforgsu.github.io/re-check/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Flyway Desktop 9.12.2 — 03 December 2026</title>
+    <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
+    <guid isPermaLink="false">flyway-desktop:9.12.2:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
+    <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>Publishing results to Flyway Insights now uses your Flyway Desktop sign-in, so you no longer need to add an email and personal access token to ‘flyway.toml’</li></ul><b>Improvements</b><ul><li>You’ll need to sign in to Flyway Desktop again, once, after upgrading to this version or later. This is because of a change to how Flyway Desktop signs in, needed to improve how it works with Flyway Insights</li></ul>]]></description>
+  </item>
+  <item>
+    <title>Flyway Insights 2026.12.03 — 3 December 2026</title>
+    <link>https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights</link>
+    <guid isPermaLink="false">flyway-insights:2026.12.03:https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights</guid>
+    <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>See what’s changed in Flyway Insights from the What’s new button in the top bar</li></ul><b>Improvements</b><ul><li>Most sample pipelines now start healthy</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway Desktop 9.12.1 — 02 December 2026</title>
     <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
     <guid isPermaLink="false">flyway-desktop:9.12.1:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
@@ -1391,20 +1405,6 @@
     <guid isPermaLink="false">flyway-cli:12.3.0:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
     <pubDate>Tue, 31 Mar 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Breaking Changes</b><ul><li>Added a new rule: RG22 - Ensure the same table is not created and then dropped or vice versa in the same script</li></ul><b>New Features</b><ul><li>Flyway includes SQLite support in Native Connectors mode</li><li>Added additional properties to json output of check code: &quot;engine&quot;, &quot;file_pos&quot;, &quot;file_pos_end&quot; and (optional) &quot;fixes&quot;.</li></ul><b>Bug Fixes</b><ul><li>Fix RG18 and RG19 handling of bracketed identifiers</li></ul><b>Improvements</b><ul><li>Upgraded RgCompare.Cli from 1.52.1.3430 to 1.52.3.3436</li></ul>]]></description>
-  </item>
-  <item>
-    <title>SQL Compare 16.0.10.28672 — 31 March 2026</title>
-    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes</link>
-    <guid isPermaLink="false">sqlcmp:16.0.10.28672:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes</guid>
-    <pubDate>Tue, 31 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Support for ORDER clause on clustered and non-clustered columnstore indexes</li></ul>]]></description>
-  </item>
-  <item>
-    <title>SQL Prompt 11.3.9.22706 — 30 March 2026</title>
-    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</link>
-    <guid isPermaLink="false">sqlprompt:11.3.9.22706:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</guid>
-    <pubDate>Mon, 30 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed Index was outside the bounds error when expanding stored procedures.</li><li>Fixed duplicate entries in the Registered Servers and Object Explorer context menus for Tab Color.</li></ul>]]></description>
   </item>
   </channel>
 </rss>
