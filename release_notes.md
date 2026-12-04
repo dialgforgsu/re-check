@@ -5,9 +5,19 @@
 ---PRODUCT---
 # Flyway Desktop
 <!-- source: https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html -->
-<!-- fetched: 2026-12-03 | latest: 9.12.2 (03 December 2026) -->
+<!-- fetched: 2026-12-04 | latest: 9.12.3 (04 December 2026) -->
 
 #
+## 9.12.3 — 04 December 2026
+
+### Improvements
+- Choosing ‘Microsoft Entra ID Default’ authentication in the connection dialog and environment editor now explains that you need to run az login first, with a link to setup docs
+- Connecting with ‘Microsoft Entra ID Universal with MFA’ in the connection dialog and environment editor now explains that it needs an app registration, links to a setup guide and shows the expected format of the Tenant ID and Client ID
+
+### Bug Fixes
+- Fixed an issue where code review ran, and failed with an error, in Flyway Desktop on Teams licences although it is an Enterprise feature
+- Fixed an issue where application updates on MacOS might not install after quitting application
+
 ## 9.12.2 — 03 December 2026
 
 ### New Features

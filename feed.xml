@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://dialgforgsu.github.io/re-check/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Flyway Desktop 9.12.3 — 04 December 2026</title>
+    <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
+    <guid isPermaLink="false">flyway-desktop:9.12.3:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
+    <pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>Choosing ‘Microsoft Entra ID Default’ authentication in the connection dialog and environment editor now explains that you need to run az login first, with a link to setup docs</li><li>Connecting with ‘Microsoft Entra ID Universal with MFA’ in the connection dialog and environment editor now explains that it needs an app registration, links to a setup guide and shows the expected format of the Tenant ID and Client ID</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where code review ran, and failed with an error, in Flyway Desktop on Teams licences although it is an Enterprise feature</li><li>Fixed an issue where application updates on MacOS might not install after quitting application</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway Desktop 9.12.2 — 03 December 2026</title>
     <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
     <guid isPermaLink="false">flyway-desktop:9.12.2:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
@@ -1398,13 +1405,6 @@
     <guid isPermaLink="false">sqlprompt:11.3.10.22862:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</guid>
     <pubDate>Fri, 03 Apr 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed compatibility issues with SSMS 22.5</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway CLI 12.3.0 — 31 March 2026</title>
-    <link>https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</link>
-    <guid isPermaLink="false">flyway-cli:12.3.0:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
-    <pubDate>Tue, 31 Mar 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Breaking Changes</b><ul><li>Added a new rule: RG22 - Ensure the same table is not created and then dropped or vice versa in the same script</li></ul><b>New Features</b><ul><li>Flyway includes SQLite support in Native Connectors mode</li><li>Added additional properties to json output of check code: &quot;engine&quot;, &quot;file_pos&quot;, &quot;file_pos_end&quot; and (optional) &quot;fixes&quot;.</li></ul><b>Bug Fixes</b><ul><li>Fix RG18 and RG19 handling of bracketed identifiers</li></ul><b>Improvements</b><ul><li>Upgraded RgCompare.Cli from 1.52.1.3430 to 1.52.3.3436</li></ul>]]></description>
   </item>
   </channel>
 </rss>
