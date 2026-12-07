@@ -10114,7 +10114,12 @@ arch 2025
 ---PRODUCT---
 # Flyway Insights
 <!-- source: https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights -->
-<!-- fetched: 2026-12-03 | latest: 2026.12.03 (3 December 2026) -->
+<!-- fetched: 2026-12-07 | latest: 2026.12.07 (7 December 2026) -->
+
+## 2026.12.07 — 7 December 2026
+
+### Improvements
+- Pick your database to see its baseline scripts, each with a Copy button
 
 ## 2026.12.03 — 3 December 2026
 

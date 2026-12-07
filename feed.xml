@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://dialgforgsu.github.io/re-check/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Flyway Insights 2026.12.07 — 7 December 2026</title>
+    <link>https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights</link>
+    <guid isPermaLink="false">flyway-insights:2026.12.07:https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights</guid>
+    <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>Pick your database to see its baseline scripts, each with a Copy button</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway Desktop 9.12.3 — 04 December 2026</title>
     <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
     <guid isPermaLink="false">flyway-desktop:9.12.3:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
@@ -1398,13 +1405,6 @@
     <guid isPermaLink="false">flyway-desktop:9.2.3:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
     <pubDate>Tue, 07 Apr 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>New Features</b><ul><li>Added new Oracle option ‘IncludePermissionsUserCheck’ to script a condition around GRANTs and REVOKEs to ensure that these statements are skipped if the grantee/revokee is the user running the deployment script.</li><li>Fixed an issue where repeatable scripts would add erroneous blank options to dropdowns in the Automated Deployment page</li></ul><b>Improvements</b><ul><li>Projects created with a previous version of Flyway that contain deprecated configuration fields can now be automatically upgraded when opened</li></ul><b>Bug Fixes</b><ul><li>Fixed issue in the sample project where erroneous UI would block access to the generate migrations tab</li><li>Fixed an issue where the Version control sidebar wouldn’t always refresh the file list after pulling changes</li><li>Fixed an issue where the push tab’s ‘Available to push’ list would not clear after a successful push</li><li>Fixed an issue where the tour in the sample project would be unable to progress</li></ul>]]></description>
-  </item>
-  <item>
-    <title>SQL Prompt 11.3.10.22862 — 03 April 2026</title>
-    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</link>
-    <guid isPermaLink="false">sqlprompt:11.3.10.22862:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-3-release-notes</guid>
-    <pubDate>Fri, 03 Apr 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed compatibility issues with SSMS 22.5</li></ul>]]></description>
   </item>
   </channel>
 </rss>
