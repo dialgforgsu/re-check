@@ -5,9 +5,14 @@
 ---PRODUCT---
 # Flyway Desktop
 <!-- source: https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html -->
-<!-- fetched: 2026-12-04 | latest: 9.12.3 (04 December 2026) -->
+<!-- fetched: 2026-12-08 | latest: 9.12.4 (08 December 2026) -->
 
 #
+## 9.12.4 — 08 December 2026
+
+### New Features
+- The database type list on the New project page now shows SQL Server, Fabric SQL Database, Oracle and PostgreSQL first, with their logos, followed by the other databases in alphabetical order
+
 ## 9.12.3 — 04 December 2026
 
 ### Improvements
@@ -10581,7 +10586,12 @@ arch 2025
 ---PRODUCT---
 # SQL Compare
 <!-- source: https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes -->
-<!-- fetched: 2026-12-02 | latest: 16.1.18.29891 (01 December 2026) -->
+<!-- fetched: 2026-12-08 | latest: 16.1.19.29922 (08 December 2026) -->
+
+## 16.1.19.29922 — 08 December 2026
+
+### Bug Fixes
+- ZD-368149: Fixed an issue where comparing from a scripts folder failed after changing the owner mappings, when a table or table type in the scripts folder had a column with a default constraint.
 
 ## 16.1.18.29891 — 01 December 2026
 
