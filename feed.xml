@@ -7,6 +7,34 @@
     <language>en</language>
     <atom:link href="https://dialgforgsu.github.io/re-check/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Flyway Desktop 9.12.5 — 10 December 2026</title>
+    <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
+    <guid isPermaLink="false">flyway-desktop:9.12.5:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
+    <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Breaking Changes</b><ul><li>Fixed an issue where Oracle projects showed both a code review issue and a compare warning for a dropped table</li></ul>]]></description>
+  </item>
+  <item>
+    <title>Redgate Monitor 14.44.0 — December 10, 2026</title>
+    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
+    <guid isPermaLink="false">monitor:14.44.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
+    <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>The Blocking process alert now also covers PostgreSQL sessions and prepared transactions. PostgreSQL instances inherit the Blocking process settings of All servers and of their group, so if you turned the alert off there, it is also off for PostgreSQL. Settings that you made for a single SQL Server instance do not apply to PostgreSQL.</li><li>The Blocking process alert can now measure how long a process has been blocking other processes, instead of the total time that all the other processes are blocked. On the alert configuration page, select Use elapsed blocking time.</li><li>Enterprise edition - Configuration compliance templates now hold both server checks and database checks, and have one score. CIS benchmarks are now one template each for SQL Server 2016, 2017, 2019, 2022 and 2025. A template's server selection now also sets which databases its database checks apply to.</li><li>The UseElapsedBlockingTime setting for the Blocking process alert is now available in the PowerShell module.</li></ul><b>New Features</b><ul><li>Redgate Assistant now has context of what you are viewing on the server overview page, for every supported database platform.</li><li>Fixed an issue in SaaS where you could not add an Azure Database for PostgreSQL or MySQL flexible server that uses Microsoft Entra service principal authentication.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where the alert settings REST API returned a server error, instead of a bad request, when it was asked for the deprecated SQL Server deadlock alert type.</li><li>Fixed an issue where some PostgreSQL query plans would not show against the correct query.</li><li>Fixed an issue where the history of a top query with many actual plans failed to load, with an error that the base monitor could not be reached.</li><li>Fixed an issue where PostgreSQL tracked queries stored their query hash without its first byte, so a purged query on the Tracked queries tab showed the wrong hash. Queries tracked before this fix still show the short hash.</li><li>Fixed an issue where Amazon RDS for SQL Server instances with a case-sensitive server collation did not report their registry properties, such as the audit level and the number of error log files.</li><li>Fixed an issue where the details of a Blocking process alert could show a blocking duration of 00:00:00, a negative elapsed blocking time, or &quot;Unknown&quot; for the number of blocked processes.</li><li>Fixed an issue where the History tab of a top query showed no error when actual plans failed to load for the Estimates and actuals drift chart.</li><li>Fixed an issue where the PostgreSQL feedback banner on the server overview stopped the pinned activity graph from staying visible when you scrolled.</li><li>Fixed an issue where the ServiceNow notification failure banner showed incorrectly after ServiceNow accepted the notification, or after ServiceNow notifications were disabled.</li><li>Fixed an issue where the Oracle Number of blocked user sessions and Number of blocked background sessions metrics always showed 0.</li><li>Fixed an issue where the For longer than box on the alert settings page showed the duration of another severity after you switched between multiple and single alert thresholds.</li><li>Oracle wait class percentages were understated and included background waits. They now show each class as a share of DB time, so most classes show larger values. Because of this fix, the Oracle Top waits tab may show a one-off spike.</li></ul>]]></description>
+  </item>
+  <item>
+    <title>Flyway Insights 2026.12.10 — 10 December 2026</title>
+    <link>https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights</link>
+    <guid isPermaLink="false">flyway-insights:2026.12.10:https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights</guid>
+    <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>See undos in an environment’s history</li><li>Environment versions take undos into account</li><li>ROI calls time to restore “mean time to recovery”, matching the Deployment metrics page</li><li>Drift reports list every drifted object, even when two share a schema and name, such as an Oracle package and its package body</li><li>Update my numbers now says which figures are wrong instead of saving them</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Prompt 11.5.10.28643 — 09 December 2026</title>
+    <link>https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</link>
+    <guid isPermaLink="false">sqlprompt:11.5.10.28643:https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes</guid>
+    <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed wrong formatting for AT keyword after parenthesis.</li><li>Fixed incorrect suggestions when using scalar built-in functions in Synapse Dedicated SQL Pools.</li><li>Fixed an issue where the Qualify object names was not applied to PIVOT column references.</li><li>Fixed an issue where meta data failed to load when working with cross tenant azure sql connections in single SSMS instance.</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway Desktop 9.12.4 — 08 December 2026</title>
     <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
     <guid isPermaLink="false">flyway-desktop:9.12.4:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
@@ -1377,34 +1405,6 @@
     <guid isPermaLink="false">flyway-desktop:9.3.1:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
     <pubDate>Fri, 10 Apr 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>Improvements</b><ul><li>Rearranged options on the Automated Deployment page to emphasise their position in the heirarchy</li></ul><b>Bug Fixes</b><ul><li>Fix dialect mapping for postgres to ensure code review can run successfully in postgres projects</li><li>Fixed issue with layout of Automated Deployment page at small screen sizes</li><li>Fixed an issue with code review warnings where out of date noqa warnings would persist in the issue view</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway Desktop 9.3.0 — 09 April 2026</title>
-    <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
-    <guid isPermaLink="false">flyway-desktop:9.3.0:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
-    <pubDate>Thu, 09 Apr 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed issue where upgrading projects with obsolete configurations would cause migrations tab to disappear</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Redgate Monitor 14.14.0 — April 9, 2026</title>
-    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
-    <guid isPermaLink="false">monitor:14.14.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
-    <pubDate>Thu, 09 Apr 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Added ability to see subscription details of Azure virtual machines on virtual machine page.</li><li>Enterprise edition - New alert type for SQL Audit file rollovers is now available. This alert is raised when all SQL Audit files rollover within a single sampling interval, indicating that some audit events may have been missed.</li><li>Custom metric alert detail text (from the secondary query) is now included in script notification $AlertData.AlertDetailText and webhook notification payloads. Users with existing scripts or webhook consumers that parse the JSON payload may need to update them to handle the new AlertDetailText field.</li><li>Enterprise edition - SQL Audit now supports all action types that belong to the SERVERROLEMEMBERCHANGEGROUP and DATABASEROLEMEMBERCHANGEGROUP.</li><li>Added a composite index to query plans and related data to improve the performance of purge operations when using a TimescaleDB repository with Monitor. As a result, database migration during upgrade may take longer than usual.</li><li>Added support for private keys as an alternative to client secret authentication in OIDC authorization code flow.</li><li>Added support for strict encryption when connecting to SQL Server instances.</li></ul><b>Improvements</b><ul><li>Custom metrics can now be configured on Oracle instances.</li><li>Query compare is now available for PostgreSQL Top queries.</li><li>The script notification section of the Notification settings page has configuration for selecting the execution method of the scripts.</li><li>Showing details of a Postgres top query from the alert details page no longer causes the top queries tab to show blank.</li><li>Improved performance and reduced CPU overhead when parsing large .xel files. This optimization is available via the UseTempTableForXeParsing feature flag.</li><li>Amazon RDS PostgreSQL log sampling will no longer fail when the log_fdw extension version is outdated.</li><li>Repeatedly unavailable monitored entities will no longer erroneously show as &quot;Connecting&quot; or &quot;Connected&quot;. This reverts an improvement made in 14.13.0 to reduce connection attempts to monitored entities when previous connections have failed.</li><li>AI analysis share menu button is now a copy button.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where Azure Elastic Job schedule monitoring could fail if the schedule interval type was returned in an unexpected case (e.g., &quot;minutes&quot; instead of &quot;Minutes&quot;).</li><li>Fixed an issue where the Alert Suppression Window Health group could show up in the wrong part on the Global Overview page.</li><li>Fixed an issue where the PostgreSQL Top queries and Tracked queries tables no longer have their recommendation button be after the kebab menu button.</li><li>Fixed an issue where the Fragmented indexes alert for a read-only database could not be ended.</li><li>Fixed an issue where the Integrity Check alert for a read-only database could not be ended.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>SQL Compare 16.0.11.28694 — 08 April 2026</title>
-    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes</link>
-    <guid isPermaLink="false">sqlcmp:16.0.11.28694:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes</guid>
-    <pubDate>Wed, 08 Apr 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>Modernized engine progress tracking</li></ul><b>New Features</b><ul><li>ZD-352570: Fixed a case where PERIOD FROM SYSTEM TIME is added between an existing column and a new one</li></ul><b>Bug Fixes</b><ul><li>ZD-353428: Fixed an issue where function dependencies on tables might not be recognized correctly if a user-defined table type existed with the same name as the table.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>SQL Data Compare 16.0.11.28694 — 08 April 2026</title>
-    <link>https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-0-release-notes</link>
-    <guid isPermaLink="false">sqldcmp:16.0.11.28694:https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-0-release-notes</guid>
-    <pubDate>Wed, 08 Apr 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Improvements</b><ul><li>Modernized engine progress tracking</li></ul>]]></description>
   </item>
   </channel>
 </rss>

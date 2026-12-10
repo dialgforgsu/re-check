@@ -5,9 +5,14 @@
 ---PRODUCT---
 # Flyway Desktop
 <!-- source: https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html -->
-<!-- fetched: 2026-12-08 | latest: 9.12.4 (08 December 2026) -->
+<!-- fetched: 2026-12-10 | latest: 9.12.5 (10 December 2026) -->
 
 #
+## 9.12.5 — 10 December 2026
+
+### Breaking Changes
+- Fixed an issue where Oracle projects showed both a code review issue and a compare warning for a dropped table
+
 ## 9.12.4 — 08 December 2026
 
 ### New Features
@@ -2732,7 +2737,33 @@
 ---PRODUCT---
 # Redgate Monitor 14
 <!-- source: https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html -->
-<!-- fetched: 2026-12-02 | latest: 14.43.0 (December 2, 2026) -->
+<!-- fetched: 2026-12-10 | latest: 14.44.0 (December 10, 2026) -->
+## 14.44.0 — December 10, 2026
+
+### Improvements
+- The Blocking process alert now also covers PostgreSQL sessions and prepared transactions. PostgreSQL instances inherit the Blocking process settings of All servers and of their group, so if you turned the alert off there, it is also off for PostgreSQL. Settings that you made for a single SQL Server instance do not apply to PostgreSQL.
+- The Blocking process alert can now measure how long a process has been blocking other processes, instead of the total time that all the other processes are blocked. On the alert configuration page, select Use elapsed blocking time.
+- Enterprise edition - Configuration compliance templates now hold both server checks and database checks, and have one score. CIS benchmarks are now one template each for SQL Server 2016, 2017, 2019, 2022 and 2025. A template's server selection now also sets which databases its database checks apply to.
+- The UseElapsedBlockingTime setting for the Blocking process alert is now available in the PowerShell module.
+
+### New Features
+- Redgate Assistant now has context of what you are viewing on the server overview page, for every supported database platform.
+- Fixed an issue in SaaS where you could not add an Azure Database for PostgreSQL or MySQL flexible server that uses Microsoft Entra service principal authentication.
+
+### Bug Fixes
+- Fixed an issue where the alert settings REST API returned a server error, instead of a bad request, when it was asked for the deprecated SQL Server deadlock alert type.
+- Fixed an issue where some PostgreSQL query plans would not show against the correct query.
+- Fixed an issue where the history of a top query with many actual plans failed to load, with an error that the base monitor could not be reached.
+- Fixed an issue where PostgreSQL tracked queries stored their query hash without its first byte, so a purged query on the Tracked queries tab showed the wrong hash. Queries tracked before this fix still show the short hash.
+- Fixed an issue where Amazon RDS for SQL Server instances with a case-sensitive server collation did not report their registry properties, such as the audit level and the number of error log files.
+- Fixed an issue where the details of a Blocking process alert could show a blocking duration of 00:00:00, a negative elapsed blocking time, or "Unknown" for the number of blocked processes.
+- Fixed an issue where the History tab of a top query showed no error when actual plans failed to load for the Estimates and actuals drift chart.
+- Fixed an issue where the PostgreSQL feedback banner on the server overview stopped the pinned activity graph from staying visible when you scrolled.
+- Fixed an issue where the ServiceNow notification failure banner showed incorrectly after ServiceNow accepted the notification, or after ServiceNow notifications were disabled.
+- Fixed an issue where the Oracle Number of blocked user sessions and Number of blocked background sessions metrics always showed 0.
+- Fixed an issue where the For longer than box on the alert settings page showed the duration of another severity after you switched between multiple and single alert thresholds.
+- Oracle wait class percentages were understated and included background waits. They now show each class as a share of DB time, so most classes show larger values. Because of this fix, the Oracle Top waits tab may show a one-off spike.
+
 ## 14.43.0 — December 2, 2026
 
 ### New Features
@@ -10119,7 +10150,16 @@ arch 2025
 ---PRODUCT---
 # Flyway Insights
 <!-- source: https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights -->
-<!-- fetched: 2026-12-07 | latest: 2026.12.07 (7 December 2026) -->
+<!-- fetched: 2026-12-10 | latest: 2026.12.10 (10 December 2026) -->
+
+## 2026.12.10 — 10 December 2026
+
+### Improvements
+- See undos in an environment’s history
+- Environment versions take undos into account
+- ROI calls time to restore “mean time to recovery”, matching the Deployment metrics page
+- Drift reports list every drifted object, even when two share a schema and name, such as an Oracle package and its package body
+- Update my numbers now says which figures are wrong instead of saving them
 
 ## 2026.12.07 — 7 December 2026
 
@@ -10412,7 +10452,15 @@ arch 2025
 ---PRODUCT---
 # SQL Prompt
 <!-- source: https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes -->
-<!-- fetched: 2026-12-02 | latest: 11.5.9.28464 (20 November 2026) -->
+<!-- fetched: 2026-12-10 | latest: 11.5.10.28643 (09 December 2026) -->
+
+## 11.5.10.28643 — 09 December 2026
+
+### Bug Fixes
+- Fixed wrong formatting for AT keyword after parenthesis.
+- Fixed incorrect suggestions when using scalar built-in functions in Synapse Dedicated SQL Pools.
+- Fixed an issue where the Qualify object names was not applied to PIVOT column references.
+- Fixed an issue where meta data failed to load when working with cross tenant azure sql connections in single SSMS instance.
 
 ## 11.5.9.28464 — 20 November 2026
 
