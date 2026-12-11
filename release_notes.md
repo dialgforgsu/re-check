@@ -530,7 +530,35 @@
 ---PRODUCT---
 # Flyway CLI
 <!-- source: https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html -->
-<!-- fetched: 2026-11-19 | latest: 13.13.0 (19 November 2026) -->
+<!-- fetched: 2026-12-11 | latest: 13.14.0 (10 December 2026) -->
+
+## 13.14.0 — 10 December 2026
+
+### Improvements
+- Flyway Insights now records repair results when publishResult is enabled
+- Flyway Insights now records undo results when publishResult is enabled
+- The Flyway Insights pipeline ID can now be set as publish.pipelineId
+- Flyway no longer ships with Azure Monitor libraries; telemetry is sent with a smaller built-in client
+- Migrations below the baseline that are skipped by shouldExecute are now shown as Below Baseline instead of Ignored, because they will never run
+- Publishing results to Flyway Insights (publishResult) now requires a Flyway Enterprise licence. Other editions show a warning and skip publishing
+- When both an email and a personal access token are configured, Flyway now uses them to publish results instead of the Flyway Desktop sign-in, so results are attributed to the configured account
+- Issue 4304 Databricks can now parse compute statistics for...
+- info, migrate and diff no longer fail with "Comparison method violates its general contract!" when many migrations below the baseline are skipped by shouldExecute
+- With native connectors, info now lists migrations in the same order as without them, so migrations above the target are no longer shown out of order
+- Upgraded io.netty:netty-bom from 4.2.20.Final to 4.2.21.Final
+- Upgraded io.projectreactor.netty:reactor-netty-http from 1.3.8 to 1.4.0
+- bump postgresql driver to 42.7.15
+- Upgraded RgCompare to 1.83.2.7278
+
+### New Features
+- The Maven and Gradle plugins no longer include flyway-proprietary. To keep using Enterprise features, add flyway-proprietary to the plugin's dependencies
+
+### Breaking Changes
+- CommandExtension.requiresFlywayInstance() has been removed, so plugins that override it must drop the override to compile
+
+### Bug Fixes
+- Update the Databricks JDBC driver to 3.4.6 and the Couchbase Java client to 3.13.1 to pick up fixes for known vulnerabilities in their bundled dependencies
+- Update the Nimbus OAuth 2.0 SDK to 11.39.1 and Nimbus JOSE+JWT to 10.11 to pick up fixes for known vulnerabilities in their bundled dependencies
 
 ## 13.13.0 — 19 November 2026
 
