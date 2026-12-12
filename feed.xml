@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://dialgforgsu.github.io/re-check/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Flyway Insights 2026.12.11 — 11 December 2026</title>
+    <link>https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights</link>
+    <guid isPermaLink="false">flyway-insights:2026.12.11:https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights</guid>
+    <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>Drift reports show drift by object type, and explain how to see object names, when Flyway was set not to share schema details</li></ul><b>Bug Fixes</b><ul><li>ROI prices failed deployments by downtime, mean time to recovery and the people fixing them</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway Desktop 9.12.5 — 10 December 2026</title>
     <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
     <guid isPermaLink="false">flyway-desktop:9.12.5:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
@@ -1398,13 +1405,6 @@
     <guid isPermaLink="false">monitor:14.15.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
     <pubDate>Thu, 16 Apr 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>New Features</b><ul><li>Added an option to various alert types allowing databases to be excluded by name. See 'What's New' for a list of relevant alert types.</li><li>Added ability to see cost details of Azure virtual machines on virtual machine page.</li><li>Enterprise edition - SQL Audit now supports all action types that belong to the SCHEMA_OBJECT_PERMISSION_CHANGE_GROUP, DATABASE_OBJECT_PERMISSION_CHANGE_GROUP, DATABASE_PERMISSION_CHANGE_GROUP, SERVER_OBJECT_PERMISSION_CHANGE_GROUP, SERVER_PERMISSION_CHANGE_GROUP, SCHEMA_OBJECT_OWNERSHIP_CHANGE_GROUP, DATABASE_OWNERSHIP_CHANGE_GROUP, DATABASE_OBJECT_OWNERSHIP_CHANGE_GROUP and SERVER_OBJECT_OWNERSHIP_CHANGE_GROUP.</li></ul><b>Improvements</b><ul><li>AI Alert analysis is now available for Long-running query, Deadlock and Blocking process alerts.</li><li>Enterprise Edition - Messages on the Security pages can now be dismissed.</li><li>Limited the time window for which we sample Oracle log entries to 24 hours.</li><li>Postgres users will now see a banner inviting them to participate in a research call.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where custom metric collection against databases on Always On Availability Group secondary replicas (or other temporarily unavailable databases) could produce collection errors instead of returning null samples.</li><li>Fixed an issue where compliance data was not loading on the configuration compliance pages.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway CLI 12.4.0 — 14 April 2026</title>
-    <link>https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</link>
-    <guid isPermaLink="false">flyway-cli:12.4.0:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
-    <pubDate>Tue, 14 Apr 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Added a new rule: RG23 - Configurable forbidden alias names</li><li>Add a &quot;checksumIncludeReferencedScripts&quot; parameter under &quot;Oracle&quot; namespace to control whether referenced scripts are included in checksum calculation</li><li>Issue 4223 Support the Gradle configuration cache in flyway-gradle-plugin</li></ul><b>Bug Fixes</b><ul><li>Fix NullPointerException when comparison engine returns null collection fields</li><li>in json output of check code, &quot;file_pos&quot;, &quot;file_pos_end&quot; properties will now adjust for windows line endings present in scripts. Suggested fix content will now attempt to match the line endings used by the script.</li><li>Fix a bug where the &quot;validate&quot; operation may cause a &quot;NullPointerException&quot;</li><li>Issue 4221 Fixed Snowflake connectivity failure after JDBC driver update when PUBLIC schema does not exist</li><li>fix CLI scoped namespace resolution when nested parameters are not immediately after their flag</li><li>Fixed incorrect file position returned in code review json for some types of sql fluff insertion fixes</li></ul><b>Improvements</b><ul><li>Upgraded RgCompare.Cli from 1.52.3.3436 to 1.52.6.3589</li></ul>]]></description>
   </item>
   </channel>
 </rss>

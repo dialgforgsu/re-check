@@ -10178,7 +10178,15 @@ arch 2025
 ---PRODUCT---
 # Flyway Insights
 <!-- source: https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights -->
-<!-- fetched: 2026-12-10 | latest: 2026.12.10 (10 December 2026) -->
+<!-- fetched: 2026-12-12 | latest: 2026.12.11 (11 December 2026) -->
+
+## 2026.12.11 — 11 December 2026
+
+### Improvements
+- Drift reports show drift by object type, and explain how to see object names, when Flyway was set not to share schema details
+
+### Bug Fixes
+- ROI prices failed deployments by downtime, mean time to recovery and the people fixing them
 
 ## 2026.12.10 — 10 December 2026
 
