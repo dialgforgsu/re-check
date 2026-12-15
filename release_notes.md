@@ -10178,7 +10178,13 @@ arch 2025
 ---PRODUCT---
 # Flyway Insights
 <!-- source: https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights -->
-<!-- fetched: 2026-12-12 | latest: 2026.12.11 (11 December 2026) -->
+<!-- fetched: 2026-12-15 | latest: 2026.12.14 (14 December 2026) -->
+
+## 2026.12.14 — 14 December 2026
+
+### Improvements
+- The deployments page now lists pipelines under environments
+- The ROI report tour shows every step
 
 ## 2026.12.11 — 11 December 2026
 

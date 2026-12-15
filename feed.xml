@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://dialgforgsu.github.io/re-check/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Flyway Insights 2026.12.14 — 14 December 2026</title>
+    <link>https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights</link>
+    <guid isPermaLink="false">flyway-insights:2026.12.14:https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights</guid>
+    <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>The deployments page now lists pipelines under environments</li><li>The ROI report tour shows every step</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway Insights 2026.12.11 — 11 December 2026</title>
     <link>https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights</link>
     <guid isPermaLink="false">flyway-insights:2026.12.11:https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights</guid>
@@ -1398,13 +1405,6 @@
     <guid isPermaLink="false">flyway-desktop:9.3.3:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
     <pubDate>Thu, 16 Apr 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>New Features</b><ul><li>Added an apply fix action to the code review panel for issues with a suggested fix.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Redgate Monitor 14.15.0 — April 16, 2026</title>
-    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
-    <guid isPermaLink="false">monitor:14.15.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
-    <pubDate>Thu, 16 Apr 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Added an option to various alert types allowing databases to be excluded by name. See 'What's New' for a list of relevant alert types.</li><li>Added ability to see cost details of Azure virtual machines on virtual machine page.</li><li>Enterprise edition - SQL Audit now supports all action types that belong to the SCHEMA_OBJECT_PERMISSION_CHANGE_GROUP, DATABASE_OBJECT_PERMISSION_CHANGE_GROUP, DATABASE_PERMISSION_CHANGE_GROUP, SERVER_OBJECT_PERMISSION_CHANGE_GROUP, SERVER_PERMISSION_CHANGE_GROUP, SCHEMA_OBJECT_OWNERSHIP_CHANGE_GROUP, DATABASE_OWNERSHIP_CHANGE_GROUP, DATABASE_OBJECT_OWNERSHIP_CHANGE_GROUP and SERVER_OBJECT_OWNERSHIP_CHANGE_GROUP.</li></ul><b>Improvements</b><ul><li>AI Alert analysis is now available for Long-running query, Deadlock and Blocking process alerts.</li><li>Enterprise Edition - Messages on the Security pages can now be dismissed.</li><li>Limited the time window for which we sample Oracle log entries to 24 hours.</li><li>Postgres users will now see a banner inviting them to participate in a research call.</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where custom metric collection against databases on Always On Availability Group secondary replicas (or other temporarily unavailable databases) could produce collection errors instead of returning null samples.</li><li>Fixed an issue where compliance data was not loading on the configuration compliance pages.</li></ul>]]></description>
   </item>
   </channel>
 </rss>
