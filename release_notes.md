@@ -530,7 +530,30 @@
 ---PRODUCT---
 # Flyway CLI
 <!-- source: https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html -->
-<!-- fetched: 2026-12-11 | latest: 13.14.0 (10 December 2026) -->
+<!-- fetched: 2026-12-16 | latest: 13.15.0 (16 December 2026) -->
+
+## 13.15.0 — 16 December 2026
+
+### Improvements
+- check -drift can check every environment in an environment group (Preview)
+- deploy can deploy to every environment in an environment group (Preview)
+- info can show every environment in an environment group (Preview)
+- migrate can migrate every environment in an environment group (Preview)
+- The check -code JSON output now lists the rules that passed in passedRules
+- Events published to Flyway Insights now include the installedBy setting, so Insights can show who ran each operation
+- Native Connectors mode for Cassandra is now generally available, so Flyway no longer shows a preview warning when you connect
+- Upgraded RgCompare to 1.83.3.7339
+
+### New Features
+- Flyway now supports environment groups, so you can run a command against several environments at once (Preview)
+- New publish.includeSchemaDetails setting publishes drift results to Flyway Insights without object names or definitions when set to false
+- The new aggregate command combines the drift and migrate reports of an environment group into one report, showing which drift and migrations the environments share (Preview)
+- The new aggregationBucket setting sets the folder where each environment in a group run writes its report (Preview)
+- The new check -risk flag uses an AI model to assess the risk of your pending migrations before you deploy them, and reports it in a new Risk report tab in the check report (Preview)
+- The new riskMetadata command collects catalog metadata, such as approximate table sizes, into a file that check -risk uses to judge the impact on your real database (Preview)
+
+### Bug Fixes
+- Upgraded Netty to 4.2.22.Final to address a vulnerability in its HTTP/3 codec
 
 ## 13.14.0 — 10 December 2026
 
@@ -2765,7 +2788,45 @@
 ---PRODUCT---
 # Redgate Monitor 14
 <!-- source: https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html -->
-<!-- fetched: 2026-12-10 | latest: 14.44.0 (December 10, 2026) -->
+<!-- fetched: 2026-12-16 | latest: 14.45.0 (December 16, 2026) -->
+## 14.45.0 — December 16, 2026
+
+### Security Fixes
+- CVE-2026-128145 Updated .NET components to address a reported denial of service vulnerability that does not affect Redgate Monitor.
+
+### New Features
+- Redgate Monitor now logs in to new Active Directory domains with Kerberos only, which checks that Redgate Monitor talks to the real domain controller. Existing domains keep their login method after the upgrade. On Configuration > Monitored Identity and Access Management (IAM), Redgate Monitor tests a Kerberos-only login for each existing domain. When a domain's test passes, an administrator can switch that domain to Kerberos only. Kerberos needs port 88 open to a domain controller and a clock within 5 minutes of the domain controller's clock. It also needs the domain's DNS name and a username in the form user@domain or DOMAIN\user.
+- Fixed an issue where the Alert summary tile on the new reports page, and its PDF, could leave out an alert type that has a high total across more than one Base Monitor.
+- Fixed an issue where the Fastest filling disks tile on the new Reports page showed more than five disks, not sorted by days left, when you have more than one Base Monitor.
+- Fixed an issue where the Fastest filling disks tooltip on the new Reports page incorrectly labeled used space as free space.
+- The Alert summary tile on the new Reports page now shows the highest severity for an alert type that has different severities on more than one Base Monitor, and now lists severities from High to Low.
+- Active Directory (via LDAP) groups in Users and permissions are now stored as domain\group. When adding a group without a domain you will now be prompted to pick the desired groups if the group exists in multiple domains. After the first Active Directory sign-in following the upgrade, Redgate Monitor rewrites existing groups in this form, please check that this list matches your expectations.
+- The Fastest filling disks tile on the new Reports page now plots used space instead of free space, the same as the classic Reports page.
+- New-RedgateMonitorPrincipal in the powershell API now stores an Active Directory group as domain\group. If you give its name alone the response will contain this value if there was only one match. If more than one domain has a group of that name, then the response will return an error with the ones it found, specify the desired domain to add the group. To get, change or remove a group, use domain\group.
+
+### Improvements
+- Enterprise edition - The CIS template for SQL Server 2019 now uses version v1.6.1 of the CIS Microsoft SQL Server 2019 Benchmark.
+- Enterprise edition - The CIS template for SQL Server 2022 now uses version v1.3.1 of the CIS Microsoft SQL Server 2022 Benchmark.
+- Enterprise edition - The CIS template for SQL Server 2025 now uses version v1.0.1 of the CIS Microsoft SQL Server 2025 Benchmark.
+- Checkboxes no longer appear incorrectly disabled in some components such as the alert type selector in the alert inbox.
+- The Oracle wait classes chart now shows every wait class except Idle, including Scheduler and Configuration.
+
+### Bug Fixes
+- Fixed an issue where some pages did not work in Chrome or Edge 111 to 116, or Safari 16.4 to 17.3. The SQL Audit tab of the Permissions page showed no events, the server details on the Permissions page showed "Unexpected Application Error!", and the Top waits chart on the SQL Server overview failed to load.
+- Fixed an issue introduced in 14.41 where a Base Monitor that collects data over WinRM from many servers showed most of them as Host unreachable or Connection failed.
+- Enterprise edition - Fixed an issue where the Permission Changes and Users tabs of the Permissions page took several minutes to load on a large estate. Permission Changes was also slow when a user or role had many object-level permissions. The tabs now load a few servers at a time and show the results as they arrive.
+- Enterprise edition - Fixed an issue where a date filter on the Permissions page, such as on Change detected in the Permission Changes tab, showed "Unexpected Application Error!".
+- Fixed an issue where PostgreSQL error log entries and their alerts from Azure Database for PostgreSQL flexible server showed the error's detail, statement and other escaped text in the message.
+- Fixed an issue where the Top waits, Logon failures and Job failures report tiles showed no data for a cluster node.
+- Fixed an issue where Redgate Monitor used a lot of CPU on Oracle databases with a large alert log.
+- Fixed an issue where Redgate Monitor sometimes did not collect PostgreSQL error log entries from a period of a few minutes.
+- Fixed an issue where empty VMWare data would still be shown when an instance was moved off VMWare.
+- Fixed an issue where the Microsoft Teams URL box on the notification settings page cut off URLs longer than 300 characters.
+- Fixed an issue where the URL box for webhook notifications cut off URLs longer than 300 characters.
+- Fixed an issue where the Oracle Top waits tab could show "Could not determine which container id would have the wait data" for several minutes.
+- Fixed an issue where the details page of an alert on an Oracle Data Guard configuration showed an error instead of the alert.
+- Fixed an issue where OpenID Connect settings could not be saved, with the error "Could not retrieve OpenID Connect metadata from the authority", when the Authority had no path, such as https://idp.example.com.
+
 ## 14.44.0 — December 10, 2026
 
 ### Improvements
@@ -10178,7 +10239,12 @@ arch 2025
 ---PRODUCT---
 # Flyway Insights
 <!-- source: https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights -->
-<!-- fetched: 2026-12-15 | latest: 2026.12.14 (14 December 2026) -->
+<!-- fetched: 2026-12-16 | latest: 2026.12.16 (16 December 2026) -->
+
+## 2026.12.16 — 16 December 2026
+
+### New Features
+- Audit page added, with a sample audit to explore
 
 ## 2026.12.14 — 14 December 2026
 
