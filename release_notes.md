@@ -10676,7 +10676,12 @@ arch 2025
 ---PRODUCT---
 # SQL Compare
 <!-- source: https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes -->
-<!-- fetched: 2026-12-08 | latest: 16.1.19.29922 (08 December 2026) -->
+<!-- fetched: 2026-12-16 | latest: 16.1.20.29982 (16 December 2026) -->
+
+## 16.1.20.29982 — 16 December 2026
+
+### New Features
+- Fixed an issue where the new parser ignored some valid INSERT, UPDATE, DELETE, MERGE and SELECT statements in scripts folders with a “Non-schema statement was ignored” warning.
 
 ## 16.1.19.29922 — 08 December 2026
 
