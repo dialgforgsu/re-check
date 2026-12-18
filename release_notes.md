@@ -2788,7 +2788,15 @@
 ---PRODUCT---
 # Redgate Monitor 14
 <!-- source: https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html -->
-<!-- fetched: 2026-12-16 | latest: 14.45.0 (December 16, 2026) -->
+<!-- fetched: 2026-12-18 | latest: 14.45.1 (December 18, 2026) -->
+## 14.45.1 — December 18, 2026
+
+### Bug Fixes
+- Updated .NET to version 10.0.16. This update includes the security fixes that Microsoft lists in the .NET 10.0.16 release notes.
+
+### Security Fixes
+- CVE-2026-133287 Updated .NET components to address a reported information disclosure vulnerability that does not affect Redgate Monitor.
+
 ## 14.45.0 — December 16, 2026
 
 ### Security Fixes

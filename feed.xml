@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://dialgforgsu.github.io/re-check/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Redgate Monitor 14.45.1 — December 18, 2026</title>
+    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
+    <guid isPermaLink="false">monitor:14.45.1:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
+    <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Bug Fixes</b><ul><li>Updated .NET to version 10.0.16. This update includes the security fixes that Microsoft lists in the .NET 10.0.16 release notes.</li></ul><b>Security Fixes</b><ul><li>CVE-2026-133287 Updated .NET components to address a reported information disclosure vulnerability that does not affect Redgate Monitor.</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway CLI 13.15.0 — 16 December 2026</title>
     <link>https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</link>
     <guid isPermaLink="false">flyway-cli:13.15.0:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
@@ -1398,13 +1405,6 @@
     <guid isPermaLink="false">flyway-cli:12.5.0:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
     <pubDate>Mon, 27 Apr 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>New Features</b><ul><li>Flyway now supports Azure Key Vault as a secrets resolver</li><li>Flyway now supports Native Connectors mode for Cassandra. The JDBC-based approach has been deprecated</li></ul><b>Improvements</b><ul><li>flyway prepare with -prepare.source=schemaModel now fails with a clear error when the configured schema model directory does not exist</li><li>&quot;initSql&quot; has been deprecated. Please use the &quot;afterConnect&quot; callback instead</li><li>The Flyway Secret Manager feature is no longer available under Teams license</li><li>Retry Informix table drops on ISAM file lock errors</li><li>Upgraded RgCompare.Cli from 1.52.6.3589 to 1.55.1.3732</li></ul><b>Bug Fixes</b><ul><li>Fix pluginConfigurations in the Maven and Gradle plugins not being handled by Flyway</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Redgate Monitor 14.16.0 — April 23, 2026</title>
-    <link>https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</link>
-    <guid isPermaLink="false">monitor:14.16.0:https://documentation.red-gate.com/monitor14/redgate-monitor-14-1+-release-notes-317489801.html</guid>
-    <pubDate>Thu, 23 Apr 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Bug Fixes</b><ul><li>Fixed a security issue (CVSS 4.4 - Medium) where it was theoretically possible for a denial-of-service attack to be caused by adjusting the Base Monitor or Website XML configuration files.</li><li>Fixed an issue where links to Analysis from instance-level graphs on Server Overviews didn't load properly.</li><li>Fixed an issue where the base monitor process hangs on startup if a Windows performance counter can not be created on a server hosting the base monitor.</li><li>Fixed an issue on the Alerts configuration page where instances were being incorrectly shown against Alerts that were not applicable to them.</li><li>Fixed an issue preventing the TDE state and Owner fields from populating correctly in the database configuration compliance pages.</li></ul><b>New Features</b><ul><li>Monitoring PostgreSQL Aurora reader instances is now supported. PostgreSQL Aurora reader instances can be automatically monitored via the cluster by toggling &quot;Automatically monitor reader instances&quot; in the add or edit server pages for an Aurora cluster.</li><li>Enterprise Edition - New alert category to group the Enterprise only alerts.</li></ul><b>Improvements</b><ul><li>The source hyperlink in the Alert details now directs users to the specific time and date of the alert.</li><li>Increased the size of the dialog shown for Blocking process.</li><li>Enterprise edition - Navigation from the Permissions → Server → Ad Users tab to the user details page works correctly.</li><li>SQL Server monitoring no longer requires db_owner permissions on tempdb database.</li></ul>]]></description>
   </item>
   </channel>
 </rss>
