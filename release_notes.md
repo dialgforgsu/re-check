@@ -10252,7 +10252,13 @@ arch 2025
 ---PRODUCT---
 # Flyway Insights
 <!-- source: https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-insights -->
-<!-- fetched: 2026-12-16 | latest: 2026.12.16 (16 December 2026) -->
+<!-- fetched: 2026-12-21 | latest: 2026.12.21 (21 December 2026) -->
+
+## 2026.12.21 — 21 December 2026
+
+### Improvements
+- The drift alert Investigate button is now an outline button
+- After a reset, the ROI setup wizard starts from the default numbers
 
 ## 2026.12.16 — 16 December 2026
 
