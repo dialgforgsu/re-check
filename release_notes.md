@@ -5,9 +5,14 @@
 ---PRODUCT---
 # Flyway Desktop
 <!-- source: https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html -->
-<!-- fetched: 2026-12-10 | latest: 9.12.5 (10 December 2026) -->
+<!-- fetched: 2026-12-21 | latest: 9.12.6 (21 December 2026) -->
 
 #
+## 9.12.6 — 21 December 2026
+
+### Bug Fixes
+- Fixed an issue where a project opened through a shortened Windows path, such as one under %TEMP%, showed a Git error on the schema model and got automated deployment scripts with the wrong working directory
+
 ## 9.12.5 — 10 December 2026
 
 ### Breaking Changes
