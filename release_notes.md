@@ -5,9 +5,17 @@
 ---PRODUCT---
 # Flyway Desktop
 <!-- source: https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html -->
-<!-- fetched: 2026-12-21 | latest: 9.12.6 (21 December 2026) -->
+<!-- fetched: 2026-12-22 | latest: 9.12.7 (22 December 2026) -->
 
 #
+## 9.12.7 — 22 December 2026
+
+### Improvements
+- Help icons now line up with the labels they explain instead of sitting slightly above them
+
+### Bug Fixes
+- Fixed an issue where clicking a link in the SQL editor or in a code review rule’s help could open something other than a web page
+
 ## 9.12.6 — 21 December 2026
 
 ### Bug Fixes

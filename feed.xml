@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://dialgforgsu.github.io/re-check/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Flyway Desktop 9.12.7 — 22 December 2026</title>
+    <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
+    <guid isPermaLink="false">flyway-desktop:9.12.7:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
+    <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>Improvements</b><ul><li>Help icons now line up with the labels they explain instead of sitting slightly above them</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where clicking a link in the SQL editor or in a code review rule’s help could open something other than a web page</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway Desktop 9.12.6 — 21 December 2026</title>
     <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
     <guid isPermaLink="false">flyway-desktop:9.12.6:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
@@ -1398,13 +1405,6 @@
     <guid isPermaLink="false">flyway-desktop:9.4.2:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
     <pubDate>Wed, 29 Apr 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>New Features</b><ul><li>The Automated Deployment page now generates Github Actions workflow files, using the new Flyway Github Actions.</li></ul><b>Bug Fixes</b><ul><li>Fixed issue where Copy to clipboard button on Automated Deployment page would copy the contents without newlines on Windows</li></ul>]]></description>
-  </item>
-  <item>
-    <title>SQL Clone 5.6.27 — April 29, 2026</title>
-    <link>https://documentation.red-gate.com/clone/release-notes-and-other-versions/sql-clone-5-release-notes</link>
-    <guid isPermaLink="false">clone:5.6.27:https://documentation.red-gate.com/clone/release-notes-and-other-versions/sql-clone-5-release-notes</guid>
-    <pubDate>Wed, 29 Apr 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>Bug Fixes</b><ul><li>The dashboard summary was showing incorrect counts when there were more images or clones than the client-side fetch limit. This is now fixed.</li></ul><b>Improvements</b><ul><li>Users with large numbers of images can now see them all in the dashboard.</li></ul>]]></description>
   </item>
   </channel>
 </rss>
