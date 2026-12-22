@@ -14,6 +14,20 @@
     <description><![CDATA[<b>Improvements</b><ul><li>Help icons now line up with the labels they explain instead of sitting slightly above them</li></ul><b>Bug Fixes</b><ul><li>Fixed an issue where clicking a link in the SQL editor or in a code review rule’s help could open something other than a web page</li></ul>]]></description>
   </item>
   <item>
+    <title>SQL Compare 16.1.21.30022 — 22 December 2026</title>
+    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqlcmp:16.1.21.30022:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</guid>
+    <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>ZD-365237, ZD-366010: Fixed “Non-schema statement was ignored” warnings from the new parser for WITHIN GROUP, %%physloc%% and queries that start with a parenthesis.</li><li>Fixed an issue where adding a masked column to an existing table deployed the column without its dynamic data mask.</li><li>Fixed an issue where adding a NOT NULL column with no default to a table caused an unnecessary table rebuild. The column is now added with ALTER TABLE, which still fails if the table contains rows.</li></ul><b>Bug Fixes</b><ul><li>ZD-368688: Fixed issues with full-text indexes on FileTables: they were deployed without their columns and left disabled, changes to the indexed columns were not detected or deployed, the columns were left out of scripts folders, and deploying from a snapshot failed.</li></ul>]]></description>
+  </item>
+  <item>
+    <title>SQL Data Compare 16.1.21.30022 — 22 December 2026</title>
+    <link>https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqldcmp:16.1.21.30022:https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes</guid>
+    <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>ZD-368780: Fixed an issue where a table with a unique index on its primary key column was left out of the data comparison, or comparing it with a scripts folder crashed with “An item with the same key has already been added”, when that unique index was renamed or existed on one side only.</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway Desktop 9.12.6 — 21 December 2026</title>
     <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
     <guid isPermaLink="false">flyway-desktop:9.12.6:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
@@ -1391,20 +1405,6 @@
     <guid isPermaLink="false">sqlcmp:16.0.14.28844:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-0-release-notes</guid>
     <pubDate>Tue, 05 May 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>New Features</b><ul><li>ZD-355966: The Edit Filter Rules dialog now adds nested AND/OR clauses correctly.</li><li>ZD-355509: Added support for SET TEXTSIZE -1 in stored procedure bodies.</li><li>The Docker image base has changed from Ubuntu Noble to Alpine 3.23. If you use this image as a base for your own Dockerfile, you will need to update it to use Alpine-compatible commands (e.g.apk add instead of apt-get install).</li></ul><b>Improvements</b><ul><li>The Docker image base has been updated from Ubuntu Noble to Alpine 3.23, reducing image size and resolving security vulnerabilities in the base OS.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>SQL Data Compare 16.0.14.28844 — 05 May 2026</title>
-    <link>https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-0-release-notes</link>
-    <guid isPermaLink="false">sqldcmp:16.0.14.28844:https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-0-release-notes</guid>
-    <pubDate>Tue, 05 May 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Add an option to include existence checks when generating insert statements</li><li>The Docker image base has changed from Ubuntu Noble to Alpine 3.23. If you use this image as a base for your own Dockerfile, you will need to update it to use Alpine-compatible commands (e.g.apk add instead of apt-get install).</li></ul><b>Improvements</b><ul><li>The Docker image base has been updated from Ubuntu Noble to Alpine 3.23, reducing image size and resolving security vulnerabilities in the base OS.</li><li>SQL Data Compare will refresh the comparison when options are changed, to ensure the change is reflected in the deployment script.</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway Desktop 9.4.2 — 29 April 2026</title>
-    <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
-    <guid isPermaLink="false">flyway-desktop:9.4.2:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
-    <pubDate>Wed, 29 Apr 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>The Automated Deployment page now generates Github Actions workflow files, using the new Flyway Github Actions.</li></ul><b>Bug Fixes</b><ul><li>Fixed issue where Copy to clipboard button on Automated Deployment page would copy the contents without newlines on Windows</li></ul>]]></description>
   </item>
   </channel>
 </rss>

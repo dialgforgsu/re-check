@@ -10769,7 +10769,17 @@ arch 2025
 ---PRODUCT---
 # SQL Compare
 <!-- source: https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes -->
-<!-- fetched: 2026-12-16 | latest: 16.1.20.29982 (16 December 2026) -->
+<!-- fetched: 2026-12-22 | latest: 16.1.21.30022 (22 December 2026) -->
+
+## 16.1.21.30022 — 22 December 2026
+
+### New Features
+- ZD-365237, ZD-366010: Fixed “Non-schema statement was ignored” warnings from the new parser for WITHIN GROUP, %%physloc%% and queries that start with a parenthesis.
+- Fixed an issue where adding a masked column to an existing table deployed the column without its dynamic data mask.
+- Fixed an issue where adding a NOT NULL column with no default to a table caused an unnecessary table rebuild. The column is now added with ALTER TABLE, which still fails if the table contains rows.
+
+### Bug Fixes
+- ZD-368688: Fixed issues with full-text indexes on FileTables: they were deployed without their columns and left disabled, changes to the indexed columns were not detected or deployed, the columns were left out of scripts folders, and deploying from a snapshot failed.
 
 ## 16.1.20.29982 — 16 December 2026
 
@@ -10914,7 +10924,12 @@ arch 2025
 ---PRODUCT---
 # SQL Data Compare
 <!-- source: https://documentation.red-gate.com/sdc/release-notes-and-other-versions/sql-data-compare-16-1-release-notes -->
-<!-- fetched: 2026-12-02 | latest: 16.1.17.29858 (26 November 2026) -->
+<!-- fetched: 2026-12-22 | latest: 16.1.21.30022 (22 December 2026) -->
+
+## 16.1.21.30022 — 22 December 2026
+
+### New Features
+- ZD-368780: Fixed an issue where a table with a unique index on its primary key column was left out of the data comparison, or comparing it with a scripts folder crashed with “An item with the same key has already been added”, when that unique index was renamed or existed on one side only.
 
 ## 16.1.17.29858 — 26 November 2026
 
