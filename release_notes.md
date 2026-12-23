@@ -10587,7 +10587,12 @@ arch 2025
 ---PRODUCT---
 # SQL Prompt
 <!-- source: https://documentation.red-gate.com/sp/release-notes-and-other-versions/sql-prompt-11-5-release-notes -->
-<!-- fetched: 2026-12-10 | latest: 11.5.10.28643 (09 December 2026) -->
+<!-- fetched: 2026-12-23 | latest: 11.5.11.29196 (23 December 2026) -->
+
+## 11.5.11.29196 — 23 December 2026
+
+### New Features
+- Added suggestion support for OPTIMIZED_LOCKING.
 
 ## 11.5.10.28643 — 09 December 2026
 
