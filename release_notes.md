@@ -10774,7 +10774,15 @@ arch 2025
 ---PRODUCT---
 # SQL Compare
 <!-- source: https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes -->
-<!-- fetched: 2026-12-22 | latest: 16.1.21.30022 (22 December 2026) -->
+<!-- fetched: 2026-12-23 | latest: 16.1.22.30042 (23 December 2026) -->
+
+## 16.1.22.30042 — 23 December 2026
+
+### New Features
+- Fixed an issue where the new parser failed on some less common FROM and SELECT syntax.
+- Fixed an issue where the new parser failed on MERGE statements with a join, table hint or other table source in USING.
+- ZD-365638: Fixed a “Non-schema statement was ignored” warning from the new parser for FETCH FROM without a direction, such as FETCH FROM @cursor.
+- Fixed an issue where the new parser failed on table hints after TABLESAMPLE.
 
 ## 16.1.21.30022 — 22 December 2026
 

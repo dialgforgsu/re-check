@@ -14,6 +14,13 @@
     <description><![CDATA[<b>New Features</b><ul><li>Added suggestion support for OPTIMIZED_LOCKING.</li></ul>]]></description>
   </item>
   <item>
+    <title>SQL Compare 16.1.22.30042 — 23 December 2026</title>
+    <link>https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</link>
+    <guid isPermaLink="false">sqlcmp:16.1.22.30042:https://documentation.red-gate.com/sc/release-notes-and-other-versions/sql-compare-16-1-release-notes</guid>
+    <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+    <description><![CDATA[<b>New Features</b><ul><li>Fixed an issue where the new parser failed on some less common FROM and SELECT syntax.</li><li>Fixed an issue where the new parser failed on MERGE statements with a join, table hint or other table source in USING.</li><li>ZD-365638: Fixed a “Non-schema statement was ignored” warning from the new parser for FETCH FROM without a direction, such as FETCH FROM @cursor.</li><li>Fixed an issue where the new parser failed on table hints after TABLESAMPLE.</li></ul>]]></description>
+  </item>
+  <item>
     <title>Flyway Desktop 9.12.7 — 22 December 2026</title>
     <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
     <guid isPermaLink="false">flyway-desktop:9.12.7:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
@@ -1398,13 +1405,6 @@
     <guid isPermaLink="false">flyway-cli:12.6.0:https://documentation.red-gate.com/fd/release-notes-for-flyway-engine-179732572.html</guid>
     <pubDate>Fri, 08 May 2026 12:00:00 GMT</pubDate>
     <description><![CDATA[<b>New Features</b><ul><li>Flyway now supports Native Connectors mode for the Deploy command</li></ul><b>Improvements</b><ul><li>Auth command now defers to existing license providers instead of redundantly re-authenticating. License output now reports the acquisition method.</li><li>configuration errors caused solely by obsolete parameters now throw ObsoleteConfigurationParametersException, exposing the obsolete parameters as structured data</li><li>Issue 4229 Gradle plugin is now compatible with Gradle's configuration cache for environment variable and system property inputs</li><li>obsolete parameter exception payload now includes a reason field explaining why each parameter is obsolete</li><li>simplified namespace short-circuiting (aka scoped namespacing) so that mixing scoped and unscoped namespaces is allowed</li><li>Issue 4230 Only create synonyms for Oracle SHTs when the name includes lower case characters</li><li>Upgraded adoptium/temurin25-binaries from 25.0.2+10 to 25.0.3+9</li><li>Bumped aws-secretsmanager-jdbc from 2.0.4 to 2.1.0</li><li>Upgraded RgCompare.Cli from 1.55.1.3732 to 1.58.0.3966</li></ul><b>Breaking Changes</b><ul><li>Issue 4232 Add support for DROP ... IF EXISTS and CREATE ... IF NOT EXISTS for Oracle parser</li></ul>]]></description>
-  </item>
-  <item>
-    <title>Flyway Desktop 9.4.3 — 07 May 2026</title>
-    <link>https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</link>
-    <guid isPermaLink="false">flyway-desktop:9.4.3:https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html</guid>
-    <pubDate>Thu, 07 May 2026 12:00:00 GMT</pubDate>
-    <description><![CDATA[<b>New Features</b><ul><li>Adds a SQL Server data deployment behavior option to use existence checks for INSERT statements.</li><li>Added support for the oracle.checksumIncludeReferencedScripts parameter in migration commands</li></ul><b>Improvements</b><ul><li>Now lists the changes that will happen as part of the upgrade process, when upgrading projects with obsolete configuration</li><li>Don’t show the ‘Execute in a transaction’ option for an Oracle deployment script</li></ul>]]></description>
   </item>
   </channel>
 </rss>
