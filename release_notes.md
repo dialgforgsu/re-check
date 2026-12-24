@@ -5,9 +5,14 @@
 ---PRODUCT---
 # Flyway Desktop
 <!-- source: https://documentation.red-gate.com/fd/flyway-desktop-9-release-notes-329778435.html -->
-<!-- fetched: 2026-12-22 | latest: 9.12.7 (22 December 2026) -->
+<!-- fetched: 2026-12-24 | latest: 9.12.8 (24 December 2026) -->
 
 #
+## 9.12.8 — 24 December 2026
+
+### Improvements
+- Project settings can publish drift results to Flyway Insights without object names or definitions, for teams that don’t want their schema stored in Flyway Insights
+
 ## 9.12.7 — 22 December 2026
 
 ### Improvements
